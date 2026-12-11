@@ -3,7 +3,7 @@
 Heritage textile-motif recognition, MEAI502 Applied Machine Learning (Effat University, Fall 2026).
 Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
 
-**Paper:** TEAM_PAPER_LINK · **Website:** TEAM_PAGES_LINK · **Slides:** TEAM_SLIDES_LINK
+**Paper:** [paper/main.pdf](paper/main.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf)
 
 <!-- TEAM: rewrite this summary in your own words -->
 **Question.** On a leakage-controlled split, does fine-tuning the top MobileNetV2 layers with augmentation beat
@@ -17,7 +17,7 @@ licensed photos, team-drawn motif boxes).
 ## Quick start (reproduce the main result)
 
 ```bash
-git clone TEAM_REPO_LINK && cd MEAI502_TurathAI
+git clone https://github.com/lamiyaAli/MEAI502_TurathAI && cd MEAI502_TurathAI
 pip install -r requirements.txt
 # 1. download CHINTEXDB-PERU28 into data/raw/ (see data/README.md)
 # 2. run everything (GPU needed for the deep step, e.g. Colab T4):
