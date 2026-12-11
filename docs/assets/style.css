@@ -21,3 +21,5 @@ th { background: var(--tint); }
 .missing { color: var(--red); font-weight:700; text-align:center; }
 .team { padding-left: 18px; }
 footer { padding: 30px 20px 40px; }
+figure img { width:100%; height:auto; border:1px solid #ddd; border-radius:8px; }
+section .buttons { margin: 12px 0 6px; }

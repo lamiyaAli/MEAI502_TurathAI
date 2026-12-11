@@ -16,6 +16,7 @@
       <a class="btn" href="1_Paper.pdf">Paper (PDF)</a>
       <a class="btn" href="https://github.com/lamiyaAli/MEAI502_TurathAI">Code (GitHub)</a>
       <a class="btn" href="2_Slides.pdf">Slides (PDF)</a>
+      <a class="btn" href="#system">Try the system</a>
     </nav>
   </div>
 </header>
@@ -86,6 +87,37 @@
     <thead id="saudi-head"><tr><th>Model</th><th>Macro-F1 (mean ± std)</th><th>Accuracy (mean ± std)</th></tr></thead>
     <tbody id="saudi"><tr><td colspan="3" class="missing">MISSING until the Saudi pilot is run</td></tr></tbody>
   </table>
+</section>
+
+<section id="system">
+  <h2>The Turath AI system</h2>
+  <p>We wrapped the model chosen by the frozen protocol (DL-1, frozen MobileNetV2, seed 42) in a small working app. Upload a photo of <strong>one</strong> textile motif and it returns the predicted PERU28 class, the top 5 scores, and a warning when the top score is below 50%. Nothing is retrained and the test split is not reopened.</p>
+  <nav class="buttons">
+    <a class="btn" href="https://colab.research.google.com/github/lamiyaAli/MEAI502_TurathAI/blob/main/notebooks/TurathAI_Demo_System_Colab.ipynb">Open the demo in Colab</a>
+    <a class="btn" href="https://github.com/lamiyaAli/MEAI502_TurathAI/tree/main/app">App code</a>
+  </nav>
+  <h3>How it works</h3>
+  <figure>
+    <img src="assets/system_architecture.png" alt="System architecture: user photo, Gradio interface or command line, resize to 128 by 128, MobileNetV2 DL-1, top-5 classes with a low-confidence flag">
+    <figcaption>Photo, then the same pre-processing as training (RGB, resize to 128 × 128), then the saved MobileNetV2 model, then the top 5 classes. The app has three tabs: one image, many images (table + CSV download), and a model card. A command-line mode classifies a folder of crops.</figcaption>
+  </figure>
+  <h3>Screenshot</h3>
+  <figure>
+    <img src="assets/demo_screenshot.png" alt="Screenshot of the Turath AI Gradio app classifying one motif crop">
+    <figcaption>The input here is a tile from the study's saved DL-1 error figure, so this confident answer is a known test error. It shows why scores are not treated as calibrated probabilities.</figcaption>
+  </figure>
+  <h3>How to run it</h3>
+  <ul>
+    <li><strong>Colab (easiest):</strong> open the notebook above, choose Runtime › Run all, and allow Drive. It finds the saved model in Drive and prints a public link. CPU is enough.</li>
+    <li><strong>Laptop:</strong> <code>pip install tensorflow==2.21.0 gradio pandas Pillow</code>, then <code>python app/turath_demo.py --model P3R_mobilenetv2_DL-1_seed42.keras</code>.</li>
+  </ul>
+  <h3>Limits</h3>
+  <ul>
+    <li>It knows only the 28 Andean PERU28 classes. A Saudi Sadu or Al-Qatt photo still gets an Andean label; no Saudi classifier is deployed.</li>
+    <li>It expects a crop of one motif. Whole textile photos give unreliable answers.</li>
+    <li>Expected quality is the test result: macro-F1 0.670, accuracy 0.674, so about 1 in 3 answers is wrong.</li>
+    <li>The model files (10 MB and 23 MB) are kept in the team Drive, not in this repo.</li>
+  </ul>
 </section>
 
 <section>
