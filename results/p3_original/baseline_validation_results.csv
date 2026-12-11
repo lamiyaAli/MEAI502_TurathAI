@@ -1,0 +1,3 @@
+Model,Validation Accuracy,Validation Macro-F1
+Dummy (Most Frequent),0.0170316301703163,0.0011961722488038277
+HOG + Logistic Regression,0.36496350364963503,0.3491640923771577

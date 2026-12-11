@@ -1,0 +1,7 @@
+class_id,class_name,crops,photos,groups,craft,kept
+0,qatt_triangles,15,3,3,Al-Qatt,False
+1,qatt_rhombus,9,2,2,Al-Qatt,False
+2,qatt_parallel_lines,16,5,3,Al-Qatt,False
+3,qatt_niches,4,2,2,Al-Qatt,False
+4,sadu_tree,6,2,2,Sadu,False
+5,sadu_geometric_band,37,10,10,Sadu,True

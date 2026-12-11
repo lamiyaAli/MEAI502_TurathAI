@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "backbone": "MobileNetV2",
+  "weights": "imagenet",
+  "backbone_frozen": true,
+  "feature_dimension": 1280,
+  "num_classes": 28,
+  "image_size": [
+    128,
+    128
+  ],
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "max_epochs": 15,
+  "early_stopping_patience": 3,
+  "train_images": 1877,
+  "validation_images": 441,
+  "test_evaluated": false,
+  "tensorflow_version": "2.21.0"
+}

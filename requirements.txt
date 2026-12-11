@@ -1,0 +1,13 @@
+# Exact versions. Classical pipeline + smoke test verified with these on Python 3.13.
+# TensorFlow version is the one recorded in the P3 run (P3_corrected_mobilenetv2_config.json).
+# After the final Colab run, replace this file with `pip freeze` output from that runtime
+# if any version differs, so the README run steps match what produced results/final/.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.10.0
+scikit-image==0.26.0
+Pillow==13.0.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+tensorflow==2.21.0

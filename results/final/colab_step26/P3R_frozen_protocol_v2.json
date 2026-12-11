@@ -1,0 +1,14 @@
+{
+  "protocol_version": "P3_final_v2",
+  "split_sha256": "e15f75b7b8b6bcbfb8bd84a186a8274126d5055217c81f5d54b66d8b2617cb7e",
+  "classical_model": "HOG+Colour+LBP + RBF-SVM",
+  "classical_params": "{\"C\": 1.6480446427978968, \"gamma\": 0.00037520558551242813}",
+  "classical_cv_macro_f1": 0.5183028099675375,
+  "classical_refit_on": "train + val",
+  "deep_model": "DL-1 Frozen, no augmentation",
+  "deep_val_macro_f1_mean": 0.6698681479517113,
+  "deep_model_seed": 42,
+  "deep_model_file": "P3R_mobilenetv2_DL-1_seed42.keras",
+  "selection_metric": "Macro-F1 on validation / grouped CV",
+  "test_previously_used": "Once, in Step 23B (protocol v1)"
+}

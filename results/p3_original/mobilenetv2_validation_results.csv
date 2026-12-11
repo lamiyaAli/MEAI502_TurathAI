@@ -1,0 +1,2 @@
+Model,Validation Accuracy,Validation Macro-F1,Epochs Run,Seed
+MobileNetV2 (Frozen Backbone),0.6618004866180048,0.6421673252858646,9,42

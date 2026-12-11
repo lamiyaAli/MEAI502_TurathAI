@@ -1,0 +1,502 @@
+{
+  "p3": {
+    "frozen_val_macro_f1": "0.679 \u00b1 0.014",
+    "test_macro_f1_v1": "0.638",
+    "test_acc_v1": "0.636",
+    "crops": "2,799",
+    "train": "1,877",
+    "val": "441",
+    "test": "481"
+  },
+  "hypothesis": {
+    "gain": "-0.005",
+    "verdict": "not supported"
+  },
+  "test": [
+    {
+      "Model": "HOG+Colour+LBP + RBF-SVM",
+      "Test Accuracy": 0.5613305613305614,
+      "Test Macro-F1": 0.5519853160488766
+    },
+    {
+      "Model": "MobileNetV2: DL-1 Frozen, no augmentation",
+      "Test Accuracy": 0.6735966735966736,
+      "Test Macro-F1": 0.6698454126836546
+    },
+    {
+      "Model": "Reference v1: MobileNetV2 frozen (Step 23B)",
+      "Test Accuracy": 0.6362,
+      "Test Macro-F1": 0.6378
+    }
+  ],
+  "ladder": [
+    {
+      "Model": "RBF-SVM",
+      "Features": "HOG+Colour+LBP",
+      "Macro-F1 mean": 0.5183028099675375,
+      "Macro-F1 std": 0.0402519199479048,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.508"
+    },
+    {
+      "Model": "Logistic Regression",
+      "Features": "HOG+Colour+LBP",
+      "Macro-F1 mean": 0.48577764748514,
+      "Macro-F1 std": 0.0386481189772249,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.488"
+    },
+    {
+      "Model": "RBF-SVM",
+      "Features": "HOG",
+      "Macro-F1 mean": 0.4622737249127525,
+      "Macro-F1 std": 0.0399357367374792,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.456"
+    },
+    {
+      "Model": "Linear SVM",
+      "Features": "HOG+Colour+LBP",
+      "Macro-F1 mean": 0.4600214974066149,
+      "Macro-F1 std": 0.0366801841641884,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.463"
+    },
+    {
+      "Model": "Random Forest",
+      "Features": "HOG+Colour+LBP",
+      "Macro-F1 mean": 0.4584386622687515,
+      "Macro-F1 std": 0.0510173096378198,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.451"
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Features": "HOG+Colour+LBP",
+      "Macro-F1 mean": 0.4449054885796237,
+      "Macro-F1 std": 0.0320564140194664,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.448"
+    },
+    {
+      "Model": "Logistic Regression",
+      "Features": "HOG",
+      "Macro-F1 mean": 0.3984561702948203,
+      "Macro-F1 std": 0.0412633877119075,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.387"
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Features": "HOG",
+      "Macro-F1 mean": 0.3868875922563143,
+      "Macro-F1 std": 0.0372075865398945,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.365"
+    },
+    {
+      "Model": "Random Forest",
+      "Features": "HOG",
+      "Macro-F1 mean": 0.3561183359320494,
+      "Macro-F1 std": 0.0324877958867057,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.364"
+    },
+    {
+      "Model": "Linear SVM",
+      "Features": "HOG",
+      "Macro-F1 mean": 0.3439954805768469,
+      "Macro-F1 std": 0.0419991128979135,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "0.370"
+    },
+    {
+      "Model": "Dummy (Most Frequent)",
+      "Features": "-",
+      "Macro-F1 mean": 0.0017322383220632,
+      "Macro-F1 std": 0.000436890445212,
+      "Protocol": "5-fold grouped CV (train+val)",
+      "Val hold-out Macro-F1": "--"
+    },
+    {
+      "Model": "MobileNetV2 DL-1 Frozen, no augmentation",
+      "Features": "pixels",
+      "Macro-F1 mean": 0.6698681479517113,
+      "Macro-F1 std": 0.019390287114330038,
+      "Protocol": "val split, 3 seeds",
+      "Val hold-out Macro-F1": 0.6698681479517113
+    },
+    {
+      "Model": "MobileNetV2 DL-2 Frozen + augmentation",
+      "Features": "pixels",
+      "Macro-F1 mean": 0.6566174128223577,
+      "Macro-F1 std": 0.011655509202545556,
+      "Protocol": "val split, 3 seeds",
+      "Val hold-out Macro-F1": 0.6566174128223577
+    },
+    {
+      "Model": "MobileNetV2 DL-3 Fine-tuned top layers + augmentation",
+      "Features": "pixels",
+      "Macro-F1 mean": 0.664433786641697,
+      "Macro-F1 std": 0.01637997320435675,
+      "Protocol": "val split, 3 seeds",
+      "Val hold-out Macro-F1": 0.664433786641697
+    }
+  ],
+  "cost": [
+    {
+      "Model": "HOG+Colour+LBP + RBF-SVM",
+      "Size (MB)": 28.960662,
+      "Parameters": "",
+      "Training time (s)": 5.420001166000475,
+      "Inference (ms/crop)": 3.321742287983742,
+      "Feature extraction (ms/crop)": 19.27659562000372,
+      "CV Macro-F1 mean": 0.5183028099675375,
+      "CV Macro-F1 std": 0.0402519199479048,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG+Colour+LBP + Logistic Regression",
+      "Size (MB)": 0.476226,
+      "Parameters": "",
+      "Training time (s)": 12.513994837999237,
+      "Inference (ms/crop)": 0.0194530793641352,
+      "Feature extraction (ms/crop)": 19.27659562000372,
+      "CV Macro-F1 mean": 0.48577764748514,
+      "CV Macro-F1 std": 0.0386481189772249,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG + RBF-SVM",
+      "Size (MB)": 26.85285,
+      "Parameters": "",
+      "Training time (s)": 4.792884778000371,
+      "Inference (ms/crop)": 2.72680263945418,
+      "Feature extraction (ms/crop)": 3.2567232500059617,
+      "CV Macro-F1 mean": 0.4622737249127525,
+      "CV Macro-F1 std": 0.0399357367374792,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG+Colour+LBP + Linear SVM",
+      "Size (MB)": 0.476104,
+      "Parameters": "",
+      "Training time (s)": 24.3371125370004,
+      "Inference (ms/crop)": 0.0370868888889422,
+      "Feature extraction (ms/crop)": 19.27659562000372,
+      "CV Macro-F1 mean": 0.4600214974066149,
+      "CV Macro-F1 std": 0.0366801841641884,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG+Colour+LBP + Random Forest",
+      "Size (MB)": 115.530745,
+      "Parameters": "",
+      "Training time (s)": 111.04104781600016,
+      "Inference (ms/crop)": 0.3944541972806722,
+      "Feature extraction (ms/crop)": 19.27659562000372,
+      "CV Macro-F1 mean": 0.4584386622687515,
+      "CV Macro-F1 std": 0.0510173096378198,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG+Colour+LBP + Gradient Boosting",
+      "Size (MB)": 7.631658,
+      "Parameters": "",
+      "Training time (s)": 29.2814900909998,
+      "Inference (ms/crop)": 0.5247285918355009,
+      "Feature extraction (ms/crop)": 19.27659562000372,
+      "CV Macro-F1 mean": 0.4449054885796237,
+      "CV Macro-F1 std": 0.0320564140194664,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG + Logistic Regression",
+      "Size (MB)": 0.439026,
+      "Parameters": "",
+      "Training time (s)": 10.41393074700045,
+      "Inference (ms/crop)": 0.0337248594114746,
+      "Feature extraction (ms/crop)": 3.2567232500059617,
+      "CV Macro-F1 mean": 0.3984561702948203,
+      "CV Macro-F1 std": 0.0412633877119075,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG + Gradient Boosting",
+      "Size (MB)": 7.783716,
+      "Parameters": "",
+      "Training time (s)": 29.968459023999458,
+      "Inference (ms/crop)": 0.5424686258496848,
+      "Feature extraction (ms/crop)": 3.2567232500059617,
+      "CV Macro-F1 mean": 0.3868875922563143,
+      "CV Macro-F1 std": 0.0372075865398945,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG + Random Forest",
+      "Size (MB)": 51.180744,
+      "Parameters": "",
+      "Training time (s)": 59.320240183999886,
+      "Inference (ms/crop)": 0.2791872426302138,
+      "Feature extraction (ms/crop)": 3.2567232500059617,
+      "CV Macro-F1 mean": 0.3561183359320494,
+      "CV Macro-F1 std": 0.0324877958867057,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "HOG + Linear SVM",
+      "Size (MB)": 0.438904,
+      "Parameters": "",
+      "Training time (s)": 10.88125917599973,
+      "Inference (ms/crop)": 0.0295450770970923,
+      "Feature extraction (ms/crop)": 3.2567232500059617,
+      "CV Macro-F1 mean": 0.3439954805768469,
+      "CV Macro-F1 std": 0.0419991128979135,
+      "Val Macro-F1 mean": "",
+      "Val Macro-F1 std": ""
+    },
+    {
+      "Model": "MobileNetV2: DL-1 Frozen, no augmentation",
+      "Size (MB)": 10.058823,
+      "Parameters": 2293852.0,
+      "Training time (s)": 59.51434421539307,
+      "Inference (ms/crop)": 0.7085569909298899,
+      "Feature extraction (ms/crop)": 0.0,
+      "CV Macro-F1 mean": "",
+      "CV Macro-F1 std": "",
+      "Val Macro-F1 mean": 0.6698681479517113,
+      "Val Macro-F1 std": 0.01939028711433
+    },
+    {
+      "Model": "MobileNetV2: DL-2 Frozen + augmentation",
+      "Size (MB)": 10.069466,
+      "Parameters": 2293852.0,
+      "Training time (s)": 36.95767704645793,
+      "Inference (ms/crop)": 0.7150718299319264,
+      "Feature extraction (ms/crop)": 0.0,
+      "CV Macro-F1 mean": "",
+      "CV Macro-F1 std": "",
+      "Val Macro-F1 mean": 0.6566174128223576,
+      "Val Macro-F1 std": 0.0116555092025455
+    },
+    {
+      "Model": "MobileNetV2: DL-3 Fine-tuned top layers + augmentation",
+      "Size (MB)": 23.385562,
+      "Parameters": 2293852.0,
+      "Training time (s)": 64.47951316833496,
+      "Inference (ms/crop)": 0.7304640362823428,
+      "Feature extraction (ms/crop)": 0.0,
+      "CV Macro-F1 mean": "",
+      "CV Macro-F1 std": "",
+      "Val Macro-F1 mean": 0.664433786641697,
+      "Val Macro-F1 std": 0.0163799732043567
+    }
+  ],
+  "saudi_pooled": {
+    "Dummy (Most Frequent)": 0.2758620689655172,
+    "HOG + Logistic Regression (C=0.01)": 0.6708108108108108,
+    "HOG+Colour+LBP + RBF-SVM (PERU28 config)": 0.638907484268309,
+    "MobileNetV2 DL-1 frozen": 0.7007936507936507,
+    "MobileNetV2 DL-3 fine-tuned + aug": 0.719656283566058
+  },
+  "saudi_mode": {
+    "photos": 15,
+    "crops": 87,
+    "groups": 13,
+    "classes_labelled": 6,
+    "classes_passing": 1,
+    "crafts": [
+      {
+        "craft": "Al-Qatt",
+        "crops": 44,
+        "groups": 3
+      },
+      {
+        "craft": "Sadu",
+        "crops": 43,
+        "groups": 10
+      }
+    ],
+    "thresholds": {
+      "min_crops": 30,
+      "min_groups": 8,
+      "n_folds": 3
+    },
+    "mode": "craft",
+    "reason": "fewer than 2 motif classes pass; Sadu vs Al-Qatt is classified instead"
+  },
+  "saudi_transfer": [
+    {
+      "Feature extractor": "HOG+Colour+LBP (no transfer)",
+      "Dims": 1914,
+      "NN same motif": 0.3563218390804598,
+      "Chance motif": 0.220781371560714,
+      "NN same craft": 0.5747126436781609,
+      "Chance craft": 0.4310857338359229,
+      "Mode": "craft",
+      "Head": "Logistic regression (C=1, balanced)",
+      "Macro-F1 mean": 0.6099601954674418,
+      "Macro-F1 std": 0.1661703588009808,
+      "Folds": 3
+    },
+    {
+      "Feature extractor": "MobileNetV2, ImageNet only (A)",
+      "Dims": 1280,
+      "NN same motif": 0.3448275862068966,
+      "Chance motif": 0.220781371560714,
+      "NN same craft": 0.6896551724137931,
+      "Chance craft": 0.4310857338359229,
+      "Mode": "craft",
+      "Head": "Logistic regression (C=1, balanced)",
+      "Macro-F1 mean": 0.6120731937370307,
+      "Macro-F1 std": 0.1031004488167707,
+      "Folds": 3
+    },
+    {
+      "Feature extractor": "MobileNetV2, ImageNet + PERU28 fine-tuned (B)",
+      "Dims": 1280,
+      "NN same motif": 0.3218390804597701,
+      "Chance motif": 0.220781371560714,
+      "NN same craft": 0.6781609195402298,
+      "Chance craft": 0.4310857338359229,
+      "Mode": "craft",
+      "Head": "Logistic regression (C=1, balanced)",
+      "Macro-F1 mean": 0.6024696203267631,
+      "Macro-F1 std": 0.0887461323252038,
+      "Folds": 3
+    }
+  ],
+  "saudi_feasibility": [
+    {
+      "class_name": "qatt_niches",
+      "craft": "Al-Qatt",
+      "crops": 4,
+      "groups": 2,
+      "nn_same_class": 0.0,
+      "chance_same_class": 0.0276190476190476,
+      "nn_same_craft": 0.5,
+      "feature_space": "MobileNetV2 (ImageNet, frozen)"
+    },
+    {
+      "class_name": "qatt_parallel_lines",
+      "craft": "Al-Qatt",
+      "crops": 16,
+      "groups": 3,
+      "nn_same_class": 0.0625,
+      "chance_same_class": 0.1194047619047619,
+      "nn_same_craft": 0.5,
+      "feature_space": "MobileNetV2 (ImageNet, frozen)"
+    },
+    {
+      "class_name": "qatt_rhombus",
+      "craft": "Al-Qatt",
+      "crops": 9,
+      "groups": 2,
+      "nn_same_class": 0.0,
+      "chance_same_class": 0.0438271604938271,
+      "nn_same_craft": 0.3333333333333333,
+      "feature_space": "MobileNetV2 (ImageNet, frozen)"
+    },
+    {
+      "class_name": "qatt_triangles",
+      "craft": "Al-Qatt",
+      "crops": 15,
+      "groups": 3,
+      "nn_same_class": 0.3333333333333333,
+      "chance_same_class": 0.1307301587301587,
+      "nn_same_craft": 0.9333333333333332,
+      "feature_space": "MobileNetV2 (ImageNet, frozen)"
+    },
+    {
+      "class_name": "sadu_geometric_band",
+      "craft": "Sadu",
+      "crops": 37,
+      "groups": 10,
+      "nn_same_class": 0.6216216216216216,
+      "chance_same_class": 0.3948113245492379,
+      "nn_same_craft": 0.7297297297297297,
+      "feature_space": "MobileNetV2 (ImageNet, frozen)"
+    },
+    {
+      "class_name": "sadu_tree",
+      "craft": "Sadu",
+      "crops": 6,
+      "groups": 2,
+      "nn_same_class": 0.1666666666666666,
+      "chance_same_class": 0.0372685185185185,
+      "nn_same_craft": 1.0,
+      "feature_space": "MobileNetV2 (ImageNet, frozen)"
+    },
+    {
+      "class_name": "ALL",
+      "craft": "-",
+      "crops": 87,
+      "groups": 13,
+      "nn_same_class": 0.3448275862068966,
+      "chance_same_class": NaN,
+      "nn_same_craft": 0.6896551724137931,
+      "feature_space": "MobileNetV2 (ImageNet, frozen)"
+    }
+  ],
+  "saudi": [
+    {
+      "Model": "MobileNetV2 DL-3 fine-tuned + aug",
+      "Macro-F1 mean": 0.6412782064955977,
+      "Macro-F1 std": 0.2169237914868515,
+      "Accuracy mean": 0.768080808080808,
+      "Accuracy std": 0.1551992508636096,
+      "Folds": 3,
+      "Crops": 87,
+      "Classes": 2
+    },
+    {
+      "Model": "MobileNetV2 DL-1 frozen",
+      "Macro-F1 mean": 0.6164588558677228,
+      "Macro-F1 std": 0.2001220591750229,
+      "Accuracy mean": 0.7085858585858587,
+      "Accuracy std": 0.0792575356895175,
+      "Folds": 3,
+      "Crops": 87,
+      "Classes": 2
+    },
+    {
+      "Model": "HOG + Logistic Regression (C=0.01)",
+      "Macro-F1 mean": 0.5707070707070706,
+      "Macro-F1 std": 0.0861551621678382,
+      "Accuracy mean": 0.7418181818181818,
+      "Accuracy std": 0.2334930582789621,
+      "Folds": 3,
+      "Crops": 87,
+      "Classes": 2
+    },
+    {
+      "Model": "HOG+Colour+LBP + RBF-SVM (PERU28 config)",
+      "Macro-F1 mean": 0.5209739322085424,
+      "Macro-F1 std": 0.020262644694299,
+      "Accuracy mean": 0.7075757575757575,
+      "Accuracy std": 0.2561771296643895,
+      "Folds": 3,
+      "Crops": 87,
+      "Classes": 2
+    },
+    {
+      "Model": "Dummy (Most Frequent)",
+      "Macro-F1 mean": 0.1795366795366795,
+      "Macro-F1 std": 0.1649308594505576,
+      "Accuracy mean": 0.2509090909090909,
+      "Accuracy std": 0.2407426526259699,
+      "Folds": 3,
+      "Crops": 87,
+      "Classes": 2
+    }
+  ]
+}

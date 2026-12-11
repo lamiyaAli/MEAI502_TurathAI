@@ -1,0 +1,32 @@
+{
+  "protocol_version": "P3_final_v1",
+  "dataset": "CHINTEXDB-PERU28",
+  "task": "28-class Peruvian textile iconography crop classification",
+  "split_method": "Leakage-aware visual-group split",
+  "split_seed": 42,
+  "split_sha256": "e15f75b7b8b6bcbfb8bd84a186a8274126d5055217c81f5d54b66d8b2617cb7e",
+  "test_crop_count": 481,
+  "test_source_image_count": 135,
+  "test_visual_group_count": 127,
+  "selected_model": "MobileNetV2 frozen feature extraction",
+  "selected_seed": 42,
+  "selection_metric": "Validation Macro-F1",
+  "selected_validation_macro_f1": 0.6892207046897415,
+  "image_size": [
+    128,
+    128
+  ],
+  "preprocessing": "mobilenet_v2.preprocess_input",
+  "backbone_weights": "imagenet",
+  "backbone_trainable": false,
+  "classifier": "Dense(28, activation='softmax')",
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "max_epochs": 15,
+  "early_stopping_monitor": "val_loss",
+  "early_stopping_patience": 3,
+  "model_head_file": "P3_corrected_mobilenetv2_head.keras",
+  "model_head_sha256": "23d569eda803f98c7f59c186368805417de19a07adf498087fbffb6a07c831dd",
+  "test_evaluation_policy": "Evaluate the saved model once on the held-out test split. Do not tune or select models using test results.",
+  "test_evaluated": false
+}

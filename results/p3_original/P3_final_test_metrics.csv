@@ -1,0 +1,2 @@
+Model,Test Accuracy,Test Macro-F1,Test Weighted-F1,Test Crops,Test Source Images,Test Visual Groups
+MobileNetV2 (Frozen Feature Extraction),0.6361746361746362,0.6378335614114112,0.6476179322607252,481,135,127

@@ -1,0 +1,14 @@
+data/raw/
+data/crops/
+results/final/models/
+results/final/features_dev.npz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+results/saudi_pilot/crops/
+data/raw/SaudiMotifs/images/

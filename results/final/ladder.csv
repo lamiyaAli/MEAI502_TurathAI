@@ -1,0 +1,15 @@
+Model,Features,Macro-F1 mean,Macro-F1 std,Protocol,Val hold-out Macro-F1
+RBF-SVM,HOG+Colour+LBP,0.5183028099675375,0.0402519199479048,5-fold grouped CV (train+val),0.508
+Logistic Regression,HOG+Colour+LBP,0.48577764748514,0.0386481189772249,5-fold grouped CV (train+val),0.488
+RBF-SVM,HOG,0.4622737249127525,0.0399357367374792,5-fold grouped CV (train+val),0.456
+Linear SVM,HOG+Colour+LBP,0.4600214974066149,0.0366801841641884,5-fold grouped CV (train+val),0.463
+Random Forest,HOG+Colour+LBP,0.4584386622687515,0.0510173096378198,5-fold grouped CV (train+val),0.451
+Gradient Boosting,HOG+Colour+LBP,0.4449054885796237,0.0320564140194664,5-fold grouped CV (train+val),0.448
+Logistic Regression,HOG,0.3984561702948203,0.0412633877119075,5-fold grouped CV (train+val),0.387
+Gradient Boosting,HOG,0.3868875922563143,0.0372075865398945,5-fold grouped CV (train+val),0.365
+Random Forest,HOG,0.3561183359320494,0.0324877958867057,5-fold grouped CV (train+val),0.364
+Linear SVM,HOG,0.3439954805768469,0.0419991128979135,5-fold grouped CV (train+val),0.370
+Dummy (Most Frequent),-,0.0017322383220632,0.000436890445212,5-fold grouped CV (train+val),--
+"MobileNetV2 DL-1 Frozen, no augmentation",pixels,0.6698681479517113,0.019390287114330038,"val split, 3 seeds",0.6698681479517113
+MobileNetV2 DL-2 Frozen + augmentation,pixels,0.6566174128223577,0.011655509202545556,"val split, 3 seeds",0.6566174128223577
+MobileNetV2 DL-3 Fine-tuned top layers + augmentation,pixels,0.664433786641697,0.01637997320435675,"val split, 3 seeds",0.664433786641697

@@ -1,0 +1,84 @@
+# Turath AI | تراث
+
+Heritage textile-motif recognition, MEAI502 Applied Machine Learning (Effat University, Fall 2026).
+Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
+
+**Paper:** TEAM_PAPER_LINK · **Website:** TEAM_PAGES_LINK · **Slides:** TEAM_SLIDES_LINK
+
+<!-- TEAM: rewrite this summary in your own words -->
+**Question.** On a leakage-controlled split, does fine-tuning the top MobileNetV2 layers with augmentation beat
+the best tuned classical model and frozen MobileNetV2 by at least 0.05 macro-F1?
+No open Saudi (Sadu, Al-Qatt) motif dataset exists, so the study uses CHINTEXDB-PERU28 (28 Andean textile motif
+classes) for the main study, plus a small self-collected Saudi pilot (Sadu + Al-Qatt Al-Asiri, openly
+licensed photos, team-drawn motif boxes).
+
+**Main result:** see `results/final/ladder.csv` and `results/final/test_results.csv` (MISSING until the final run).
+
+## Quick start (reproduce the main result)
+
+```bash
+git clone TEAM_REPO_LINK && cd MEAI502_TurathAI
+pip install -r requirements.txt
+# 1. download CHINTEXDB-PERU28 into data/raw/ (see data/README.md)
+# 2. run everything (GPU needed for the deep step, e.g. Colab T4):
+bash scripts/run_all.sh
+```
+
+On Colab: `!git clone ...`, `%cd MEAI502_TurathAI`, `!pip install -r requirements.txt`, put the dataset in `data/raw/`,
+then `!bash scripts/run_all.sh`. Each step can also run alone: `PYTHONPATH=src python -m turath.<step>`.
+
+| Step | Command | Time (approx.) |
+|---|---|---|
+| 1 | `turath.make_crops` rebuilds the 2,799 crops from the saved split | minutes |
+| 2 | `turath.features` HOG, HSV colour, LBP for train + val | minutes |
+| 3 | `turath.classical` 5 models × 2 feature sets × 10 trials, 5-fold grouped CV | longest CPU step |
+| 4 | `turath.deep` MobileNetV2 DL-1/2/3 × 3 seeds | GPU |
+| 5 | `turath.evaluate_test` one-time test (refuses to run twice) | minutes |
+| 6-8 | `turath.cost`, `turath.errors`, `turath.summarize` | minutes |
+| 9 | `turath.saudi_pilot` Saudi pilot, grouped 3-fold CV (runs only if the Saudi data is present) | GPU for MobileNetV2 |
+
+**Saudi pilot data.** Build it with the Saudi collection notebook (Wikimedia Commons, makesense.ai labels). It writes
+`DataSet/SaudiMotifs/` (images/, labels/, classes_name.yaml, source_groups.csv, ATTRIBUTION.md). Copy it to
+`data/raw/SaudiMotifs/` or set `saudi.dataset_root` in the config to its Drive path
+(`/content/drive/MyDrive/Turath_AI_P3/DataSet/SaudiMotifs`). Commit `ATTRIBUTION.md` and `source_groups.csv`, and link the
+images; do not re-upload photos whose licence requires attribution without it.
+
+`summarize` writes the paper tables (`paper/generated/`) and website numbers (`docs/assets/results.json`)
+straight from `results/final/`, so the paper, slides and site cannot drift from the saved results.
+
+Smoke test without the dataset or a GPU: `PYTHONPATH=src python tests/smoke_test.py`.
+
+## Demo system (try the model)
+
+Upload a photo of one motif and get the predicted class with confidence: open
+`notebooks/TurathAI_Demo_System_Colab.ipynb` in Colab and Run all (needs `P3R_mobilenetv2_DL-1_seed42.keras` in Drive),
+or `python app/turath_demo.py --model path/to/model.keras`. Details, architecture and limits: [`app/README.md`](app/README.md).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `configs/config.yaml` | all paths, seeds (split 42; classical 42; deep 42, 123, 2026) and settings |
+| `data/splits/` | saved leakage-aware split (train 1,877 / val 441 / test 481) |
+| `src/turath/` | crops, features, classical models, MobileNetV2, test evaluation, cost, errors, summary |
+| `app/` | demo system: Gradio web app + CLI (`turath_demo.py`), Hugging Face Space files, architecture figure |
+| `notebooks/` | full Colab notebook (P3 history + final experiments) |
+| `results/p3_original/` | P3 evidence: audits, split, baselines, protocol v1 test |
+| `results/final/` | final experiment outputs (see its README) |
+| `results/saudi_pilot/` | Saudi pilot outputs: dataset_summary, dropped_classes, fold/pilot results, per-class, confusion |
+| `paper/` | ACL LaTeX source; `generated/` is written by `summarize` |
+| `docs/` | GitHub Pages website |
+| `reports/` | revised P1 proposal and P2 review / datasheet |
+
+## Fair-test rules
+
+- Split by visual group: exact duplicates and reviewed near-duplicates share a group; no group crosses splits.
+- All tuning and selection on train + val (grouped CV / validation); scaler and PCA fitted inside each fold.
+- Same 10-trial budget and same folds for every classical model; `class_weight="balanced"`.
+- The test split is opened once by `evaluate_test`. It was used once before in P3, so it is not pristine.
+
+## Data and licence
+
+Data: CHINTEXDB-PERU28, Farfan Enriquez et al. (2026), *Data in Brief* 66:112835, Mendeley DOI
+[10.17632/7vb89k93jn.1](https://doi.org/10.17632/7vb89k93jn.1), CC BY 4.0. Images are not redistributed here.
+The motifs are the cultural heritage of Chinchero weaving communities. Code: MIT (see `LICENSE`).

@@ -1,0 +1,65 @@
+# Turath AI - single source of truth for paths, seeds and settings.
+# Every script reads this file: python -m turath.<step> --config configs/config.yaml
+
+paths:
+  # Unpacked CHINTEXDB-PERU28 folder that holds images/ and labels/
+  # (Mendeley DOI 10.17632/7vb89k93jn.1, file Iconography_Chinchero_v2_all.zip).
+  dataset_root: data/raw/Iconography_Chinchero/Iconography_Chinchero
+  class_yaml: data/raw/Iconography_Chinchero/classes_name.yaml
+  crops_dir: data/crops            # rebuilt by turath.make_crops (not committed)
+  split_csv: data/splits/leakage_aware_split.csv
+  results_dir: results/final
+
+seeds:
+  split: 42            # seed used to build the saved split (P3 Step 19A)
+  classical: 42        # CV folds and random search
+  deep: [42, 123, 2026]
+
+data:
+  num_classes: 28
+  image_size: [128, 128]
+  expected_counts: {train: 1877, val: 441, test: 481}
+
+features:
+  hsv_bins: [16, 8, 8]
+  lbp_settings: [[8, 1], [16, 2]]   # (points, radius)
+  lbp_grid: 2
+  hog: {orientations: 9, pixels_per_cell: [16, 16], cells_per_block: [2, 2]}
+
+classical:
+  n_trials: 10         # identical budget for every model family
+  n_folds: 5           # StratifiedGroupKFold on visual_group (train + val only)
+  models: [Logistic Regression, Linear SVM, RBF-SVM, Random Forest, Gradient Boosting]
+  feature_sets: [HOG, HOG+Colour+LBP]
+  gb_pca_components: 128
+
+deep:
+  backbone: MobileNetV2
+  weights: imagenet
+  batch_size: 32
+  head_lr: 0.001
+  fine_tune_lr: 0.00001
+  head_epochs: 15
+  fine_tune_epochs: 15
+  patience: 3
+  unfreeze_from: block_13_expand
+  dropout: 0.2
+  augmentation: {flip: horizontal_and_vertical, rotation_factor: 0.055, zoom_in: 0.15}
+
+evaluation:
+  primary_metric: macro_f1
+  hypothesis_margin: 0.05   # P1: fine-tuned must beat the better baseline by >= 0.05 macro-F1
+  timing_repeats: 3
+
+# Small Saudi pilot (Sadu + Al-Qatt Al-Asiri), built with the Saudi collection notebook
+# (turath-ai-saudi-motifs). Preliminary: grouped 3-fold CV only, no separate test split.
+saudi:
+  dataset_root: data/raw/SaudiMotifs      # images/, labels/, classes_name.yaml, source_groups.csv
+  results_dir: results/saudi_pilot
+  max_per_class: 100
+  min_crops_per_class: 30                 # classes below either minimum are dropped and reported
+  min_groups_per_class: 8
+  n_folds: 3                              # StratifiedGroupKFold on group_id (same wall / textile)
+  inner_val_fraction: 0.15                # group hold-out inside each training fold, for early stopping
+  peru28_model: results/final/models/DL-1_seed42.keras   # optional: PERU28 MobileNetV2 for the qualitative lookup
+  transfer_model: results/final/models/DL-3_seed42.keras # PERU28 fine-tuned MobileNetV2 (row B of transfer_comparison.csv)

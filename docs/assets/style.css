@@ -1,0 +1,23 @@
+:root { --ink:#1f1a17; --red:#a3271f; --ochre:#c98a2e; --green:#2e4a3f; --muted:#6b6b6b; --tint:#f2f2f2; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); line-height:1.55; background:#fff; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+.hero { background: var(--ink); color:#fff; padding: 56px 0 40px; }
+.hero h1 { font-family: Cambria, Georgia, serif; font-size: 2.8rem; margin: 6px 0; }
+.kicker { color: var(--ochre); margin:0; font-size:.95rem; }
+.lead { font-size: 1.2rem; max-width: 700px; }
+.buttons { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+.btn { background: var(--red); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; }
+.btn:hover { background:#7a1f1a; }
+section { padding: 28px 0 8px; }
+h2 { font-family: Cambria, Georgia, serif; font-size:1.7rem; margin:0 0 10px; }
+h3 { font-size:1.1rem; margin:22px 0 8px; color: var(--green); }
+figure { margin:0; } svg { width:100%; height:auto; }
+svg .n { fill: var(--tint); } svg .c { fill: #e3ece8; } svg .d { fill: #f6e3e1; } svg .t { fill: #f7ecda; }
+figcaption, .small, .note { color: var(--muted); font-size: .92rem; }
+table { width:100%; border-collapse: collapse; margin: 8px 0 4px; font-size:.97rem; }
+th, td { text-align:left; padding: 7px 10px; border-bottom: 1px solid #ddd; }
+th { background: var(--tint); }
+.missing { color: var(--red); font-weight:700; text-align:center; }
+.team { padding-left: 18px; }
+footer { padding: 30px 20px 40px; }

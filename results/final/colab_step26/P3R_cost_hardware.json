@@ -1,0 +1,7 @@
+{
+  "cpu": "x86_64",
+  "cpu_count": 2,
+  "gpu": [
+    "/physical_device:GPU:0"
+  ]
+}

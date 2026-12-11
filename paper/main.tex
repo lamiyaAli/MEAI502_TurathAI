@@ -1,0 +1,144 @@
+% Turath AI - MEAI502 final paper (ACL format).
+% This file is a WRITING KIT, not finished prose. Blue boxes say what the team
+% must write in its own words; delete each box once the paragraph is written.
+% Numbers come from generated/numbers.tex and generated/tab_*.tex, which
+% `python -m turath.summarize` rebuilds from results/. Never type a result by hand.
+% Red MISSING = experiment not run yet. The final PDF must contain none.
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\newcommand{\missing}{\textcolor{red}{\textbf{MISSING}}}
+\newcommand{\teamwrite}[1]{\par\noindent\fcolorbox{blue!60}{blue!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{TEAM WRITES:} #1}}\par}
+\input{generated/numbers}
+
+\title{Turath AI: [final title, team decides]\\
+\normalsize (suggested: How Far Do Classical Features Go? A Leakage-Controlled Comparison with MobileNetV2 on Andean Textile Motifs)}
+
+\author{Lamiya Ali \and Asayil Alghamdi \\
+  Effat University, College of Engineering, MEAI502 Applied Machine Learning \\
+  Code: \missing{} (GitHub URL) \quad Website: \missing{} (Pages URL)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\teamwrite{150--250 words, one paragraph: (1) problem: recognising heritage textile motifs with little labelled data, motivated by Saudi crafts (Sadu, Al-Qatt) for which no open dataset exists; (2) question and hypothesis from Section~\ref{sec:intro}; (3) data: \NumCrops{} motif crops, 28 classes, CHINTEXDB-PERU28, leakage-aware split; (4) method: five classical models on HOG vs HOG+colour+LBP, grouped CV, equal budget, vs MobileNetV2 frozen / +augmentation / +fine-tuning; (5) a Saudi pilot (Sadu, Al-Qatt) that found only \NumSaudiPhotos{} usable open photos, so it is reported as a data-scarcity / feasibility result; (6) key numbers: best classical (\NumBestClassical{}) CV macro-F1 \NumBestClassicalCV{}; frozen MobileNetV2 validation \NumDLoneVal{}; fine-tuning changed it by \NumHypGain{}, so the hypothesis is \NumHypVerdict{}; one-time test macro-F1 \NumTestDeepFOne{} vs \NumTestClassicalFOne{}; (7) the main lesson (colour and texture features matter for classical models; fine-tuning did not help at this data size). No ``significant'' unless a test was run.}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\teamwrite{Para 1 (from P1 \S1): why heritage motif recognition matters; Saudi Sadu and Al-Qatt Al-Asiri are UNESCO-listed \citep{unesco_sadu,unesco_qatt}; no open, labelled Saudi motif dataset was found, so the main study uses a documented Andean textile dataset \citep{farfan2026}, and we add a small, self-collected Saudi motif pilot to check whether the pipeline carries over.}
+\teamwrite{Para 2: research question and hypothesis, stated once. Suggested (re-scoped from P1): ``On a leakage-controlled split of CHINTEXDB-PERU28, does fine-tuning the top MobileNetV2 layers with augmentation improve macro-F1 by at least 0.05 over the stronger of (a) the best tuned classical model and (b) frozen MobileNetV2?'' Falsification: the gain is below 0.05.}
+\teamwrite{Para 3: contributions as a short list: (i) a leakage audit that found an exact duplicate and near-duplicates across the original split and a group-based re-split; (ii) an equal-budget baseline ladder; (iii) one-factor ablations; (iv) a cost table; (v) a small, openly licensed Saudi Sadu / Al-Qatt motif pilot set with attribution. Do not claim novelty you have not checked.}
+
+\section{Related Work}\label{sec:related}
+\teamwrite{Turn the P2 matrix into 3 short paragraphs + 1 gap paragraph. (a) Classical features vs CNN features for heritage images \citep{jankovic2020,jankovicbabic2022}. (b) Motif / heritage-object classification with transfer learning \citep{gultom2018,banjaransari2023}; benchmarking with CV \citep{ozkok2026}. (c) Dataset provenance \citep{farfan2026}. Gap: reported accuracies come from different datasets and splits, and few studies control near-duplicate leakage or report cost. Only cite papers 6--10 of P2 after checking their full texts (P2 feedback).}
+
+\section{Data and Datasheet}\label{sec:data}
+\textbf{Facts to use} (all from \texttt{data/splits/} and \texttt{results/p3\_original/}):
+\begin{itemize}\itemsep0pt
+\item Source: CHINTEXDB-PERU28 \citep{chintexdata}, 28 Chinchero textile iconography classes, YOLO box/polygon labels, CC BY 4.0.
+\item Pilot: \NumCrops{} crops ($\le$100 per class, seed 42) from \NumSourceImages{} photographs, resized to 128$\times$128.
+\item Leakage audit: SHA-256 exact duplicates (one pair crossed train/test in the first P3 split) and perceptual-hash near-duplicates reviewed by eye; linked photos merged into \NumGroups{} visual groups.
+\item Split by visual group (seed 42): \NumTrain{} train / \NumVal{} val / \NumTest{} test crops; no group in two splits. Split file SHA-256 recorded in the protocol.
+\item Per-class counts: 99--100 crops per class; per-split counts in the P3 class-distribution file (\texttt{results/p3\_original/}); test support per class ranges from 6 to 34.
+\end{itemize}
+\teamwrite{Datasheet paragraph (P2 feedback): who made the data and why, composition, class balance (above), licence, invalid annotations found (see invalid\_annotations\_report.csv), leakage risks and what was done, and that the motifs belong to Chinchero weaving communities; intended and non-intended uses.}
+
+\subsection{Saudi motif pilot}
+\textbf{Facts to use} (from \texttt{results/saudi\_pilot/dataset\_summary.csv} and the collection notebook):
+\begin{itemize}\itemsep0pt
+\item Photos from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA only; author, licence and URL kept in ATTRIBUTION.md) and the team's own photos [TEAM: say which].
+\item Motif boxes (YOLO) drafted by Claude, then checked and corrected by the team in makesense.ai [TEAM: confirm, and say how many boxes you changed]; \NumSaudiPhotos{} photos, \NumSaudiCrops{} crops, \NumSaudiGroups{} site groups, \NumSaudiClasses{} labelled classes; \NumSaudiPassing{} classes pass the pre-set minimum (30 crops and 8 groups). Sadu: \NumSaudiSaduCrops{} crops in \NumSaudiSaduGroups{} groups; Al-Qatt: \NumSaudiQattCrops{} crops in \NumSaudiQattGroups{} groups.
+\item Pilot mode chosen by the script from these counts, not by us: \NumSaudiMode{} (motif classification if $\ge$2 classes pass; craft-level Sadu vs Al-Qatt if each craft has enough crops and groups; otherwise a descriptive feasibility analysis).
+\item Photos of the same wall or textile share a \texttt{group\_id}; exact and near-duplicates removed with the same pHash audit.
+\end{itemize}
+\teamwrite{Short datasheet for the pilot: classes and per-class counts (table from dataset\_summary.csv), sources and licences, labelling rules, the 20-photo inter-annotator check and its agreement, known biases (museum and tourism photos, few distinct walls).}
+
+\section{Method and Fair Test}\label{sec:method}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm and 3mm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners, minimum height=6mm, text width=19mm, fill=gray!8}, >=Stealth]
+\node[box] (d) {878 photos\\YOLO labels};
+\node[box, right=of d] (c) {2,799 crops\\128$\times$128};
+\node[box, right=of c] (s) {Group split\\train/val/test};
+\node[box, below=9mm of c] (f) {5 classical\\models};
+\node[box, below=9mm of s] (m) {MobileNetV2\\DL-1/2/3};
+\node[box, below=9mm of d] (t) {Test once\\(protocol v2)};
+\draw[->] (d) -- (c); \draw[->] (c) -- (s);
+\draw[->] (s) -- (f); \draw[->] (s) -- (m);
+\draw[->] (f) -- (t); \draw[->] (m) -- (t);
+\end{tikzpicture}
+\caption{Pipeline. Tuning and selection use train+val only; the test split is opened once.}
+\label{fig:pipeline}
+\end{figure}
+\textbf{Facts to use} (from \texttt{configs/config.yaml} and \texttt{src/turath/}):
+\begin{itemize}\itemsep0pt
+\item Baseline ladder: Dummy (most frequent); Logistic Regression and linear SVM (simple); RBF-SVM, Random Forest, Gradient Boosting (strong), each on HOG \citep{dalal2005hog} and on HOG + HSV colour histograms + multi-scale LBP \citep{ojala2002lbp}; scikit-learn \citep{pedregosa2011sklearn}.
+\item Tuning: 10 random-search trials per model family, same 5 StratifiedGroupKFold folds on visual groups over train+val; scaler (and PCA-128 for GB) fitted inside each fold; \texttt{class\_weight="balanced"}; selection by mean CV macro-F1.
+\item Deep enhancement: MobileNetV2 \citep{sandler2018mobilenetv2}, ImageNet weights \citep{deng2009imagenet}, same split; DL-1 frozen; DL-2 + augmentation (flips, $\pm$20$^\circ$ rotation, $\le$15\% zoom crops, training only); DL-3 + top layers from \texttt{block\_13\_expand} fine-tuned at lr $10^{-5}$, BatchNorm frozen. Seeds 42, 123, 2026; early stopping on val loss.
+\item Metric: macro-F1 (primary), accuracy, per-class precision/recall. Uncertainty: mean $\pm$ std over 5 folds (classical) or 3 seeds (deep).
+\item Saudi pilot protocol (fixed before looking at Saudi results): if enough data, StratifiedGroupKFold, 3 folds on \texttt{group\_id}; no tuning on Saudi data. Transfer check: the same Saudi crops are embedded with two frozen extractors, ImageNet MobileNetV2 (A) and our PERU28 fine-tuned DL-3 model without its 28-class head (B), plus HOG+Colour+LBP; we compare cross-group 1-NN rates and, when the craft task runs, a fixed logistic-regression head on the same folds. If too few classes pass, no classifier is trained; instead we embed crops with ImageNet MobileNetV2 and report cross-group 1-nearest-neighbour agreement (does the closest crop from a \emph{different} site share the motif / craft?) against the chance rate, plus a PCA plot. Models: Dummy, HOG + Logistic Regression ($C$=0.01), the best classical configuration chosen on CHINTEXDB-PERU28, MobileNetV2 DL-1 and DL-3 with PERU28 settings; early stopping on a group hold-out inside each training fold. Mean $\pm$ std over folds; no separate test split.
+\item Test protocol: best classical (by CV) and best deep (by mean val) are evaluated once; a guard blocks re-runs. The test split was used once before (P3, frozen MobileNetV2, macro-F1 \NumVoneTestFOne{}), so it is not pristine.
+\end{itemize}
+\teamwrite{Write this section as prose from the facts above (about 1.5 columns). Explain why each choice prevents leakage or unfair comparison; mention that classical std is over folds and deep std over seeds, so they are not the same kind of spread.}
+
+\section{Results}\label{sec:results}
+\textbf{P3 evidence already available (protocol v1).} Frozen MobileNetV2: val macro-F1 \NumFrozenValFOne{} (3 seeds), test macro-F1 \NumVoneTestFOne{}, accuracy \NumVoneTestAcc{}. HOG + Logistic Regression \NumPthreeLogRegValFOne{} and HOG + linear SVM \NumPthreeLinSVMValFOne{} val macro-F1 (single split, untuned except C).
+
+\input{generated/tab_ladder}
+\input{generated/tab_ablation}
+\input{generated/tab_test}
+\input{generated/tab_cost}
+\input{generated/tab_saudi}
+\input{generated/tab_transfer}
+
+\textbf{Findings to write up} (all from \texttt{results/final/}; one paragraph each, opening with the finding and its number):
+\begin{itemize}\itemsep0pt
+\item \textbf{F1 Ladder.} Best classical model: \NumBestClassical{}, CV macro-F1 \NumBestClassicalCV{} (hold-out val \NumBestClassicalHoldout{}). Every MobileNetV2 variant is higher: frozen \NumDLoneVal{}, +aug \NumDLtwoVal{}, +fine-tune \NumDLthreeVal{}. The gap (about 0.16 on the same validation split) is several times any std. Classical std is over folds, deep std over seeds.
+\item \textbf{F2 Hypothesis.} Fine-tuned (DL-3) minus the stronger baseline (frozen DL-1) = \NumHypGain{}, far below the required +0.05: \NumHypVerdict{}.
+\item \textbf{F3 Ablation.} Colour + LBP raised every classical model by +0.056 to +0.116 macro-F1, at or above about 1.5 fold std each. Augmentation (\NumAugEffect{}) and fine-tuning (\NumFTEffect{}) are both smaller than one seed std (0.012--0.019): treat as no measurable effect.
+\item \textbf{F4 Test (once).} Frozen MobileNetV2 \NumTestDeepFOne{} vs \NumBestClassical{} \NumTestClassicalFOne{} macro-F1 (gap \NumTestGap{}). Of 481 test crops, both models are right on 219, both wrong on 106, only MobileNetV2 right on 105, only the SVM right on 51. The split was used once before (v1 test \NumVoneTestFOne{}); same model family, new seed and class weights.
+\item \textbf{F5 Cost.} Logistic Regression: 0.48 MB, 0.02 ms/crop (+19 ms feature extraction on CPU). RBF-SVM: 29 MB, 3.3 ms/crop. Random Forest: 116 MB. MobileNetV2: 2.29 M parameters, 10 MB, 0.71 ms/crop on a T4 GPU incl.\ decoding, about 1 min training per seed. Timings come from one Colab runtime; classical models ran on CPU.
+\end{itemize}
+\teamwrite{Write F1--F6 as prose from the bullets. Do not say ``significant'': no statistical test was run. Say that fine-tuning not helping is a real (negative) result and give possible reasons as SPECULATIVE, each with a test (e.g., only 1,877 training crops; unfreezing fewer blocks; longer stage 2). F6 Saudi pilot (Table~\ref{tab:saudi}): frame it as a data-scarcity finding. Say how many usable open-licence photos were found after review (\NumSaudiPhotos{}), why most were rejected, and that this was too few for a classifier (mode: \NumSaudiMode{}). Report the feasibility numbers only as descriptive (cross-group 1-NN same craft \NumSaudiNNCraft{}, same motif \NumSaudiNNMotif{}, vs chance in the table); no accuracy claims, no ranking claims. With the S8 counts (\NumSaudiCrops{} crops: Sadu \NumSaudiSaduCrops{}, Al-Qatt \NumSaudiQattCrops{}) the script may run craft-level Sadu vs Al-Qatt if Al-Qatt spans at least 3 sites. If so, say that with about 3 Al-Qatt sites each fold tests on one site, so the score may reflect site (wall, lighting, camera) as much as craft; report it as a sanity check, not as a result. Transfer check (Table~\ref{tab:transfer}), one or two sentences framed as exploratory: does PERU28 textile-motif training give better features for Saudi motifs? Compare row B (ImageNet + PERU28 fine-tuned, same-craft NN \NumTransferNNCraftB{}) with row A (ImageNet only, \NumTransferNNCraftA{}) and chance. With this few crops and sites, a small difference in either direction is not evidence; no fine-tuning on Saudi data was done. Never write ``significant'' unless a statistical test is added and reported.}
+
+\paragraph{Error analysis.}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{error_examples_mobilenetv2.png}
+\caption{Most frequent test errors of frozen MobileNetV2 (real crops; true $\rightarrow$ predicted).}
+\label{fig:errors}
+\end{figure}
+\textbf{Patterns in the files} (\texttt{error\_pairs\_*.csv}, \texttt{error\_by\_group.csv}, \texttt{classical\_per\_class\_oof.csv}):
+\begin{itemize}\itemsep0pt
+\item Same top confusion for both models: NawiAwapa $\rightarrow$ Churu (9 MobileNetV2 errors, 7 SVM errors).
+\item TankeChuru absorbs errors from several classes (Chaska, Cuty, ChiliChili $\rightarrow$ TankeChuru).
+\item Errors cluster by photo: one source photo (0213) holds 53 test crops and 31 of the 157 MobileNetV2 errors.
+\item Hardest motifs for classical models (mean out-of-fold recall): AysaCuty 0.19, ChiliChili 0.21, TankeChuru 0.22; easiest Weqontoy 0.87.
+\end{itemize}
+\teamwrite{Look at Figure~\ref{fig:errors} and the crops of photo 0213, then describe 2--4 patterns, each with a likely cause and one fix. Keep SUPPORTED (what the files show) apart from SPECULATIVE (why).}
+
+\section{Limitations}\label{sec:limits}
+\teamwrite{Honest limits (P4 brief): the main results are on Peruvian motifs; the Saudi pilot is very small (\NumSaudiPhotos{} usable photos, \NumSaudiCrops{} crops), too small for a motif classifier (only \NumSaudiPassing{} of \NumSaudiClasses{} classes pass the minimum; Al-Qatt comes from very few sites), comes mostly from web photos, and its boxes were drafted by an AI assistant and only checked by the team, not by craft experts; pilot of $\le$100 crops per class; test split reused once; near-duplicate review was manual and may miss pairs; classical and deep uncertainty measured differently; Colab hardware varies, so times compare only within one run; a predicted motif says nothing about authenticity or origin.}
+
+\section{Conclusion}\label{sec:conclusion}
+\teamwrite{Answer the research question in one sentence with the key number. Say what the Saudi pilot shows: open Saudi motif data is too scarce today, which is itself a finding; give the feasibility numbers as descriptive only. Future work: a larger Saudi set with field photos and craft experts' labels, a held-out Saudi test set, transfer from PERU28 to Saudi motifs, and a statistical test over folds/seeds.}
+
+\section*{AI Use}
+\teamwrite{Short declaration matching 4\_Appendix: which tools, for what (including that the Saudi pilot boxes were drafted by Claude and checked by the team), and that AI-generated content is under 25\%.}
+
+\bibliography{references}
+
+\end{document}

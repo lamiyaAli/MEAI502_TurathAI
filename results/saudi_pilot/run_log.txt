@@ -1,0 +1,207 @@
+ class_id          class_name  crops  photos  groups   craft
+        0      qatt_triangles     15       3       3 Al-Qatt
+        1        qatt_rhombus      9       2       2 Al-Qatt
+        2 qatt_parallel_lines     16       5       3 Al-Qatt
+        3         qatt_niches      4       2       2 Al-Qatt
+        4           sadu_tree      6       2       2    Sadu
+        5 sadu_geometric_band     37      10      10    Sadu
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_128_no_top.h5
+
+[1m      0/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step
+[1m5406720/9406464[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m9406464/9406464[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+         class_name   craft  crops  groups  nn_same_class  chance_same_class  nn_same_craft                  feature_space
+        qatt_niches Al-Qatt      4       2       0.000000           0.027619       0.500000 MobileNetV2 (ImageNet, frozen)
+qatt_parallel_lines Al-Qatt     16       3       0.062500           0.119405       0.500000 MobileNetV2 (ImageNet, frozen)
+       qatt_rhombus Al-Qatt      9       2       0.000000           0.043827       0.333333 MobileNetV2 (ImageNet, frozen)
+     qatt_triangles Al-Qatt     15       3       0.333333           0.130730       0.933333 MobileNetV2 (ImageNet, frozen)
+sadu_geometric_band    Sadu     37      10       0.621622           0.394811       0.729730 MobileNetV2 (ImageNet, frozen)
+          sadu_tree    Sadu      6       2       0.166667           0.037269       1.000000 MobileNetV2 (ImageNet, frozen)
+                ALL       -     87      13       0.344828                NaN       0.689655 MobileNetV2 (ImageNet, frozen)
+Pilot mode: craft (fewer than 2 motif classes pass; Sadu vs Al-Qatt is classified instead)
+                            Feature extractor  Dims  NN same motif  Chance motif  NN same craft  Chance craft  Mode                                Head  Macro-F1 mean  Macro-F1 std  Folds
+                 HOG+Colour+LBP (no transfer)  1914       0.356322      0.220781       0.574713      0.431086 craft Logistic regression (C=1, balanced)       0.609960      0.166170      3
+               MobileNetV2, ImageNet only (A)  1280       0.344828      0.220781       0.689655      0.431086 craft Logistic regression (C=1, balanced)       0.612073      0.103100      3
+MobileNetV2, ImageNet + PERU28 fine-tuned (B)  1280       0.321839      0.220781       0.678161      0.431086 craft Logistic regression (C=1, balanced)       0.602470      0.088746      3
+Epoch 1/15
+2/2 - 39s - 19s/step - accuracy: 0.4286 - loss: 1.0889 - val_accuracy: 0.3846 - val_loss: 1.1418
+Epoch 2/15
+2/2 - 0s - 102ms/step - accuracy: 0.7551 - loss: 0.5581 - val_accuracy: 0.5385 - val_loss: 1.0279
+Epoch 3/15
+2/2 - 0s - 93ms/step - accuracy: 0.8163 - loss: 0.3954 - val_accuracy: 0.6154 - val_loss: 0.8313
+Epoch 4/15
+2/2 - 0s - 93ms/step - accuracy: 0.8980 - loss: 0.3414 - val_accuracy: 0.6923 - val_loss: 0.6830
+Epoch 5/15
+2/2 - 0s - 92ms/step - accuracy: 0.9184 - loss: 0.2775 - val_accuracy: 0.8462 - val_loss: 0.5751
+Epoch 6/15
+2/2 - 0s - 96ms/step - accuracy: 0.9184 - loss: 0.2070 - val_accuracy: 0.8462 - val_loss: 0.5621
+Epoch 7/15
+2/2 - 0s - 51ms/step - accuracy: 0.9388 - loss: 0.1543 - val_accuracy: 0.8462 - val_loss: 0.5760
+Epoch 8/15
+2/2 - 0s - 51ms/step - accuracy: 0.9388 - loss: 0.1398 - val_accuracy: 0.8462 - val_loss: 0.6056
+Epoch 9/15
+2/2 - 0s - 54ms/step - accuracy: 0.9796 - loss: 0.1600 - val_accuracy: 0.8462 - val_loss: 0.6116
+Epoch 1/15
+2/2 - 11s - 6s/step - accuracy: 0.5510 - loss: 0.8827 - val_accuracy: 0.4615 - val_loss: 1.1222
+Epoch 2/15
+2/2 - 0s - 113ms/step - accuracy: 0.5510 - loss: 0.8015 - val_accuracy: 0.5385 - val_loss: 0.9891
+Epoch 3/15
+2/2 - 0s - 93ms/step - accuracy: 0.6939 - loss: 0.6346 - val_accuracy: 0.6154 - val_loss: 0.7831
+Epoch 4/15
+2/2 - 0s - 91ms/step - accuracy: 0.7959 - loss: 0.3773 - val_accuracy: 0.7692 - val_loss: 0.6220
+Epoch 5/15
+2/2 - 0s - 91ms/step - accuracy: 0.8163 - loss: 0.3754 - val_accuracy: 0.8462 - val_loss: 0.5225
+Epoch 6/15
+2/2 - 0s - 154ms/step - accuracy: 0.8776 - loss: 0.3056 - val_accuracy: 0.8462 - val_loss: 0.5137
+Epoch 7/15
+2/2 - 0s - 95ms/step - accuracy: 0.9388 - loss: 0.1925 - val_accuracy: 0.8462 - val_loss: 0.5068
+Epoch 8/15
+2/2 - 0s - 113ms/step - accuracy: 0.9184 - loss: 0.2205 - val_accuracy: 0.8462 - val_loss: 0.4614
+Epoch 9/15
+2/2 - 0s - 111ms/step - accuracy: 0.9184 - loss: 0.1645 - val_accuracy: 0.8462 - val_loss: 0.4328
+Epoch 10/15
+2/2 - 0s - 102ms/step - accuracy: 1.0000 - loss: 0.1026 - val_accuracy: 0.8462 - val_loss: 0.4058
+Epoch 11/15
+2/2 - 0s - 103ms/step - accuracy: 0.9184 - loss: 0.1503 - val_accuracy: 0.8462 - val_loss: 0.3838
+Epoch 12/15
+2/2 - 0s - 110ms/step - accuracy: 0.9592 - loss: 0.1156 - val_accuracy: 0.8462 - val_loss: 0.3447
+Epoch 13/15
+2/2 - 0s - 150ms/step - accuracy: 0.9592 - loss: 0.1566 - val_accuracy: 0.8462 - val_loss: 0.3051
+Epoch 14/15
+2/2 - 0s - 123ms/step - accuracy: 0.9592 - loss: 0.1166 - val_accuracy: 0.8462 - val_loss: 0.2555
+Epoch 15/15
+2/2 - 0s - 109ms/step - accuracy: 0.9388 - loss: 0.1062 - val_accuracy: 0.8462 - val_loss: 0.2295
+Epoch 1/15
+2/2 - 8s - 4s/step - accuracy: 1.0000 - loss: 0.0639 - val_accuracy: 0.8462 - val_loss: 0.3826
+Epoch 2/15
+2/2 - 2s - 1s/step - accuracy: 1.0000 - loss: 0.0532 - val_accuracy: 0.8462 - val_loss: 0.3634
+Epoch 3/15
+2/2 - 0s - 123ms/step - accuracy: 0.9796 - loss: 0.0455 - val_accuracy: 0.8462 - val_loss: 0.2624
+Epoch 4/15
+2/2 - 0s - 122ms/step - accuracy: 1.0000 - loss: 0.0170 - val_accuracy: 0.8462 - val_loss: 0.1886
+Epoch 5/15
+2/2 - 0s - 122ms/step - accuracy: 0.9796 - loss: 0.0493 - val_accuracy: 0.8462 - val_loss: 0.1651
+Epoch 6/15
+2/2 - 0s - 122ms/step - accuracy: 1.0000 - loss: 0.0149 - val_accuracy: 0.8462 - val_loss: 0.1618
+Epoch 7/15
+2/2 - 0s - 79ms/step - accuracy: 1.0000 - loss: 0.0136 - val_accuracy: 0.8462 - val_loss: 0.1738
+Epoch 8/15
+2/2 - 0s - 78ms/step - accuracy: 1.0000 - loss: 0.0341 - val_accuracy: 0.8462 - val_loss: 0.2073
+Epoch 9/15
+2/2 - 0s - 76ms/step - accuracy: 1.0000 - loss: 0.0119 - val_accuracy: 0.8462 - val_loss: 0.2368
+fold 0 done
+Epoch 1/15
+2/2 - 36s - 18s/step - accuracy: 0.5897 - loss: 0.9050 - val_accuracy: 1.0000 - val_loss: 0.2166
+Epoch 2/15
+2/2 - 0s - 105ms/step - accuracy: 0.7179 - loss: 0.5614 - val_accuracy: 1.0000 - val_loss: 0.1932
+Epoch 3/15
+2/2 - 0s - 57ms/step - accuracy: 0.7949 - loss: 0.4019 - val_accuracy: 1.0000 - val_loss: 0.2071
+Epoch 4/15
+2/2 - 0s - 79ms/step - accuracy: 0.8462 - loss: 0.3496 - val_accuracy: 1.0000 - val_loss: 0.2086
+Epoch 5/15
+2/2 - 0s - 80ms/step - accuracy: 0.8205 - loss: 0.3240 - val_accuracy: 1.0000 - val_loss: 0.1984
+Epoch 1/15
+2/2 - 8s - 4s/step - accuracy: 0.6923 - loss: 0.5949 - val_accuracy: 1.0000 - val_loss: 0.1252
+Epoch 2/15
+2/2 - 0s - 88ms/step - accuracy: 0.6923 - loss: 0.7139 - val_accuracy: 1.0000 - val_loss: 0.1615
+Epoch 3/15
+2/2 - 0s - 66ms/step - accuracy: 0.7949 - loss: 0.5341 - val_accuracy: 1.0000 - val_loss: 0.2110
+Epoch 4/15
+2/2 - 0s - 64ms/step - accuracy: 0.7436 - loss: 0.4512 - val_accuracy: 1.0000 - val_loss: 0.2259
+Epoch 1/15
+2/2 - 7s - 4s/step - accuracy: 0.7179 - loss: 0.6923 - val_accuracy: 1.0000 - val_loss: 0.1808
+Epoch 2/15
+2/2 - 0s - 101ms/step - accuracy: 0.8205 - loss: 0.3940 - val_accuracy: 1.0000 - val_loss: 0.1668
+Epoch 3/15
+2/2 - 0s - 95ms/step - accuracy: 0.8462 - loss: 0.3605 - val_accuracy: 1.0000 - val_loss: 0.1486
+Epoch 4/15
+2/2 - 0s - 98ms/step - accuracy: 0.8974 - loss: 0.2345 - val_accuracy: 1.0000 - val_loss: 0.1288
+Epoch 5/15
+2/2 - 0s - 155ms/step - accuracy: 0.8974 - loss: 0.2546 - val_accuracy: 1.0000 - val_loss: 0.1240
+Epoch 6/15
+2/2 - 0s - 63ms/step - accuracy: 0.9487 - loss: 0.2011 - val_accuracy: 1.0000 - val_loss: 0.1351
+Epoch 7/15
+2/2 - 0s - 68ms/step - accuracy: 0.9744 - loss: 0.1614 - val_accuracy: 1.0000 - val_loss: 0.1664
+Epoch 8/15
+2/2 - 0s - 62ms/step - accuracy: 1.0000 - loss: 0.0868 - val_accuracy: 1.0000 - val_loss: 0.2002
+fold 1 done
+Epoch 1/15
+2/2 - 26s - 13s/step - accuracy: 0.5455 - loss: 0.8243 - val_accuracy: 0.8571 - val_loss: 0.3774
+Epoch 2/15
+2/2 - 0s - 137ms/step - accuracy: 0.6545 - loss: 0.5715 - val_accuracy: 0.8571 - val_loss: 0.2950
+Epoch 3/15
+2/2 - 0s - 133ms/step - accuracy: 0.8000 - loss: 0.4533 - val_accuracy: 0.7857 - val_loss: 0.2889
+Epoch 4/15
+2/2 - 0s - 135ms/step - accuracy: 0.9273 - loss: 0.3162 - val_accuracy: 0.7857 - val_loss: 0.2883
+Epoch 5/15
+2/2 - 0s - 122ms/step - accuracy: 0.8909 - loss: 0.2635 - val_accuracy: 0.7857 - val_loss: 0.2801
+Epoch 6/15
+2/2 - 0s - 133ms/step - accuracy: 0.9273 - loss: 0.2737 - val_accuracy: 0.8571 - val_loss: 0.2601
+Epoch 7/15
+2/2 - 0s - 153ms/step - accuracy: 0.9818 - loss: 0.1442 - val_accuracy: 0.8571 - val_loss: 0.2359
+Epoch 8/15
+2/2 - 1s - 275ms/step - accuracy: 0.9636 - loss: 0.1680 - val_accuracy: 0.8571 - val_loss: 0.2239
+Epoch 9/15
+2/2 - 0s - 180ms/step - accuracy: 0.9818 - loss: 0.1043 - val_accuracy: 0.9286 - val_loss: 0.2180
+Epoch 10/15
+2/2 - 0s - 138ms/step - accuracy: 0.9455 - loss: 0.1283 - val_accuracy: 0.9286 - val_loss: 0.2114
+Epoch 11/15
+2/2 - 0s - 130ms/step - accuracy: 0.9818 - loss: 0.0793 - val_accuracy: 0.9286 - val_loss: 0.2103
+Epoch 12/15
+2/2 - 0s - 74ms/step - accuracy: 1.0000 - loss: 0.0469 - val_accuracy: 0.9286 - val_loss: 0.2108
+Epoch 13/15
+2/2 - 0s - 54ms/step - accuracy: 1.0000 - loss: 0.0572 - val_accuracy: 0.9286 - val_loss: 0.2120
+Epoch 14/15
+2/2 - 0s - 50ms/step - accuracy: 0.9818 - loss: 0.0766 - val_accuracy: 0.9286 - val_loss: 0.2128
+Epoch 1/15
+2/2 - 6s - 3s/step - accuracy: 0.5273 - loss: 0.9217 - val_accuracy: 0.8571 - val_loss: 0.4287
+Epoch 2/15
+2/2 - 0s - 94ms/step - accuracy: 0.7091 - loss: 0.6849 - val_accuracy: 0.8571 - val_loss: 0.4268
+Epoch 3/15
+2/2 - 0s - 59ms/step - accuracy: 0.7091 - loss: 0.5401 - val_accuracy: 0.8571 - val_loss: 0.4280
+Epoch 4/15
+2/2 - 0s - 94ms/step - accuracy: 0.8182 - loss: 0.4356 - val_accuracy: 0.8571 - val_loss: 0.4234
+Epoch 5/15
+2/2 - 0s - 101ms/step - accuracy: 0.8182 - loss: 0.3530 - val_accuracy: 0.8571 - val_loss: 0.3610
+Epoch 6/15
+2/2 - 0s - 94ms/step - accuracy: 0.8182 - loss: 0.3188 - val_accuracy: 0.8571 - val_loss: 0.2979
+Epoch 7/15
+2/2 - 0s - 97ms/step - accuracy: 0.8727 - loss: 0.2546 - val_accuracy: 0.8571 - val_loss: 0.2459
+Epoch 8/15
+2/2 - 0s - 121ms/step - accuracy: 0.9273 - loss: 0.2287 - val_accuracy: 0.8571 - val_loss: 0.2260
+Epoch 9/15
+2/2 - 0s - 139ms/step - accuracy: 0.9818 - loss: 0.1357 - val_accuracy: 0.8571 - val_loss: 0.2226
+Epoch 10/15
+2/2 - 0s - 94ms/step - accuracy: 0.9455 - loss: 0.1730 - val_accuracy: 0.8571 - val_loss: 0.2308
+Epoch 11/15
+2/2 - 0s - 87ms/step - accuracy: 0.9455 - loss: 0.1392 - val_accuracy: 0.8571 - val_loss: 0.2558
+Epoch 12/15
+2/2 - 0s - 93ms/step - accuracy: 0.8909 - loss: 0.1502 - val_accuracy: 0.8571 - val_loss: 0.2808
+Epoch 1/15
+2/2 - 8s - 4s/step - accuracy: 0.9636 - loss: 0.1690 - val_accuracy: 0.8571 - val_loss: 0.2878
+Epoch 2/15
+2/2 - 0s - 70ms/step - accuracy: 0.9455 - loss: 0.1242 - val_accuracy: 0.7857 - val_loss: 0.3134
+Epoch 3/15
+2/2 - 0s - 67ms/step - accuracy: 0.9636 - loss: 0.1130 - val_accuracy: 0.7857 - val_loss: 0.2923
+Epoch 4/15
+2/2 - 0s - 102ms/step - accuracy: 1.0000 - loss: 0.0583 - val_accuracy: 0.8571 - val_loss: 0.2740
+Epoch 5/15
+2/2 - 0s - 104ms/step - accuracy: 0.9273 - loss: 0.1603 - val_accuracy: 0.8571 - val_loss: 0.2666
+Epoch 6/15
+2/2 - 0s - 64ms/step - accuracy: 1.0000 - loss: 0.0356 - val_accuracy: 0.7857 - val_loss: 0.2690
+Epoch 7/15
+2/2 - 0s - 64ms/step - accuracy: 1.0000 - loss: 0.0221 - val_accuracy: 0.7857 - val_loss: 0.2716
+Epoch 8/15
+2/2 - 0s - 82ms/step - accuracy: 1.0000 - loss: 0.0400 - val_accuracy: 0.7857 - val_loss: 0.2830
+fold 2 done
+                                   Model  Macro-F1 mean  Macro-F1 std  Accuracy mean  Accuracy std  Folds  Crops  Classes
+                   Dummy (Most Frequent)       0.179537      0.164931       0.250909      0.240743      3     87        2
+      HOG + Logistic Regression (C=0.01)       0.570707      0.086155       0.741818      0.233493      3     87        2
+HOG+Colour+LBP + RBF-SVM (PERU28 config)       0.520974      0.020263       0.707576      0.256177      3     87        2
+                 MobileNetV2 DL-1 frozen       0.616459      0.200122       0.708586      0.079258      3     87        2
+       MobileNetV2 DL-3 fine-tuned + aug       0.641278      0.216924       0.768081      0.155199      3     87        2
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1797001280.938753   12754 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+WARNING:tensorflow:5 out of the last 7 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x78943fdfc2c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 9 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x78943fdfc2c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.

@@ -1,0 +1,26 @@
+{
+  "photos": 15,
+  "crops": 87,
+  "groups": 13,
+  "classes_labelled": 6,
+  "classes_passing": 1,
+  "crafts": [
+    {
+      "craft": "Al-Qatt",
+      "crops": 44,
+      "groups": 3
+    },
+    {
+      "craft": "Sadu",
+      "crops": 43,
+      "groups": 10
+    }
+  ],
+  "thresholds": {
+    "min_crops": 30,
+    "min_groups": 8,
+    "n_folds": 3
+  },
+  "mode": "craft",
+  "reason": "fewer than 2 motif classes pass; Sadu vs Al-Qatt is classified instead"
+}

@@ -1,0 +1,98 @@
+{
+  "project": "Turath AI",
+  "milestone": "MEAI 502 - Milestone 3",
+  "dataset": {
+    "name": "CHINTEXDB-PERU28",
+    "domain": "Peruvian textile iconography",
+    "num_classes": 28,
+    "pilot_crops": 2799,
+    "train_crops": 1908,
+    "validation_crops": 411,
+    "test_crops": 480,
+    "split_seed": 42,
+    "split_group": "source_image",
+    "test_status": "Not evaluated"
+  },
+  "primary_metric": "Macro-F1",
+  "secondary_metric": "Accuracy",
+  "experiments": [
+    {
+      "name": "Dummy",
+      "method": "Most frequent class",
+      "status": "Completed"
+    },
+    {
+      "name": "HOG + Logistic Regression",
+      "tuned_parameter": "C",
+      "candidate_values": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "selection_metric": "Validation Macro-F1",
+      "selected_C": 0.01,
+      "status": "Completed"
+    },
+    {
+      "name": "HOG + Linear SVM",
+      "tuned_parameter": "C",
+      "candidate_values": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "selection_metric": "Validation Macro-F1",
+      "selected_C": 0.01,
+      "status": "Completed"
+    },
+    {
+      "name": "MobileNetV2",
+      "pretraining": "ImageNet",
+      "backbone": "Frozen",
+      "training": "28-class classification head",
+      "learning_rate": 0.001,
+      "max_epochs": 15,
+      "early_stopping_patience": 3,
+      "selection_metric": "Validation loss",
+      "status": "Completed"
+    },
+    {
+      "name": "MobileNetV2 repeated head training",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "fixed_backbone_features": true,
+      "status": "Completed"
+    }
+  ],
+  "experimental_controls": [
+    "Fixed pilot image manifest",
+    "Fixed source-image-grouped data split",
+    "Same 28 target classes",
+    "Same 128x128 image crop resolution",
+    "Training-only model fitting",
+    "Validation-only hyperparameter selection",
+    "Held-out test set"
+  ],
+  "known_limitations": [
+    "Pilot crops were sampled before splitting source images.",
+    "Physical textile identity was not verified across splits.",
+    "Near-duplicate image leakage has not been fully audited.",
+    "Some validation classes have few samples.",
+    "Only three random seeds were evaluated for the repeated-head experiment.",
+    "The repeated-head experiment is not identical to the original end-to-end Keras training pipeline.",
+    "MobileNetV2 uses external ImageNet pretraining.",
+    "The dataset represents Peruvian, not Saudi, heritage imagery.",
+    "Pilot crop files are not included in the Drive backup."
+  ],
+  "software_versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "scikit_image": "0.25.2",
+    "tensorflow": "2.21.0"
+  }
+}
