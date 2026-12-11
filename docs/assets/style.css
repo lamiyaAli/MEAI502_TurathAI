@@ -1,47 +1,74 @@
-/* Palette inspired by Al-Sadu weaving (deep red, black, undyed wool) and Al-Qatt Al-Asiri wall painting
-   (green, cobalt blue, yellow, orange, magenta), kept close to the final presentation. */
-:root { --ink:#1C1A1A; --red:#9E1B24; --sadu-dark:#2A1416; --wool:#F7F1E6; --paper:#FBF7EF; --sand:#EADFCB;
-        --green:#1E8C4A; --blue:#1F4FA3; --yellow:#F2B705; --orange:#E8702A; --magenta:#C2185B; --muted:#5F5652; }
+/* Al-Qatt Al-Asiri style: a whitewashed wall painted with bands of primary colours
+   (red, yellow, black, blue, with green and orange), triangles (Al-Rukun), rhombus chains (Al-Balsanah),
+   parallel lines (Al-Amshat), niches (Al-Mahareeb) and a bottom band (Al-Kaf). Sadu red/black kept as a second accent. */
+:root { --ink:#141414; --red:#D7262E; --yellow:#F6C01B; --blue:#1E4FB5; --green:#1E9A50; --orange:#EE7B22; --magenta:#C2185B;
+        --wall:#FFFDF7; --plaster:#F4EFE4; --muted:#55504A; --sadu:#9E1B24; }
 * { box-sizing: border-box; }
-body { margin:0; font-family: "Source Sans 3", "Source Sans Pro", Calibri, Arial, sans-serif; color:var(--ink); line-height:1.6; background:var(--paper); }
-.wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+body { margin:0; font-family: "Source Sans 3", "Source Sans Pro", Calibri, Arial, sans-serif; color:var(--ink); line-height:1.6; background:var(--wall); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-/* Al-Qatt triangle strip: alternating coloured triangles, as on painted Asiri walls */
-.qatt-strip { height: 22px; background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22'%3E%3Cpath d='M0 22 L12 0 L24 22Z' fill='%239E1B24'/%3E%3Cpath d='M24 22 L36 0 L48 22Z' fill='%231E8C4A'/%3E%3Cpath d='M48 22 L60 0 L72 22Z' fill='%23F2B705'/%3E%3Cpath d='M72 22 L84 0 L96 22Z' fill='%231F4FA3'/%3E%3Cpath d='M96 22 L108 0 L120 22Z' fill='%23E8702A'/%3E%3C/svg%3E") repeat-x; }
-/* Al-Sadu band: white diamonds on black between red stripes */
+/* Al-Rukun: row of coloured triangles */
+.qatt-strip { height: 26px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='26'%3E%3Cpath d='M0 26 L13 0 L26 26Z' fill='%23D7262E'/%3E%3Cpath d='M26 26 L39 0 L52 26Z' fill='%23F6C01B'/%3E%3Cpath d='M52 26 L65 0 L78 26Z' fill='%231E4FB5'/%3E%3Cpath d='M78 26 L91 0 L104 26Z' fill='%231E9A50'/%3E%3Cpath d='M104 26 L117 0 L130 26Z' fill='%23141414'/%3E%3Cpath d='M130 26 L143 0 L156 26Z' fill='%23EE7B22'/%3E%3C/svg%3E") repeat-x; }
+.qatt-strip.down { transform: scaleY(-1); }
+/* Al-Balsanah: chain of rhombuses between black lines */
+.rhombus-chain { height: 34px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='34'%3E%3Crect width='68' height='34' fill='%23FFFDF7'/%3E%3Crect width='68' height='3' fill='%23141414'/%3E%3Crect y='31' width='68' height='3' fill='%23141414'/%3E%3Cpath d='M17 5 L29 17 L17 29 L5 17Z' fill='%23D7262E'/%3E%3Cpath d='M17 11 L23 17 L17 23 L11 17Z' fill='%23F6C01B'/%3E%3Cpath d='M51 5 L63 17 L51 29 L39 17Z' fill='%231E4FB5'/%3E%3Cpath d='M51 11 L57 17 L51 23 L45 17Z' fill='%23FFFDF7'/%3E%3C/svg%3E") repeat-x; }
+/* Al-Amshat: parallel coloured lines */
+.amshat { height: 18px; background: linear-gradient(var(--red) 0 3px, var(--wall) 3px 5px, var(--yellow) 5px 8px, var(--wall) 8px 10px, var(--ink) 10px 13px, var(--wall) 13px 15px, var(--blue) 15px 18px); }
+/* Al-Kaf: green band at the foot of the wall, as in Asiri rooms */
+.kaf { height: 46px; background: var(--green); border-top: 4px solid var(--ink); }
+/* Al-Sadu band kept from the slides */
 .sadu-band { height: 30px; background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect width='30' height='30' fill='%231C1A1A'/%3E%3Crect width='30' height='5' fill='%239E1B24'/%3E%3Crect y='25' width='30' height='5' fill='%239E1B24'/%3E%3Cpath d='M15 8 L22 15 L15 22 L8 15Z' fill='%23F7F1E6'/%3E%3Cpath d='M15 12 L18 15 L15 18 L12 15Z' fill='%239E1B24'/%3E%3C/svg%3E") repeat-x; }
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect width='30' height='30' fill='%23141414'/%3E%3Crect width='30' height='5' fill='%239E1B24'/%3E%3Crect y='25' width='30' height='5' fill='%239E1B24'/%3E%3Cpath d='M15 8 L22 15 L15 22 L8 15Z' fill='%23FFFDF7'/%3E%3Cpath d='M15 12 L18 15 L15 18 L12 15Z' fill='%239E1B24'/%3E%3C/svg%3E") repeat-x; }
 
-.hero { background: var(--sadu-dark); color:var(--wool); padding: 54px 0 40px; }
-.hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight:700; font-size: 3.5rem; letter-spacing:.04em; text-transform: uppercase; margin: 6px 0; line-height:1.1; }
-.hero h1 span[lang="ar"] { text-transform:none; letter-spacing:0; color: var(--yellow); }
-.kicker { color: #D9C9B0; margin:0; font-size:.95rem; }
-.lead { font-size: 1.25rem; max-width: 740px; color: #F3D9A4; }
+.hero { background: var(--wall); color:var(--ink); padding: 44px 0 34px; text-align:center; }
+.hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight:700; font-size: 3.6rem; letter-spacing:.05em; text-transform: uppercase; margin: 6px 0; line-height:1.1; }
+.hero h1 span[lang="ar"] { text-transform:none; letter-spacing:0; color: var(--red); }
+.kicker { color: var(--muted); margin:0; font-size:.95rem; }
+.lead { font-size: 1.22rem; max-width: 740px; margin: 10px auto; color: var(--blue); }
 .buttons { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
-.btn { background: var(--red); color:var(--wool); padding:10px 18px; border-radius:3px; text-decoration:none; font-weight:600; border-bottom: 3px solid var(--yellow); }
-.btn:nth-child(4n+2) { background: var(--green); } .btn:nth-child(4n+3) { background: var(--blue); } .btn:nth-child(4n) { background: var(--orange); }
-.btn:hover { filter: brightness(1.1); }
+.hero .buttons { justify-content:center; }
+.btn { background: var(--red); color:#fff; padding:10px 18px; border-radius:2px; text-decoration:none; font-weight:700; border:3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.btn:nth-child(4n+2) { background: var(--yellow); color: var(--ink); } .btn:nth-child(4n+3) { background: var(--blue); } .btn:nth-child(4n) { background: var(--green); }
+.btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
 
 section { padding: 34px 0 8px; }
-h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight:700; font-size:2.05rem; margin:0 0 14px; color: var(--ink); }
-/* Al-Qatt parallel lines under each heading */
-h2::after { content:""; display:block; width:96px; height:12px; margin-top:6px;
-  background: linear-gradient(var(--red) 0 3px, transparent 3px 4.5px, var(--green) 4.5px 7.5px, transparent 7.5px 9px, var(--blue) 9px 12px); }
-h3 { font-size:1.1rem; margin:22px 0 8px; color: var(--red); }
+/* headings sit in a painted niche (Al-Mahareeb): coloured block with a pointed top */
+h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight:700; font-size:2.05rem; margin:0 0 14px; padding-left: 40px; position:relative; }
+h2::before { content:""; position:absolute; left:0; top:.25em; width:26px; height:1.05em;
+  background: linear-gradient(var(--yellow) 0 0) center/10px 60% no-repeat, var(--red);
+  clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%); }
+section:nth-of-type(4n+2) h2::before { background: linear-gradient(var(--wall) 0 0) center/10px 60% no-repeat, var(--blue); }
+section:nth-of-type(4n+3) h2::before { background: linear-gradient(var(--yellow) 0 0) center/10px 60% no-repeat, var(--green); }
+section:nth-of-type(4n) h2::before { background: linear-gradient(var(--red) 0 0) center/10px 60% no-repeat, var(--ink); }
+h2::after { content:""; display:block; height:9px; margin-top:6px; margin-left:-40px;
+  background: linear-gradient(var(--red) 0 3px, transparent 3px 6px, var(--ink) 6px 9px); }
+h3 { font-size:1.1rem; margin:22px 0 8px; color: var(--blue); }
 a { color: var(--blue); }
 figure { margin:0 0 12px; } svg { width:100%; height:auto; }
-svg .n { fill: var(--sand); } svg .c { fill: #CFE8D8; } svg .d { fill: #F4D4D2; } svg .t { fill: #FBE7A8; }
+svg .n { fill: #FFF3C4; } svg .c { fill: #D5ECDD; } svg .d { fill: #F8D3D3; } svg .t { fill: #D6E0F5; }
 figcaption, .small, .note { color: var(--muted); font-size: .92rem; }
-table { width:100%; border-collapse: collapse; margin: 8px 0 4px; font-size:.97rem; background:#fff; }
-th, td { text-align:left; padding: 7px 10px; border-bottom: 1px solid var(--sand); }
-th { background: var(--ink); color: var(--wool); }
+table { width:100%; border-collapse: collapse; margin: 8px 0 4px; font-size:.97rem; background:#fff; border:2px solid var(--ink); }
+th, td { text-align:left; padding: 7px 10px; border-bottom: 1px solid #E3DCCD; }
+th { background: var(--ink); color: #fff; border-bottom: 4px solid var(--yellow); }
+tbody tr:nth-child(even) td { background: #FBF8F0; }
 .missing { color: var(--red); font-weight:700; text-align:center; }
 .team { padding-left: 18px; }
-footer { padding: 26px 20px 34px; }
-code { background: var(--sand); padding: 1px 4px; border-radius:3px; }
-figure img { width:100%; height:auto; border:1px solid var(--sand); border-radius:4px; background:#fff; }
+footer { padding: 18px 20px 26px; text-align:center; }
+code { background: var(--plaster); padding: 1px 4px; border-radius:2px; }
+figure img { width:100%; height:auto; border:3px solid var(--ink); background:#fff; }
 section .buttons { margin: 12px 0 6px; }
 .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
 @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } .hero h1 { font-size:2.4rem; } }
-.refs li { margin-bottom: 4px; }
+/* motif swatches */
+.motifs { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap:12px; margin: 10px 0 6px; }
+.motif { background:#fff; border:2px solid var(--ink); padding:8px; text-align:center; font-size:.9rem; }
+.motif .sw { height:46px; margin-bottom:6px; }
+.sw.rukun { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='46'%3E%3Cpath d='M0 46 L13 0 L26 46Z' fill='%23D7262E'/%3E%3Cpath d='M26 46 L39 0 L52 46Z' fill='%231E4FB5'/%3E%3C/svg%3E") repeat-x center/auto 100%; }
+.sw.balsanah { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M23 0 L46 23 L23 46 L0 23Z' fill='%231E9A50'/%3E%3Cpath d='M23 10 L36 23 L23 36 L10 23Z' fill='%23F6C01B'/%3E%3C/svg%3E") repeat-x center/auto 100%; }
+.sw.amshat { background: linear-gradient(var(--red) 0 7px, #fff 7px 12px, var(--ink) 12px 19px, #fff 19px 24px, var(--yellow) 24px 31px, #fff 31px 36px, var(--blue) 36px 43px, #fff 43px); }
+.sw.mahareeb { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='46'%3E%3Cpath d='M6 46 L6 16 L20 2 L34 16 L34 46Z' fill='%23EE7B22'/%3E%3Cpath d='M13 46 L13 20 L20 12 L27 20 L27 46Z' fill='%23141414'/%3E%3C/svg%3E") repeat-x center/auto 100%; }
+.sw.shabakah { background: conic-gradient(var(--blue) 25%, var(--yellow) 0 50%, var(--blue) 0 75%, var(--yellow) 0) 0 0/23px 23px; }
+.sw.sadu { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect width='46' height='46' fill='%23141414'/%3E%3Crect width='46' height='7' fill='%239E1B24'/%3E%3Crect y='39' width='46' height='7' fill='%239E1B24'/%3E%3Cpath d='M23 11 L35 23 L23 35 L11 23Z' fill='%23FFFDF7'/%3E%3C/svg%3E") repeat-x center/auto 100%; }
+.motif code { font-size:.72rem; word-break: break-all; }

@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="qatt-strip" aria-hidden="true"></div>
+<div class="amshat" aria-hidden="true"></div>
+<div class="qatt-strip down" aria-hidden="true"></div>
 <header class="hero">
   <div class="wrap">
     <p class="kicker">MEAI502 Applied Machine Learning · Effat University · Fall 2026</p>
@@ -24,7 +25,9 @@
     </nav>
   </div>
 </header>
-<div class="sadu-band" aria-hidden="true"></div>
+<div class="qatt-strip" aria-hidden="true"></div>
+<div class="rhombus-chain" aria-hidden="true"></div>
+<div class="amshat" aria-hidden="true"></div>
 
 <main class="wrap">
 <section>
@@ -41,7 +44,7 @@
   <h2>Stage 1: method (PERU28)</h2>
   <figure>
     <svg viewBox="0 0 760 170" role="img" aria-label="Pipeline: photos to crops to group split, then classical models and MobileNetV2, then one test evaluation">
-      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9E1B24"/></marker></defs>
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D7262E"/></marker></defs>
       <g font-family="Calibri, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#1C1A1A">
         <rect x="10" y="20" width="140" height="50" rx="10" class="n"/><text x="80" y="41">878 photos</text><text x="80" y="58">YOLO labels</text>
         <rect x="190" y="20" width="140" height="50" rx="10" class="n"/><text x="260" y="41">2,799 crops</text><text x="260" y="58">128 × 128</text>
@@ -49,7 +52,7 @@
         <rect x="580" y="0" width="170" height="50" rx="10" class="c"/><text x="665" y="21">5 classical models</text><text x="665" y="38">HOG vs +colour+LBP</text>
         <rect x="580" y="70" width="170" height="50" rx="10" class="d"/><text x="665" y="91">MobileNetV2</text><text x="665" y="108">frozen / +aug / +fine-tune</text>
         <rect x="370" y="115" width="160" height="45" rx="10" class="t"/><text x="450" y="134">Test split, once</text><text x="450" y="150">(no tuning on test)</text>
-        <g stroke="#9E1B24" stroke-width="2" fill="none" marker-end="url(#a)">
+        <g stroke="#D7262E" stroke-width="2" fill="none" marker-end="url(#a)">
           <path d="M150 45 H188"/><path d="M330 45 H368"/><path d="M530 40 L578 25"/><path d="M530 50 L578 95"/><path d="M580 105 L532 132"/><path d="M590 50 L534 120"/>
         </g>
       </g>
@@ -92,6 +95,15 @@
     <div><strong style="color:var(--red)">Al-Sadu weaving</strong><p class="small">Bedouin tent and rug weaving in deep red, black and undyed wool, with bands of diamonds, triangles and "horse teeth", and the pictographic <em>shajarah</em> (tree) band.</p></div>
     <div><strong style="color:var(--green)">Al-Qatt Al-Asiri</strong><p class="small">Interior wall painting by women in Asir, in bright green, blue, yellow, orange and red: rows of triangles, diamond chains, parallel line bands and painted niches.</p></div>
   </div>
+  <div class="motifs" aria-label="Motif shapes used in this project">
+    <div class="motif"><div class="sw rukun"></div>Al-Rukun, triangles<br><code>qatt_triangles</code></div>
+    <div class="motif"><div class="sw balsanah"></div>Al-Balsanah, rhombus<br><code>qatt_rhombus</code></div>
+    <div class="motif"><div class="sw amshat"></div>Al-Amshat, parallel lines<br><code>qatt_parallel_lines</code></div>
+    <div class="motif"><div class="sw mahareeb"></div>Al-Mahareeb, niches<br><code>qatt_niches</code></div>
+    <div class="motif"><div class="sw shabakah"></div>Al-Shabakah, squares<br><span class="small">not labelled</span></div>
+    <div class="motif"><div class="sw sadu"></div>Sadu geometric band<br><code>sadu_geometric_band</code></div>
+  </div>
+  <p class="small">Simple drawings of each motif in the craft's own colours; the Arabic motif names follow Saudipedia's Al-Qatt Al-Asiri article.</p>
   <figure>
     <img src="assets/saudi_label_preview.jpg" alt="Contact sheet of the 15 labelled Al-Qatt and Sadu photos with coloured motif boxes" loading="lazy">
     <figcaption>All 15 labelled photos with their motif boxes: magenta = <code>qatt_parallel_lines</code>, red = <code>qatt_triangles</code>, blue = <code>qatt_rhombus</code>, orange = <code>qatt_niches</code>, cyan = <code>sadu_geometric_band</code>, green = <code>sadu_tree</code>. Openly licensed photos (CC BY, CC BY-SA or CC0) from Wikimedia Commons and Openverse; motif boxes were drafted with AI help (see the AI-use statement).</figcaption>
@@ -150,9 +162,11 @@
   <p class="small">Instructor: Dr. Naila Marir. Data: CHINTEXDB-PERU28, Farfan Enriquez et al. (2026), <a href="https://doi.org/10.17632/7vb89k93jn.1">doi:10.17632/7vb89k93jn.1</a>, CC BY 4.0. The motifs are the cultural heritage of Chinchero weaving communities.</p>
 </section>
 </main>
-<div class="qatt-strip" aria-hidden="true" style="margin-top:30px"></div>
-<div class="sadu-band" aria-hidden="true"></div>
+<div class="sadu-band" aria-hidden="true" style="margin-top:34px"></div>
+<div class="rhombus-chain" aria-hidden="true"></div>
 <footer class="wrap small">Turath AI · MEAI502 final project</footer>
+<div class="qatt-strip" aria-hidden="true"></div>
+<div class="kaf" aria-hidden="true"></div>
 <script>
 fetch('assets/results.json').then(r => r.json()).then(d => {
   const fmt = v => typeof v === 'number' ? v.toFixed(3) : v;
