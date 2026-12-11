@@ -310,7 +310,16 @@ def main() -> None:
         lines.append(f"\\newcommand{{\\{k}}}{{{N.get(k, MISSING)}}}")
     (gen / "numbers.tex").write_text("\n".join(lines) + "\n")
     (REPO / "docs" / "assets").mkdir(parents=True, exist_ok=True)
-    (REPO / "docs" / "assets" / "results.json").write_text(json.dumps(site, indent=2, default=str))
+    def _no_nan(o):
+        # browsers reject NaN in JSON, which would blank every table on the site
+        if isinstance(o, float) and o != o:
+            return None
+        if isinstance(o, dict):
+            return {k: _no_nan(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [_no_nan(v) for v in o]
+        return o
+    (REPO / "docs" / "assets" / "results.json").write_text(json.dumps(_no_nan(site), indent=2, default=str, allow_nan=False))
     print("Wrote", gen, "and docs/assets/results.json")
     print("Missing:", [d for d in defaults if d not in N] or "none")
 

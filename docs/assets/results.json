@@ -442,7 +442,7 @@
       "crops": 87,
       "groups": 13,
       "nn_same_class": 0.3448275862068966,
-      "chance_same_class": NaN,
+      "chance_same_class": null,
       "nn_same_craft": 0.6896551724137931,
       "feature_space": "MobileNetV2 (ImageNet, frozen)"
     }
