@@ -3,7 +3,7 @@
 Heritage textile-motif recognition, MEAI502 Applied Machine Learning (Effat University, Fall 2026).
 Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
 
-**Paper:** [paper/main.pdf](paper/main.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf)
+**Paper:** [docs/1_Paper.pdf](docs/1_Paper.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf)
 
 <!-- TEAM: rewrite this summary in your own words -->
 **Question.** On a leakage-controlled split, does fine-tuning the top MobileNetV2 layers with augmentation beat
@@ -12,7 +12,7 @@ No open Saudi (Sadu, Al-Qatt) motif dataset exists, so the study uses CHINTEXDB-
 classes) for the main study, plus a small self-collected Saudi pilot (Sadu + Al-Qatt Al-Asiri, openly
 licensed photos, team-drawn motif boxes).
 
-**Main result:** see `results/final/ladder.csv` and `results/final/test_results.csv` (MISSING until the final run).
+**Main result.** Fine-tuning did not help: validation macro-F1 was 0.670 ± 0.019 for frozen MobileNetV2 (DL-1), 0.657 for DL-2 (+augmentation) and 0.664 for DL-3 (fine-tuned), a gain of -0.005 (95% interval over 3 seeds -0.091 to +0.080), so the hypothesis is not supported. The best classical model (HOG+colour+LBP, RBF-SVM) reached 0.518 ± 0.040 in grouped CV. On the one-time test, frozen MobileNetV2 scored 0.670 macro-F1 vs 0.552 for the RBF-SVM (exact McNemar test on accuracy, p ≈ 2e-5). Saudi pilot (15 photos, 87 crops, Sadu vs Al-Qatt): pooled out-of-fold macro-F1 0.64-0.72 vs Dummy 0.28, reported as a data-scarcity finding. Files: `results/final/ladder.csv`, `results/final/test_results.csv`, `results/final/colab_step26/`, `results/saudi_pilot/`.
 
 ## Quick start (reproduce the main result)
 
