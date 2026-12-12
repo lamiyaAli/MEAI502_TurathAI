@@ -1,10 +1,10 @@
 # Turath AI demo system
 
-A small working system on top of the study: upload a photo of one textile motif and get the predicted
+A small working system on top of the study: upload a photo of one textile motif (or several images at once) and get the predicted
 CHINTEXDB-PERU28 class, the top 5 scores, and a low-confidence warning. It uses the saved model chosen by the
 frozen protocol (DL-1, frozen MobileNetV2, seed 42). Nothing is retrained and the test split is not opened.
 
-![System architecture](turath_system_architecture.png)
+![How Turath AI works: offline training and fair evaluation on PERU28 (1,358 photos in the dataset, 878 used, 2,799 crops), then the online demo](how_it_works.png)
 
 ## Run it
 
@@ -19,14 +19,7 @@ The model files are not in the repo (10 MB and 23 MB). They are in the team Driv
 
 ## How it works
 
-```mermaid
-flowchart LR
-  U[User photo of one motif] --> I[Gradio UI / CLI]
-  I --> P[RGB, bilinear resize 128x128]
-  P --> M[MobileNetV2 DL-1 + softmax head]
-  M --> O[Top-5 classes, % scores, low-confidence flag]
-  K[(P3R_mobilenetv2_DL-1_seed42.keras)] -. loaded once .-> M
-```
+The diagram above shows both parts: (A) offline training and fair evaluation on PERU28 (the dataset has 1,358 photos; the 2,799 crops come from 878 of them), which produces the saved DL-1 model; (B) the online demo, which loads that model once at start-up.
 
 1. **Interface.** Gradio web app with three tabs: one image, many images (table + CSV download), model card.
 2. **Pre-processing.** Exactly as in training (`src/turath/deep.py`): RGB, `tf.image.resize` to 128 x 128, values
