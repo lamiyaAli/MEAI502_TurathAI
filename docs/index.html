@@ -6,12 +6,16 @@
 <title>Turath AI | MEAI502</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="amshat" aria-hidden="true"></div>
-<div class="qatt-strip down" aria-hidden="true"></div>
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="#"><span class="mark" aria-hidden="true"></span><span>Turath AI | تراث<small>MEAI502 course project</small></span></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#method">Method</a><a href="#results">Results</a><a href="#saudi">Saudi pilot</a><a href="#system">System</a><a href="#team">Team</a>
+  </nav>
+</div></div>
 <header class="hero">
   <div class="wrap">
     <p class="kicker">MEAI502 Applied Machine Learning · Effat University · Fall 2026</p>
@@ -23,14 +27,19 @@
       <a class="btn" href="2_Slides.pdf">Slides (PDF)</a>
       <a class="btn" href="#system">Try the system</a>
     </nav>
+    <div class="mosaic">
+      <img class="tall" src="assets/m_qatt_niches.jpg" alt="Al-Qatt painted wall with niches" style="grid-row:1/span 2">
+      <img class="tall" src="assets/m_peru28.jpg" alt="Andean textile motif crop from PERU28">
+      <img src="assets/m_sadu_textile.jpg" alt="Sadu textile with geometric bands">
+      <img src="assets/m_sadu_band.jpg" alt="Sadu woven band with diamonds" style="grid-column:3;grid-row:2">
+      <img class="tall" src="assets/m_qatt_wall.jpg" alt="Al-Qatt Al-Asiri painted wall panels">
+    </div>
+    <p class="mosaic-caption">Al-Qatt and Sadu photos: openly licensed images from Wikimedia Commons and Openverse used in our pilot. Andean crop: CHINTEXDB-PERU28 (CC BY 4.0).</p>
   </div>
 </header>
-<div class="qatt-strip" aria-hidden="true"></div>
-<div class="rhombus-chain" aria-hidden="true"></div>
-<div class="amshat" aria-hidden="true"></div>
 
 <main class="wrap">
-<section>
+<section id="problem">
   <h2>Problem</h2>
   <!-- TEAM: rewrite this paragraph in your own words -->
   <p>Saudi crafts such as Al-Sadu weaving and Al-Qatt Al-Asiri are UNESCO-listed, but we found no open, labelled image dataset of their motifs. So the project runs in two stages.</p>
@@ -40,11 +49,11 @@
   </ol>
 </section>
 
-<section>
+<section id="method">
   <h2>Stage 1: method (PERU28)</h2>
   <figure>
     <svg viewBox="0 0 760 170" role="img" aria-label="Pipeline: photos to crops to group split, then classical models and MobileNetV2, then one test evaluation">
-      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D7262E"/></marker></defs>
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#18293A"/></marker></defs>
       <g font-family="Calibri, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#1C1A1A">
         <rect x="10" y="20" width="140" height="50" rx="10" class="n"/><text x="80" y="41">878 photos</text><text x="80" y="58">YOLO labels</text>
         <rect x="190" y="20" width="140" height="50" rx="10" class="n"/><text x="260" y="41">2,799 crops</text><text x="260" y="58">128 × 128</text>
@@ -52,7 +61,7 @@
         <rect x="580" y="0" width="170" height="50" rx="10" class="c"/><text x="665" y="21">5 classical models</text><text x="665" y="38">HOG vs +colour+LBP</text>
         <rect x="580" y="70" width="170" height="50" rx="10" class="d"/><text x="665" y="91">MobileNetV2</text><text x="665" y="108">frozen / +aug / +fine-tune</text>
         <rect x="370" y="115" width="160" height="45" rx="10" class="t"/><text x="450" y="134">Test split, once</text><text x="450" y="150">(no tuning on test)</text>
-        <g stroke="#D7262E" stroke-width="2" fill="none" marker-end="url(#a)">
+        <g stroke="#18293A" stroke-width="2" fill="none" marker-end="url(#a)">
           <path d="M150 45 H188"/><path d="M330 45 H368"/><path d="M530 40 L578 25"/><path d="M530 50 L578 95"/><path d="M580 105 L532 132"/><path d="M590 50 L534 120"/>
         </g>
       </g>
@@ -61,7 +70,7 @@
   </figure>
 </section>
 
-<section>
+<section id="results">
   <h2>Stage 1: results (PERU28)</h2>
   <p class="note" id="status">Numbers below are read from <code>assets/results.json</code>, which <code>python -m turath.summarize</code> writes from the results folder.</p>
   <table>
@@ -87,7 +96,7 @@
   </figure>
 </section>
 
-<section>
+<section id="saudi">
   <h2>Stage 2: Saudi motif pilot</h2>
   <p>Stage 1 gave us a tested pipeline and two PERU28-trained MobileNetV2 models. Here we return to Saudi motifs.</p>
   <h3>The two crafts</h3>
@@ -156,17 +165,16 @@
   </ul>
 </section>
 
-<section>
+<section id="team">
   <h2>Team</h2>
   <ul class="team"><li><strong>Lamiya Ali</strong></li><li><strong>Asayil Alghamdi</strong></li></ul>
   <p class="small">Instructor: Dr. Naila Marir. Data: CHINTEXDB-PERU28, Farfan Enriquez et al. (2026), <a href="https://doi.org/10.17632/7vb89k93jn.1">doi:10.17632/7vb89k93jn.1</a>, CC BY 4.0. The motifs are the cultural heritage of Chinchero weaving communities.</p>
 </section>
 </main>
-<div class="sadu-band" aria-hidden="true" style="margin-top:34px"></div>
-<div class="rhombus-chain" aria-hidden="true"></div>
-<footer class="wrap small">Turath AI · MEAI502 final project</footer>
-<div class="qatt-strip" aria-hidden="true"></div>
-<div class="kaf" aria-hidden="true"></div>
+<footer class="site-footer"><div class="wrap">
+  <div><div class="fbrand">Turath AI | تراث</div><div class="small">MEAI502 Applied Machine Learning · Effat University · Fall 2026</div></div>
+  <div class="small">A student course project by Lamiya Ali and Asayil Alghamdi.<br>Not affiliated with any heritage authority. <a href="https://github.com/lamiyaAli/MEAI502_TurathAI">Code on GitHub</a></div>
+</div></footer>
 <script>
 fetch('assets/results.json').then(r => r.json()).then(d => {
   const fmt = v => typeof v === 'number' ? v.toFixed(3) : v;
