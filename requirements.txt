@@ -1,13 +1,16 @@
-# Exact versions. Classical pipeline + smoke test verified with these on Python 3.13.
-# TensorFlow version is the one recorded in the P3 run (P3_corrected_mobilenetv2_config.json).
-# After the final Colab run, replace this file with `pip freeze` output from that runtime
-# if any version differs, so the README run steps match what produced results/final/.
-numpy==2.5.3
-pandas==3.0.5
-scipy==1.18.1
-scikit-learn==1.10.0
-scikit-image==0.26.0
+# Pinned from the Colab session used for Turath AI P3
+# Python 3.13.18
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+scikit-image==0.25.2
+opencv-python==5.1.0.95
+opencv-python-headless==5.1.0.95
 Pillow==13.0.0
-matplotlib==3.11.2
-PyYAML==6.0.3
+matplotlib==3.10.0
+seaborn==0.13.2
+PyYAML==6.0.4
 tensorflow==2.21.0
+keras==3.15.1
+joblib==1.6.0
