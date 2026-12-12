@@ -12,7 +12,7 @@ Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
 | Deliverable | File |
 |---|---|
 | 1. Paper (ACL) | [docs/1_Paper.pdf](docs/1_Paper.pdf) · Word: [docs/1_Paper.docx](docs/1_Paper.docx) · LaTeX: [paper/main_draft.tex](paper/main_draft.tex) |
-| 2. Slides (17) | [docs/2_Slides.pdf](docs/2_Slides.pdf) · [docs/2_Slides.pptx](docs/2_Slides.pptx) |
+| 2. Slides | [docs/2_Slides.pdf](docs/2_Slides.pdf) · [docs/2_Slides.pptx](docs/2_Slides.pptx) |
 | 3. Links | [docs/3_Links.txt](docs/3_Links.txt) |
 | 4. Appendix | [docs/4_Appendix.pdf](docs/4_Appendix.pdf) |
 | Milestones P1, P2 (final) | [reports/final/](reports/final/) |
