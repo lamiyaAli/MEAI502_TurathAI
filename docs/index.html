@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turath AI | MEAI502</title>
+<title>Turath AI: Lightweight Transfer Learning for Saudi Traditional Craft Recognition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
@@ -20,7 +20,7 @@
   <div class="wrap">
     <p class="kicker">MEAI502 Applied Machine Learning · Effat University · Fall 2026</p>
     <h1>Turath AI <span lang="ar">تراث</span></h1>
-    <p class="lead">From a fair test on Andean textile motifs to Saudi heritage motifs: what works, and why open Saudi motif data is still scarce.</p>
+    <p class="lead">Lightweight transfer learning for Saudi traditional craft recognition. A fair test on a documented proxy dataset (Andean textile motifs), then a Saudi Sadu and Al-Qatt pilot: what works, and why open Saudi motif data is still scarce.</p>
     <nav class="buttons">
       <a class="btn" href="1_Paper.pdf">Paper (PDF)</a>
       <a class="btn" href="https://github.com/lamiyaAli/MEAI502_TurathAI">Code (GitHub)</a>
@@ -53,20 +53,7 @@
 <section id="method">
   <h2>Stage 1: method (PERU28)</h2>
   <figure>
-    <svg viewBox="0 0 760 170" role="img" aria-label="Pipeline: photos to crops to group split, then classical models and MobileNetV2, then one test evaluation">
-      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#18293A"/></marker></defs>
-      <g font-family="Calibri, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#1C1A1A">
-        <rect x="10" y="20" width="140" height="50" rx="10" class="n"/><text x="80" y="41">878 photos</text><text x="80" y="58">YOLO labels</text>
-        <rect x="190" y="20" width="140" height="50" rx="10" class="n"/><text x="260" y="41">2,799 crops</text><text x="260" y="58">128 × 128</text>
-        <rect x="370" y="20" width="160" height="50" rx="10" class="n"/><text x="450" y="41">Visual-group split</text><text x="450" y="58">1,877 / 441 / 481</text>
-        <rect x="580" y="0" width="170" height="50" rx="10" class="c"/><text x="665" y="21">5 classical models</text><text x="665" y="38">HOG vs +colour+LBP</text>
-        <rect x="580" y="70" width="170" height="50" rx="10" class="d"/><text x="665" y="91">MobileNetV2</text><text x="665" y="108">frozen / +aug / +fine-tune</text>
-        <rect x="370" y="115" width="160" height="45" rx="10" class="t"/><text x="450" y="134">Test split, once</text><text x="450" y="150">(no tuning on test)</text>
-        <g stroke="#18293A" stroke-width="2" fill="none" marker-end="url(#a)">
-          <path d="M150 45 H188"/><path d="M330 45 H368"/><path d="M530 40 L578 25"/><path d="M530 50 L578 95"/><path d="M580 105 L532 132"/><path d="M590 50 L534 120"/>
-        </g>
-      </g>
-    </svg>
+    <img src="assets/fair_test_architecture.png" alt="Fair-test architecture: PERU28 proxy data (878 photos, 2,799 crops, 28 classes, 845 visual groups), leakage audit, grouped split 1,877 / 441 / 481, five classical families and three MobileNetV2 variants, model selection on train and validation only, one held-out test evaluation; outcomes 0.670 vs 0.552 test macro-F1 and a fine-tuning change of -0.005" loading="lazy">
     <figcaption>Tuning uses 5-fold grouped cross-validation on train + validation only, with the same 10-trial budget for every model. Deep results are mean ± std over seeds 42, 123 and 2026.</figcaption>
   </figure>
 </section>

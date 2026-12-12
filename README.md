@@ -1,5 +1,7 @@
 # Turath AI | تراث
 
+**Lightweight Transfer Learning for Saudi Traditional Craft Recognition**
+
 Heritage textile-motif recognition, MEAI502 Applied Machine Learning (Effat University, Fall 2026).
 Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
 

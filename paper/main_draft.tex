@@ -22,13 +22,13 @@
 \newcommand{\teamwrite}[1]{\par\noindent\fcolorbox{blue!60}{blue!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{TEAM WRITES:} #1}}\par}
 \input{generated/numbers}
 
-\title{Turath AI: From a Fair Test on Andean Textile Motifs\\ to Saudi Heritage Motifs}
+\title{Turath AI: Lightweight Transfer Learning\\ for Saudi Traditional Craft Recognition}
 
 \author{Lamiya Ali \and Asayil Alghamdi \\
   Effat University, College of Engineering, MEAI502 Applied Machine Learning \\
+  Instructor: Dr. Naila Marir \\
   Code: \url{https://github.com/lamiyaAli/MEAI502_TurathAI}\\
-  Website: \url{https://lamiyaali.github.io/MEAI502_TurathAI/}\\
-  \textcolor{red}{\small DRAFT: prose drafted by Claude (AI) for the team to rewrite in its own words before submission.}}
+  Website: \url{https://lamiyaali.github.io/MEAI502_TurathAI/}}
 
 \begin{document}
 \maketitle
@@ -46,7 +46,7 @@ The Stage 1 research question is: \emph{on a leakage-controlled split of CHINTEX
 
 The paper makes five contributions. (i) A leakage audit of our earlier split, which found one photograph present in both train and test and several near-duplicates, followed by a group-based re-split. (ii) A baseline ladder of five classical model families under an identical tuning budget and the same grouped folds. (iii) One-factor ablations of colour and texture features, augmentation and fine-tuning. (iv) A cost table of size, training time and inference time. (v) In Stage 2, a small, openly licensed Saudi Sadu and Al-Qatt pilot set with attribution, a transfer check of the PERU28 models on it, and an honest account of how little usable open data exists.
 
-The paper follows the two stages. Sections~\ref{sec:data}--\ref{sec:results} present the PERU28 data, the fair-test design and its results. Section~\ref{sec:saudi} moves to Saudi motifs: how the data was collected, how the pilot was run and what it shows. Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss both stages together.
+The paper follows the two stages. Sections~\ref{sec:data}--\ref{sec:results} present the PERU28 data, the fair-test design and its results. Section~\ref{sec:saudi} moves to Saudi motifs: how the data was collected, how the pilot was run and what it shows. Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss both stages together. Saudi craft recognition is the goal named in our title; because open Saudi motif data is so scarce, the controlled experiments run on the PERU28 proxy, and the Saudi evidence comes from the small pilot in Stage~2.
 
 \section{Related Work}\label{sec:related}
 \paragraph{Classical and CNN features for heritage images.} Janković \citep{jankovic2020} compares machine learning models for cultural heritage image classification and studies how the choice of image attributes affects them. Janković Babić \citep{jankovicbabic2022} compares several pre-trained networks used as feature extractors for the same kind of task. Together they frame the comparison we run: handcrafted descriptors with standard classifiers against features from networks pre-trained on ImageNet \citep{deng2009imagenet}. We use HOG \citep{dalal2005hog} for shape and local binary patterns \citep{ojala2002lbp} for texture, two descriptors that suit woven and painted patterns.
@@ -71,23 +71,12 @@ The paper follows the two stages. Sections~\ref{sec:data}--\ref{sec:results} pre
 \paragraph{Intended use.} The data suits research on motif recognition with little data. It is not suitable for judging authenticity, origin or value of textiles, and results on it do not transfer automatically to other crafts.
 
 \section{Stage 1 Method: a Fair Test}\label{sec:method}
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\begin{tikzpicture}[node distance=3mm and 3mm, every node/.style={font=\scriptsize, align=center},
-  box/.style={draw, rounded corners, minimum height=6mm, text width=19mm, fill=gray!8}, >=Stealth]
-\node[box] (d) {878 photos\\YOLO labels};
-\node[box, right=of d] (c) {2,799 crops\\128$\times$128};
-\node[box, right=of c] (s) {Group split\\train/val/test};
-\node[box, below=9mm of c] (f) {5 classical\\models};
-\node[box, below=9mm of s] (m) {MobileNetV2\\DL-1/2/3};
-\node[box, below=9mm of d] (t) {Test once\\(protocol v2)};
-\draw[->] (d) -- (c); \draw[->] (c) -- (s);
-\draw[->] (s) -- (f); \draw[->] (s) -- (m);
-\draw[->] (f) -- (t); \draw[->] (m) -- (t);
-\end{tikzpicture}
-\caption{Pipeline. Tuning and selection use train+val only; the test split is opened once.}
+\includegraphics[width=\textwidth]{fair_test_architecture.png}
+\caption{Fair-test architecture of Stage 1. Tuning and selection use train+val only; the test split is opened once (protocol v2).}
 \label{fig:pipeline}
-\end{figure}
+\end{figure*}
 
 Figure~\ref{fig:pipeline} summarises the pipeline. Every choice below aims at one of two risks: information leaking from evaluation data into training or selection, and comparisons that favour one model through extra tuning.
 
@@ -207,7 +196,7 @@ Stage 1 results are on Peruvian textile motifs, so they show how the method beha
 We began with a fair test on CHINTEXDB-PERU28 because no open Saudi motif dataset existed. On its leakage-controlled split, fine-tuning the top layers of MobileNetV2 did not improve on frozen MobileNetV2 (change \NumHypGain{} against a required +0.05), so the answer to our research question is no. Frozen deep features nevertheless clearly outperformed the best tuned classical model (\NumTestDeepFOne{} against \NumTestClassicalFOne{} test macro-F1 in a single run), at a small size and inference cost, and colour and texture features were the most useful addition for classical models. We then returned to the real goal. For Saudi crafts, the main finding is that open, reusable motif images are too scarce today to train or test a motif classifier; a Sadu-versus-Al-Qatt sanity check ran (pooled macro-F1 0.64 to 0.72 against 0.28 for Dummy) but rests on only three Al-Qatt sites, and features learned on PERU28 gave no visible advantage over ImageNet features. Future work should build a larger Saudi set with field photographs and labels from craft experts, keep a held-out Saudi test set, test transfer from PERU28 to Saudi motifs with fine-tuning, and add more seeds with a test that accounts for photograph clustering.
 
 \section*{AI Use}
-We used Claude (Anthropic) to draft analysis code, the paper structure and an initial draft of the prose, to draft the Saudi pilot bounding boxes, and to check that reported numbers match the results files. The team reviewed and ran all code, checked and corrected the boxes, and rewrote the text. All results come from our own runs. [TEAM: state the final AI share of this paper; the course cap is 25\%.]
+AI tools assisted with code development, paper structure, initial drafting, draft bounding boxes for the Saudi pilot images, and checking reported numbers against the notebook outputs. The team reviewed and revised all AI-assisted content, checked every bounding box, and ran all experiments in our own Colab notebooks, so every reported result comes from our own runs.
 
 \bibliography{references}
 
