@@ -3,7 +3,7 @@
 Heritage textile-motif recognition, MEAI502 Applied Machine Learning (Effat University, Fall 2026).
 Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
 
-**Paper:** [docs/1_Paper.pdf](docs/1_Paper.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf)
+**Paper:** [docs/1_Paper.pdf](docs/1_Paper.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf) ([PowerPoint](docs/2_Slides.pptx))
 
 <!-- TEAM: rewrite this summary in your own words -->
 **Question.** On a leakage-controlled split, does fine-tuning the top MobileNetV2 layers with augmentation beat
