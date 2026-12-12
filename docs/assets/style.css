@@ -115,3 +115,30 @@ code { background:#F1F3F5; border-radius:4px; }
 svg .n, svg .c, svg .d, svg .t { fill: #F1F3F5; }
 .site-footer { margin-top: 110px; padding: 40px 0 34px; }
 .site-footer::before { height:20px; top:-19px; background-size: 54px 20px; }
+
+/* ---- Try it and learn ---- */
+.learn { border:1px solid #E3E7EB; border-radius:10px; padding:22px 24px; margin:14px 0 8px; }
+.learn-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.learn-tabs button { font:inherit; font-size:.93rem; border:1px solid #D3D8DD; background:#fff; color:var(--navy); padding:8px 16px; border-radius:999px; cursor:pointer; }
+.learn-tabs button[aria-selected="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
+.quiz { display:grid; grid-template-columns: 256px 1fr; gap:26px; align-items:start; }
+.quiz img { width:256px; height:256px; border-radius:6px; display:block; }
+.opts { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 6px; }
+.opt { font:inherit; border:1px solid #C5CCD3; background:#fff; color:var(--ink); padding:8px 16px; border-radius:8px; cursor:pointer; }
+.opt:hover { border-color:var(--navy); }
+.opt.right { background:#E3EFEC; border-color:#3E7C74; color:#1F4F49; font-weight:600; }
+.opt.wrong { background:#F7E6E4; border-color:#C0392B; color:#8E2A20; }
+.muted { color:var(--muted); }
+.stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap:12px; margin:14px 0; }
+.stat { background:#F6F7F8; border-radius:8px; padding:12px 14px; }
+.stat b { display:block; font-size:1.5rem; color:var(--navy); }
+.stat span { font-size:.88rem; color:var(--muted); }
+.stats .wide { grid-column:1 / -1; margin:4px 0 0; }
+#c-hist svg { max-width:620px; }
+#c-hist text { font-size:11px; fill:#5B6672; }
+.bar-r { fill:#18293A; } .bar-w { fill:#C0392B; opacity:.75; }
+#thr-line { stroke:#3E7C74; stroke-width:2; stroke-dasharray:4 3; }
+.legend span { display:inline-block; width:12px; height:12px; border-radius:2px; margin:0 6px 0 14px; vertical-align:-1px; }
+input[type=range] { width:min(420px,100%); accent-color:#18293A; }
+select { font:inherit; padding:7px 10px; border:1px solid #C5CCD3; border-radius:8px; background:#fff; }
+@media (max-width: 700px) { .quiz { grid-template-columns: 1fr; } }

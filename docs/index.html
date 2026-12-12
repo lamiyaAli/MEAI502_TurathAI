@@ -132,13 +132,51 @@
   <h3>How it works</h3>
   <figure>
     <img src="assets/how_it_works.png" alt="How Turath AI works. A, offline: PERU28 data (1,358 photos, 878 used, 2,799 crops, 28 classes), leakage-aware split 1,877 / 441 / 481, model ladder, selection and one test (macro-F1 0.670, accuracy 0.674), saved DL-1 model. B, online demo: user photo, Gradio or command line, RGB resize to 128 by 128, frozen MobileNetV2, top-5 classes with a low-confidence flag. The Saudi pilot is offline only">
-    <figcaption>Photo, then the same pre-processing as training (RGB, resize to 128 × 128), then the saved MobileNetV2 model, then the top 5 classes. The app has three tabs: one image, many images (table + CSV download), and a model card. A command-line mode classifies a folder of crops.</figcaption>
+    <figcaption>Photo, then the same pre-processing as training (RGB, resize to 128 × 128), then the saved MobileNetV2 model, then the top 5 classes. The app has three tabs: one image, many images (table + CSV download), and a model card. A command-line mode classifies several images at once.</figcaption>
   </figure>
-  <h3>Screenshot</h3>
-  <figure>
-    <img src="assets/demo_screenshot.png" alt="Screenshot of the Turath AI Gradio app classifying one motif crop">
-    <figcaption>The input here is a tile from the study's saved DL-1 error figure, so this confident answer is a known test error. It shows why scores are not treated as calibrated probabilities.</figcaption>
-  </figure>
+  <h3 id="learn">Try it and learn</h3>
+  <p>Learn how the model behaves using its real answers on the 481 held-out test crops. Nothing here is simulated: every number is computed in your browser from the saved test predictions (<a href="https://github.com/lamiyaAli/MEAI502_TurathAI/blob/main/results/final/colab_step26/P3R_test_predictions_v2.csv">P3R_test_predictions_v2.csv</a>).</p>
+  <div class="learn">
+    <div class="learn-tabs" role="tablist">
+      <button data-pane="pane-quiz" aria-selected="true">1. Spot the mistake</button>
+      <button data-pane="pane-conf" aria-selected="false">2. Can you trust the score?</button>
+      <button data-pane="pane-class" aria-selected="false">3. Explore a motif</button>
+    </div>
+    <div class="learn-pane" id="pane-quiz">
+      <div class="quiz">
+        <img id="q-img" alt="A PERU28 test crop that the model misclassified">
+        <div>
+          <p class="small" id="q-num"></p>
+          <p>The model said <strong id="q-said"></strong>, but it was wrong. Which motif is it really?</p>
+          <div class="opts" id="q-opts"></div>
+          <div id="q-res"></div>
+          <p><button class="opt" id="q-next">Next crop →</button> <span class="small" id="q-score"></span></p>
+        </div>
+      </div>
+      <p class="small">These 14 crops are the model's most frequent test errors, taken from the study's error figure.</p>
+    </div>
+    <div class="learn-pane" id="pane-conf" hidden>
+      <p>The app warns you when the top score is below a threshold. Move the slider to see what a warning at that level would catch.</p>
+      <p><label for="c-thr">Warning threshold: <strong id="c-thr-val"></strong></label><br><input type="range" id="c-thr" min="10" max="95" step="5" value="50"></p>
+      <div class="stats" id="c-stats"></div>
+      <div id="c-hist"></div>
+      <p class="small legend"><span style="background:#18293A;margin-left:0"></span>right <span style="background:#C0392B;opacity:.75"></span>wrong; the dashed line is the threshold.</p>
+      <p class="small">Lesson: a high score does not guarantee a right answer. At the app's 50% warning, 20 wrong answers still score 80% or more. The scores are not calibrated probabilities.</p>
+    </div>
+    <div class="learn-pane" id="pane-class" hidden>
+      <p><label for="k-sel">Pick a motif: </label><select id="k-sel"></select></p>
+      <div class="stats" id="k-out"></div>
+      <p class="small">Lesson: overall accuracy (67%) hides big differences between motifs, which is why the paper reports per-class results.</p>
+    </div>
+    <p id="learn-err" class="small missing" hidden>The interactive data could not be loaded.</p>
+  </div>
+  <details>
+    <summary class="small">Screenshot of the app</summary>
+    <figure>
+      <img src="assets/demo_screenshot.png" alt="Screenshot of the Turath AI Gradio app classifying one motif crop">
+      <figcaption>The input here is a tile from the study's saved DL-1 error figure, so this confident answer is a known test error. It shows why scores are not treated as calibrated probabilities.</figcaption>
+    </figure>
+  </details>
   <h3>How to run it</h3>
   <ul>
     <li><strong>Colab (easiest):</strong> open the notebook above, choose Runtime › Run all, and allow Drive. It finds the saved model in Drive and prints a public link. CPU is enough.</li>
@@ -202,5 +240,6 @@ fetch('assets/results.json').then(r => r.json()).then(d => {
   }
 }).catch(() => {});
 </script>
+<script src="assets/learn/learn.js"></script>
 </body>
 </html>
