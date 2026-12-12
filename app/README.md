@@ -37,7 +37,7 @@ flowchart LR
 
 ## Checks done
 
-- Loaded both saved models with TensorFlow 2.21 / Keras 3.16 (same TF version as the training run); 28 outputs each.
+- Loaded both saved models with TensorFlow 2.21; 28 outputs each. The training run used Keras 3.15.1 (pinned in `requirements.txt`); this load check ran on Keras 3.16 and also worked.
 - Re-classified the 14 tiles of the saved figure `P3R_error_examples_MobileNetV2_DL_1...png` (known DL-1 test errors).
   10/14 got the same wrong label that the study recorded, including every confident one; the 4 misses were close
   ties (top score 0.26-0.41). The tiles are re-rendered from a plot, so exact agreement is not expected. This confirms the
