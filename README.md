@@ -7,6 +7,19 @@ Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
 
 **Paper:** [docs/1_Paper.pdf](docs/1_Paper.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf) ([PowerPoint](docs/2_Slides.pptx))
 
+**Final package (Milestone 5)**
+
+| Deliverable | File |
+|---|---|
+| 1. Paper (ACL) | [docs/1_Paper.pdf](docs/1_Paper.pdf) · Word: [docs/1_Paper.docx](docs/1_Paper.docx) · LaTeX: [paper/main_draft.tex](paper/main_draft.tex) |
+| 2. Slides (17) | [docs/2_Slides.pdf](docs/2_Slides.pdf) · [docs/2_Slides.pptx](docs/2_Slides.pptx) |
+| 3. Links | [docs/3_Links.txt](docs/3_Links.txt) |
+| 4. Appendix | [docs/4_Appendix.pdf](docs/4_Appendix.pdf) |
+| Milestones P1, P2 (final) | [reports/final/](reports/final/) |
+| P4 evidence (not submitted earlier, included here) | [reports/P4_evidence/](reports/P4_evidence/) · [notebooks/TurathAI_P4_Evidence_Colab.ipynb](notebooks/TurathAI_P4_Evidence_Colab.ipynb) |
+| P3 final notebook | [notebooks/TurathAI_MEAI502_P3_FINAL.ipynb](notebooks/TurathAI_MEAI502_P3_FINAL.ipynb) |
+| Diagrams | [fair-test architecture](docs/assets/fair_test_architecture.png) · [how the system works](docs/assets/how_it_works.png) |
+
 <!-- TEAM: rewrite this summary in your own words -->
 **Question.** On a leakage-controlled split, does fine-tuning the top MobileNetV2 layers with augmentation beat
 the best tuned classical model and frozen MobileNetV2 by at least 0.05 macro-F1?

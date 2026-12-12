@@ -1,0 +1,11 @@
+,True,Predicted,MobileNetV2,RBF-SVM
+0,NawiAwapa,Churu,9,7
+1,Chaska,TankeChuru,4,4
+2,Cuty,TankeChuru,3,4
+3,Qenqo,Cuty,3,1
+4,MakiMaki,JuchuyMakiMaki,3,3
+5,Chaska,Puntas,3,2
+6,TankeChuru,Churu,3,1
+7,ChiliChili,TankeChuru,2,3
+8,JuchuyMakiMaki,Qenqo,2,3
+9,Cuty,PartinJakakuj,2,1

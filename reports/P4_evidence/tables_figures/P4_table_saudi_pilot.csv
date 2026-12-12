@@ -1,0 +1,6 @@
+,Model,Macro-F1 (3 folds),Pooled OOF macro-F1
+0,MobileNetV2 DL-3 fine-tuned + aug,0.641 ± 0.217,0.719656283566058
+1,MobileNetV2 DL-1 frozen,0.616 ± 0.200,0.7007936507936507
+2,HOG + Logistic Regression (C=0.01),0.571 ± 0.086,0.6708108108108108
+3,HOG+Colour+LBP + RBF-SVM (PERU28 config),0.521 ± 0.020,0.638907484268309
+4,Dummy (Most Frequent),0.180 ± 0.165,0.2758620689655172

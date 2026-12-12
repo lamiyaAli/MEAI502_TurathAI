@@ -1,0 +1,9 @@
+Turath AI - MEAI502 Final Project (Lamiya Ali, Asayil Alghamdi)
+
+GitHub repository: https://github.com/lamiyaAli/MEAI502_TurathAI
+Website (GitHub Pages): https://lamiyaali.github.io/MEAI502_TurathAI/
+Paper (PDF on the site): https://lamiyaali.github.io/MEAI502_TurathAI/1_Paper.pdf
+Slides (PDF on the site): https://lamiyaali.github.io/MEAI502_TurathAI/2_Slides.pdf
+Demo system (Colab): https://colab.research.google.com/github/lamiyaAli/MEAI502_TurathAI/blob/main/notebooks/TurathAI_Demo_System_Colab.ipynb
+Video: none
+Dataset (linked, not redistributed): CHINTEXDB-PERU28, https://doi.org/10.17632/7vb89k93jn.1 (CC BY 4.0)

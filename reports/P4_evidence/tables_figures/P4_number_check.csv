@@ -1,0 +1,30 @@
+,Claim,Recomputed,In text,Result
+0,"Best classical CV macro-F1 (RBF-SVM, HOG+Colour+LBP)",0.5183,0.518,PASS
+1,  its std,0.0403,0.04,PASS
+2,Best classical val macro-F1,0.5079,0.508,PASS
+3,Dummy CV macro-F1,0.0017,0.002,PASS
+4,DL-1 val mean,0.6699,0.67,PASS
+5,DL-1 val std,0.0194,0.019,PASS
+6,DL-2 val mean,0.6566,0.657,PASS
+7,DL-2 val std,0.0117,0.012,PASS
+8,DL-3 val mean,0.6644,0.664,PASS
+9,DL-3 val std,0.0164,0.016,PASS
+10,Hypothesis gain DL-3 − DL-1,-0.0054,-0.005,PASS
+11,Hypothesis 95% CI low,-0.0905,-0.091,PASS
+12,Hypothesis 95% CI high,0.0797,0.08,PASS
+13,Augmentation Δ,-0.0133,-0.013,PASS
+14,Fine-tuning Δ,0.0078,0.008,PASS
+15,Colour+LBP smallest gain,0.056,0.056,PASS
+16,Colour+LBP largest gain,0.116,0.116,PASS
+17,Test macro-F1 MobileNetV2 DL-1,0.6698,0.67,PASS
+18,Test macro-F1 RBF-SVM,0.552,0.552,PASS
+19,Only MobileNetV2 right,105.0,105.0,PASS
+20,Only SVM right,51.0,51.0,PASS
+21,McNemar p (×1e5),1.8385,1.84,PASS
+22,MobileNetV2 test errors,157.0,157.0,PASS
+23,Top confusion NawiAwapa→Churu (MobileNetV2),9.0,9.0,PASS
+24,Photo 0213 MobileNetV2 error rate,0.5849,0.585,PASS
+25,MobileNetV2 error rate elsewhere,0.2944,0.294,PASS
+26,Photo 0213 SVM error rate,0.3962,0.396,PASS
+27,Saudi pooled macro-F1 DL-3,0.7197,0.72,PASS
+28,Saudi pooled macro-F1 Dummy,0.2759,0.276,PASS

@@ -1,0 +1,4 @@
+,Model,Test Accuracy,Test Macro-F1
+0,HOG+Colour+LBP + RBF-SVM,0.5613305613305614,0.5519853160488766
+1,"MobileNetV2: DL-1 Frozen, no augmentation",0.6735966735966736,0.6698454126836546
+2,Reference v1: MobileNetV2 frozen (Step 23B),0.6362,0.6378
