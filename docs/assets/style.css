@@ -80,3 +80,38 @@ section .btn:first-child { background: var(--teal); }
   .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 140px 140px 140px; } .mosaic .tall { grid-row:auto; }
   .topnav { gap:14px; }
 }
+
+/* ---- Minimal pass: one navy accent, fewer bands and borders ---- */
+:root { --accent: var(--navy); }
+body { line-height:1.7; }
+.wrap { max-width: 1040px; }
+.topbar { background: rgba(255,255,255,.92); border-bottom: 1px solid #ECEEF0; position: sticky; top:0; z-index:10; backdrop-filter: blur(6px); }
+.topbar .wrap { min-height:60px; }
+.brand .mark { width:30px; height:24px; background-size:contain; }
+.brand small { display:none; }
+.topnav { gap:22px; }
+.topnav a { font-size:.92rem; color: var(--muted); }
+.topnav a:hover { color: var(--navy); }
+.hero { padding: 96px 0 20px; }
+.kicker { font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; }
+.hero h1 { font-size: 3.4rem; letter-spacing:-.01em; }
+.hero h1 span[lang="ar"] { color: var(--navy); font-weight:400; opacity:.55; }
+.lead { color: var(--muted); font-size:1.15rem; max-width:680px; }
+.btn { border:1px solid #D3D8DD; color: var(--navy); padding:10px 20px; border-radius:999px; font-weight:500; font-size:.95rem; background:#fff; }
+.btn:first-child, section .btn:first-child { background: var(--navy); border-color: var(--navy); color:#fff; }
+.btn:hover { background: #F1F3F5; border-color:#C5CCD3; }
+.btn:first-child:hover { background:#24394F; }
+.mosaic { gap:8px; grid-template-rows: 170px 170px; margin-top: 56px; }
+.mosaic img { border-radius: 6px; }
+main section, main section:nth-of-type(even) { background:none; box-shadow:none; clip-path:none; padding: 72px 0 0; }
+h2 { font-size:1.7rem; font-weight:600; margin-bottom:20px; }
+h3 { font-size:1.02rem; font-weight:600; margin-top:32px; color: var(--ink); }
+table { background:none; font-size:.94rem; }
+th { background:none; color: var(--muted); font-weight:600; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; border-bottom: 2px solid var(--navy); }
+th, td { padding: 10px 8px; border-bottom: 1px solid #EEF0F2; }
+figure img { border:none; border-radius: 6px; }
+.motif { border:none; background: #F6F7F8; border-radius: 6px; }
+code { background:#F1F3F5; border-radius:4px; }
+svg .n, svg .c, svg .d, svg .t { fill: #F1F3F5; }
+.site-footer { margin-top: 110px; padding: 40px 0 34px; }
+.site-footer::before { height:20px; top:-19px; background-size: 54px 20px; }
