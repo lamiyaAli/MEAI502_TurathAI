@@ -131,7 +131,7 @@
   </nav>
   <h3>How it works</h3>
   <figure>
-    <img src="assets/system_architecture.png" alt="System architecture: user photo, Gradio interface or command line, resize to 128 by 128, MobileNetV2 DL-1, top-5 classes with a low-confidence flag">
+    <img src="assets/how_it_works.png" alt="How Turath AI works. A, offline: PERU28 data (1,358 photos, 878 used, 2,799 crops, 28 classes), leakage-aware split 1,877 / 441 / 481, model ladder, selection and one test (macro-F1 0.670, accuracy 0.674), saved DL-1 model. B, online demo: user photo, Gradio or command line, RGB resize to 128 by 128, frozen MobileNetV2, top-5 classes with a low-confidence flag. The Saudi pilot is offline only">
     <figcaption>Photo, then the same pre-processing as training (RGB, resize to 128 × 128), then the saved MobileNetV2 model, then the top 5 classes. The app has three tabs: one image, many images (table + CSV download), and a model card. A command-line mode classifies a folder of crops.</figcaption>
   </figure>
   <h3>Screenshot</h3>
