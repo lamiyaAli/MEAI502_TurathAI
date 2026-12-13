@@ -5,16 +5,16 @@
 Heritage textile-motif recognition, MEAI502 Applied Machine Learning (Effat University, Fall 2026).
 Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
 
-**Paper:** [docs/1_Paper.pdf](docs/1_Paper.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf) ([PowerPoint](docs/2_Slides.pptx))
+**Paper:** [docs/1_Paper.pdf](docs/1_Paper.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf) ([PowerPoint](docs/2_Slides.pptx)) · **Poster:** [docs/5_Poster.pdf](docs/5_Poster.pdf)
 
 **Final package (Milestone 5)**
 
 | Deliverable | File |
 |---|---|
 | 1. Paper (ACL) | [docs/1_Paper.pdf](docs/1_Paper.pdf) · Word: [docs/1_Paper.docx](docs/1_Paper.docx) · LaTeX: [paper/main_draft.tex](paper/main_draft.tex) |
-| 2. Slides | [docs/2_Slides.pdf](docs/2_Slides.pdf) · [docs/2_Slides.pptx](docs/2_Slides.pptx) |
+| 2. Slides (13 slides, 10-min talk) | [docs/2_Slides.pdf](docs/2_Slides.pdf) · [docs/2_Slides.pptx](docs/2_Slides.pptx) |
 | 3. Links | [docs/3_Links.txt](docs/3_Links.txt) |
-| 4. Appendix | [docs/4_Appendix.pdf](docs/4_Appendix.pdf) |
+| 4. Appendix (feedback table, contributions, AI-use statement) | [docs/4_Appendix.pdf](docs/4_Appendix.pdf) |
 | 5. Poster (optional, A1) | [docs/5_Poster.pdf](docs/5_Poster.pdf) |
 | Milestones P1, P2 (final) | [reports/final/](reports/final/) |
 | P4 evidence (not submitted earlier, included here) | [reports/P4_evidence/](reports/P4_evidence/) · [notebooks/TurathAI_P4_Evidence_Colab.ipynb](notebooks/TurathAI_P4_Evidence_Colab.ipynb) |
