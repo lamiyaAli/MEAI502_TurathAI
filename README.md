@@ -15,6 +15,7 @@ Team: Lamiya Ali, Asayil Alghamdi. Instructor: Dr. Naila Marir.
 | 2. Slides | [docs/2_Slides.pdf](docs/2_Slides.pdf) · [docs/2_Slides.pptx](docs/2_Slides.pptx) |
 | 3. Links | [docs/3_Links.txt](docs/3_Links.txt) |
 | 4. Appendix | [docs/4_Appendix.pdf](docs/4_Appendix.pdf) |
+| 5. Poster (optional, A1) | [docs/5_Poster.pdf](docs/5_Poster.pdf) |
 | Milestones P1, P2 (final) | [reports/final/](reports/final/) |
 | P4 evidence (not submitted earlier, included here) | [reports/P4_evidence/](reports/P4_evidence/) · [notebooks/TurathAI_P4_Evidence_Colab.ipynb](notebooks/TurathAI_P4_Evidence_Colab.ipynb) |
 | P3 final notebook | [notebooks/TurathAI_MEAI502_P3_FINAL.ipynb](notebooks/TurathAI_MEAI502_P3_FINAL.ipynb) |
