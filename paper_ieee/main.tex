@@ -89,6 +89,7 @@ We searched for Sadu and Al-Qatt photographs and built a small pilot set.}
 \section{Related Work}
 \rev{\textit{Heritage image classification.} A recent mapping of 574 papers shows that image recognition for cultural heritage is growing, with CNN features as the main approach \cite{ju2024heritage}.
 Janković compared classical models on heritage images \cite{jankovic2020}, and later compared pre-trained networks as feature extractors \cite{jankovicbabic2022}.
+Yu et al.\ photographed museum blue calico textiles, cut 43,209 pattern crops in 34 classes, and compared colour, HOG and SIFT features with an SVM against four CNNs; on the 10 largest classes ResNet-50 reached 93.8\% accuracy against 84.3\% for SIFT \cite{yu2022calico}.
 Transfer learning is common for motifs: Gultom et al.\ classified batik patches \cite{gultom2018}, Banjaransari and Prahara compared transfer learning and fine tuning for Wayang images \cite{banjaransari2023}, and Özkök classified archaeological artefacts \cite{ozkok2026}.
 Four recent batik studies use MobileNetV2, VGG16 or ResNet-50 \cite{rahmatin2026,shanni2026,santosa2026,sayyidina2026}.
 Sayyidina et al.\ report that MobileNetV2 fell from 64.67\% accuracy on Kaggle test images to 40\% (8 of 20) on museum photographs \cite{sayyidina2026}.}
@@ -101,7 +102,7 @@ Both datasets are small and neither is public.}
 \rev{\textit{Fair evaluation.} Kapoor and Narayanan list leakage as a main cause of irreproducible machine learning results \cite{kapoor2023leakage}.
 Barz and Denzler found near-duplicates of 3.3\% of CIFAR-10 and 10\% of CIFAR-100 test images in the training sets \cite{barz2020cifair}.
 Tampu et al.\ showed that splitting medical images without grouping by patient raised accuracy by 5\% to 30\% \cite{tampu2022leakage}.
-In the heritage studies above, augmentation before splitting \cite{shanni2026}, missing test splits \cite{rahmatin2026} and patch-level splits \cite{gultom2018} make results hard to compare.
+In the heritage studies above, augmentation before splitting \cite{shanni2026,yu2022calico}, missing test splits \cite{rahmatin2026} and patch-level splits \cite{gultom2018} make results hard to compare.
 We apply the grouping idea to heritage photographs.}
 
 \section{Data}

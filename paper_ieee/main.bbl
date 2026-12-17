@@ -53,6 +53,10 @@ G.~Farfan~Enriquez, R.~Ancco~Peralta, E.~J. Escobedo~C{\'a}rdenas,
   from chinchero, peru for cultural preservation and image recognition,''
   \emph{Data in Brief}, vol.~66, p. 112835, 2026.
 
+\bibitem{chintexdata}
+R.~Ancco~Peralta and G.~Farfan~Enriquez, ``{CHINTEXDB-PERU28} (version 1),''
+  Mendeley Data, 2025, licence CC BY 4.0.
+
 \bibitem{ju2024heritage}
 F.~Ju, ``Mapping the knowledge structure of image recognition in cultural
   heritage: A scientometric analysis using {CiteSpace}, {VOSviewer}, and
@@ -71,6 +75,11 @@ R.~Jankovi{\'c}~Babi{\'c}, ``Cultural heritage image classification using
   2022, paper 4. [Online]. Available:
   \url{https://ceur-ws.org/Vol-3266/paper4.pdf}
 \BIBentrySTDinterwordspacing
+
+\bibitem{yu2022calico}
+X.~Yu, L.~Zhang, and M.~Shen, ``Nantong blue calico image dataset and its
+  recognition,'' in \emph{Proceedings of the IEEE Congress on Evolutionary
+  Computation (CEC)}, 2022, pp. 1--7.
 
 \bibitem{gultom2018}
 Y.~Gultom, A.~M. Arymurthy, and R.~J. Masikome, ``Batik classification using
@@ -125,10 +134,6 @@ F.~A. Baalamash, R.~M.~K. Debis, and H.~Al-Barhamtoshy, ``Classification of
 R.~S. Sajini, ``Computer vision in the classification of {S}audi traditional
   fashion: An analytical study of design characteristics,'' \emph{Jordan
   Journal of the Arts}, vol.~19, no.~1, pp. 99--127, 2026.
-
-\bibitem{chintexdata}
-R.~Ancco~Peralta and G.~Farfan~Enriquez, ``{CHINTEXDB-PERU28} (version 1),''
-  Mendeley Data, 2025, licence CC BY 4.0.
 
 \bibitem{pedregosa2011sklearn}
 F.~Pedregosa \emph{et~al.}, ``Scikit-learn: Machine learning in {P}ython,''
