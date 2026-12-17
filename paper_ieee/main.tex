@@ -190,7 +190,7 @@ We drop any of them that is byte-identical to, or within 8 pHash bits of, a used
 We fix the crop list before any prediction and run the two final models on it one time.}
 
 \rev{\textit{CPU time.} We time every model on the same CPU, with the GPU hidden.
-Time per crop includes feature extraction for classical models and image decoding for MobileNetV2.}
+Time per crop includes feature extraction for classical models and image decoding for MobileNetV2. The saved DL-1 file was compiled with XLA, which recompiles on CPU and took 93 to 186~ms per crop; we time a rebuilt copy with the same weights, whose predictions match exactly.}
 
 \section{Results}
 \begin{table}[t]
@@ -262,7 +262,10 @@ A random split would therefore have overstated both models, and the classical mo
 \end{figure}
 
 \rev{\textit{Cost.} Fig.~\ref{fig:cost} answers our efficiency question.
-\pend{R3: CPU ms per crop for DL-1, RBF-SVM and logistic regression, and one sentence on the trade-off.}
+On one Colab CPU (Intel Xeon, 2 cores), frozen MobileNetV2 needs 11.6~ms per crop in batches of 32.
+The best classical model needs 22.6~ms, of which 19.5~ms is computing HOG, colour and LBP features.
+Only the HOG-only models are faster (3 to 8~ms), and they lose 0.21 to 0.30 macro F1.
+So on this CPU the most accurate model is also faster than every classical model with colour and texture features.
 MobileNetV2 has 2.29 million parameters and a 10 MB file, smaller than the 29 MB RBF-SVM.}
 
 \begin{figure}[t]

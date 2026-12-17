@@ -1,0 +1,1 @@
+{"cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz (Google Colab)", "cores": 2, "gpu": "hidden (CUDA_VISIBLE_DEVICES='')", "timed_on": "441 validation crops; features on first 200", "deep_batch": 32, "repeats": "median of 5 (deep: min over 3 rotated rounds)"}

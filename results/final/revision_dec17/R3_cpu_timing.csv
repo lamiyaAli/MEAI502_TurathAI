@@ -1,0 +1,14 @@
+Model,family,features,val_macro_f1,feature_ms_per_crop,model_ms_per_crop,total_ms_per_crop,size_mb,note
+HOG+Colour+LBP + RBF-SVM,classical,HOG+Colour+LBP,0.508,19.484,3.109,22.593,28.961,
+HOG+Colour+LBP + Logistic Regression,classical,HOG+Colour+LBP,0.488,19.484,0.033,19.518,0.476,
+HOG + RBF-SVM,classical,HOG,0.456,4.074,3.460,7.534,26.853,
+HOG+Colour+LBP + Linear SVM,classical,HOG+Colour+LBP,0.463,19.484,0.019,19.503,0.476,
+HOG+Colour+LBP + Random Forest,classical,HOG+Colour+LBP,0.451,19.484,0.376,19.860,115.531,
+HOG+Colour+LBP + Gradient Boosting,classical,HOG+Colour+LBP,0.448,19.484,0.573,20.057,7.632,
+HOG + Logistic Regression,classical,HOG,0.387,4.074,0.022,4.096,0.439,
+HOG + Gradient Boosting,classical,HOG,0.365,4.074,0.577,4.651,7.784,
+HOG + Random Forest,classical,HOG,0.364,4.074,0.229,4.303,51.181,
+HOG + Linear SVM,classical,HOG,0.370,4.074,0.018,4.092,0.439,
+"MobileNetV2 DL-1 Frozen, no augmentation",deep,image,0.670,0,11.590,11.590,10.059,"rebuilt with identical weights and predictions (R3b); saved file had jit_compile=True and took 93-186 ms because XLA recompiles on CPU"
+MobileNetV2 DL-2 Frozen + augmentation,deep,image,0.657,0,10.418,10.418,10.069,
+MobileNetV2 DL-3 Fine-tuned top layers + augmentation,deep,image,0.664,0,10.128,10.128,23.386,

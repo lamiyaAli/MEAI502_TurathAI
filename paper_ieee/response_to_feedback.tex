@@ -24,13 +24,13 @@ No. & What we changed \\
 7d & Recalls corrected to 0.18, 0.22, 0.23 (mean over the five classical models; file \texttt{classical\_mean\_oof\_recall.csv}). \\
 8 & Overlap written in the paper: of 481 test crops, 277 were in training and 90 in validation of the first split. New-photograph test built in the Colab notebook (cells R1--R2: never-used PERU28 photos, SHA-256 + pHash check, one run). \todo{Numbers pending the Colab run.} \\
 9 & Photo-group bootstrap (5,000 resamples, 127 groups): gap 0.118, 95\% CI 0.057 to 0.222. Without photo 0213: 0.698 vs 0.540, gap 0.158 (0.103 to 0.239). McNemar kept but described as optimistic. \\
-10 & Same-CPU timing of all 13 models (Colab cell R3, GPU hidden). \todo{First run gave an implausible DL-1 batch time (warm-up); re-run pending.} \\
+10 & Same-CPU timing of all 13 models (one 2-core Colab Xeon, GPU hidden): frozen MobileNetV2 11.6 ms/crop, best classical model 22.6 ms (19.5 ms features). The saved DL-1 file had XLA compilation switched on (93--186 ms on CPU); a rebuilt copy with identical predictions is timed (cell R3b). \\
 extra & Random crop split vs fair split (cell R7): 83\% of random-split test crops share a photograph with training; macro F1 rises 0.552$\rightarrow$0.623 (SVM) and 0.670$\rightarrow$0.718 (MobileNetV2). \\
 11 & One story: Stage 1 = which method works with little data; Stage 2 = do we have the Saudi data. Three short contributions with real numbers instead of five. \\
 12 & Figure 1 redrawn as six simple boxes with real PERU28 images and no results. \\
 13 & Error figure: three confused pairs, each with a correct training example of both classes (cell R5). \\
 14 & Saudi photo figure moved to GitHub (\texttt{results/final/revision\_dec17/figures}), redrawn as motif crops only, no people, with author and licence under each crop. \\
-15 & New figure: validation macro F1 against CPU time per crop (cell R4). \todo{Pending the Colab run.} \\
+15 & New figure: validation macro F1 against CPU time per crop for all 13 models. \\
 16 & ``The answer is no'' removed; text says our experiments did not show the gain and that 0.05 is still possible (paper, slides 7 and 13). \\
 17 & ``F1:/F2:/F3:'' titles replaced by normal titles. \\
 18 & Added Kapoor and Narayanan (2023), Barz and Denzler (2020), Marciniak and Stankiewicz (2025), Ju (2024) and Yu et al.\ (2022). 25 references, every DOI checked. \\

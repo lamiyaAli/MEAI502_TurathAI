@@ -1,0 +1,4 @@
+model,ms_per_crop,same_class_as_saved,max_prob_diff
+saved DL-1 (jit_compile=True),95.980,1.0,0
+rebuilt DL-1 (same weights),11.590,1.0,7.81e-06
+saved DL-2,9.708,1.0,0
