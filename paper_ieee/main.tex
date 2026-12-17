@@ -63,11 +63,28 @@ Stage~2 asks whether open Saudi data exists to use that method.
 We searched for Sadu and Al-Qatt photographs and built a small pilot set.}
 
 \rev{We make three contributions:}
-\begin{enumerate}
-\item \rev{A leakage controlled benchmark of five classical models and frozen or fine-tuned MobileNetV2 on PERU28, with photograph-level grouping, equal tuning budgets and a single test run.}
-\item \rev{Evidence that a frozen pretrained network is the strong, simple choice: it beats the best classical model, while fine tuning did not show a gain, and its CPU cost is reported for every model.}
-\item \rev{A documented search for open Saudi motif images and a 15-photograph pilot, which shows that data, not the model, is the current limit for Saudi motifs.}
-\end{enumerate}
+\begin{itemize}
+\item \rev{\textbf{A leakage controlled benchmark.} We merge 878 PERU28 photographs into 845 duplicate-aware groups and give five classical models the same 10-trial budget. Frozen MobileNetV2 beats the best classical model by 0.118 test macro F1 (95\% interval 0.057 to 0.222 over photograph groups).}
+\item \rev{\textbf{A simple choice for little data.} Fine tuning changed validation macro F1 by $-0.005$, so frozen features are enough at about 1,900 training crops. We report the CPU cost of all 13 models.}
+\item \rev{\textbf{A documented Saudi data search.} From 126 openly licensed candidates, our search found 15 usable photographs (87 crops); only 1 of 6 motif classes reaches 30 crops from 8 sites.}
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=2.4mm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum width=2.3cm, minimum height=0.78cm, fill=gray!8},
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[box] (a) {\includegraphics[height=0.9cm]{fig1/photo.jpg}\\PERU28 photograph\\with motif boxes};
+\node[box, right=of a] (b) {\includegraphics[height=0.62cm]{fig1/crop1.jpg}\,\includegraphics[height=0.62cm]{fig1/crop2.jpg}\\128$\times$128 crops; duplicates\\merged; split by group};
+\node[box, below=of b] (c) {Tuning on train+val\\(grouped 5-fold CV)};
+\node[box, left=of c] (d) {Models frozen\\in a protocol file};
+\node[box, below=of d] (e) {One test run\\+ new photographs};
+\node[box, right=of e] (f) {Saudi pilot:\\same pipeline, no tuning};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+\end{tikzpicture}
+\caption{\rev{The study in six steps. Test crops are used only after every model is fixed. Images: CHINTEXDB-PERU28, CC BY 4.0 \cite{chintexdata}.}}
+\label{fig:pipeline}
+\end{figure}
 
 \section{Related Work}
 \rev{\textit{Heritage image classification.} A recent mapping of 574 papers shows that image recognition for cultural heritage is growing, with CNN features as the main approach \cite{ju2024heritage}.
@@ -91,17 +108,40 @@ We apply the grouping idea to heritage photographs.}
 \rev{\textit{PERU28.} CHINTEXDB-PERU28 holds 1,358 photographs of Chinchero textiles with about 102,600 labelled motif regions in 28 classes, under CC BY 4.0 \cite{farfan2026,chintexdata}.
 Classes range from 99 to 12,331 regions.
 We cut one crop per valid box, resized it to 128$\times$128 pixels and sampled at most 100 crops per class with seed 42.
-This gives 2,799 crops from 878 photographs.
+This gives 2,799 crops from 878 photographs (Fig.~\ref{fig:classes}).
 Thirty-nine malformed label lines were skipped.}
 
+\begin{figure}[t]
+\centering
+\figorbox{fig_class_examples.pdf}{0.97\columnwidth}{R9 figure}
+\caption{\rev{One training crop of each of the 28 PERU28 motif classes (CC BY 4.0 \cite{chintexdata}). Several classes differ only in a small inner detail.}}
+\label{fig:classes}
+\end{figure}
+
 \rev{\textit{Duplicates and the fair split.} In our first split, each source photograph was already in only one split.
-The real problem was duplicate photographs.
-A SHA-256 check found that photographs 0265 (test) and 0266 (train) are byte-identical.
-A perceptual hash (pHash) search found 21 near-duplicate candidate pairs across splits, which we checked by eye.
-We merged each confirmed pair into one visual group, giving 845 groups.
-The final split assigns whole groups to 1,877 training, 441 validation and 481 test crops.
+The real problem was duplicate photographs (Table~\ref{tab:dup}).
+A SHA-256 check found that photographs 0265 (test) and 0266 (train) are byte-identical, so 5 crops of one motif were on both sides.
+A perceptual hash (pHash) search with a threshold of 8 bits found 39 candidate pairs; 21 of them crossed splits, and visual review confirmed all 21.
+We merged every candidate pair, so 59 photographs form 26 groups of 2 to 4, and the 878 photographs become 845 groups.
+The final split assigns whole groups to 1,877 training, 441 validation and 481 test crops (67\%, 16\% and 17\%).
 Two different photographs of the same textile can still fall into two splits, because a hash only finds near-identical images.
 Our split reduces this risk but does not remove it.}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{\rev{Duplicate checks on the 878 PERU28 photographs used in the study.}}
+\label{tab:dup}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcc@{}}
+\toprule
+Check & Pairs found & Crossing splits (first split) \\
+\midrule
+SHA-256, byte-identical & 1 (0265, 0266) & 1 (5 crops) \\
+pHash $\le$ 8 bits & 39 & 21 (all confirmed by eye) \\
+Groups after merging & \multicolumn{2}{c}{845 groups; 26 hold 2 to 4 photographs} \\
+Never-used photos removed as duplicates (Sec.~\ref{sec:newphotos}) & \multicolumn{2}{c}{\pend{R1}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \rev{\textit{Overlap with the first split.} Of the 481 final test crops, 277 were in the training set and 90 in the validation set of our first split.
 The final models never trained on them, but earlier experiments did, so the test is not fully new.
@@ -118,22 +158,7 @@ Boxes were drafted with an AI assistant and corrected by us, not by craft expert
 Photographs of one wall or textile share a group.}
 
 \section{Method}
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[node distance=3.2mm, every node/.style={font=\scriptsize, align=center},
-  box/.style={draw, rounded corners=2pt, minimum width=2.45cm, minimum height=0.78cm, fill=gray!8},
-  arr/.style={-{Stealth[length=1.6mm]}, thick}]
-\node[box] (a) {PERU28 photographs\\and motif boxes};
-\node[box, right=of a] (b) {Crops, merged duplicates,\\split by photo group};
-\node[box, below=of b] (c) {Tuning on train+val\\(grouped 5-fold CV)};
-\node[box, left=of c] (d) {Models frozen\\in a protocol file};
-\node[box, below=of d] (e) {One test run\\+ new photographs};
-\node[box, right=of e] (f) {Saudi pilot:\\same pipeline, no tuning};
-\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
-\end{tikzpicture}
-\caption{\rev{The study in six steps. Test crops are used only after every model is fixed.}}
-\label{fig:pipeline}
-\end{figure}
+
 
 \rev{Fig.~\ref{fig:pipeline} shows the steps.
 Every choice protects against one of two risks: information leaking from test data, and comparisons that favour one model through extra tuning.}
