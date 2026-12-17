@@ -1,0 +1,3 @@
+split,test_crops_sharing_a_train_photo,svm_macro_f1,dl1_macro_f1
+random crops (leaky),0.8274428274428275,0.6232401619977789,0.7182587678562544
+fair (photo groups),0.0,0.5519853160488766,0.6698454126836546

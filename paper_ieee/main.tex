@@ -34,11 +34,11 @@ We ask two questions. First, which method works best with little labelled data w
 For the first question we use PERU28, a public dataset of Andean textile motifs.
 We split crops by source photograph, merge duplicate photographs, and give five classical models the same tuning budget.
 On 2,799 crops from 28 Andean motif classes, frozen MobileNetV2 reached a test macro F1 of 0.670, against 0.552 for the best classical model.
-A bootstrap over photograph groups gives a gap of 0.118 (95\% interval 0.057 to 0.222).
+On 1,947 crops from 373 photographs we had never used, the gap was 0.163 (95\% interval 0.120 to 0.212).
 Fine tuning changed validation macro F1 by minus 0.005 (95\% interval from minus 0.091 to 0.080), so three seeds did not show a reliable gain.
 For the second question we searched two open image collections for Al-Sadu weaving and Al-Qatt Al-Asiri wall painting.
 Our search for open Saudi images gave 15 usable labelled photographs and 87 crops, which is too few to train a motif classifier.
-A frozen pretrained network is therefore a strong and simple first choice, and the next step for Saudi motifs is data collection.}
+A frozen pretrained network is a strong and simple first choice, and Saudi motifs first need more data.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -64,7 +64,7 @@ We searched for Sadu and Al-Qatt photographs and built a small pilot set.}
 
 \rev{We make three contributions:}
 \begin{itemize}
-\item \rev{\textbf{A leakage controlled benchmark.} We merge 878 PERU28 photographs into 845 duplicate-aware groups and give five classical models the same 10-trial budget. Frozen MobileNetV2 beats the best classical model by 0.118 test macro F1 (95\% interval 0.057 to 0.222 over photograph groups).}
+\item \rev{\textbf{A leakage controlled benchmark.} We merge 878 PERU28 photographs into 845 duplicate-aware groups and give five classical models the same 10-trial budget. Frozen MobileNetV2 beats the best classical model by 0.118 test macro F1 (95\% interval 0.057 to 0.222 over photograph groups), and by 0.163 on 1,947 crops from never-used photographs.}
 \item \rev{\textbf{A simple choice for little data.} Fine tuning changed validation macro F1 by $-0.005$, so frozen features are enough at about 1,900 training crops. We report the CPU cost of all 13 models.}
 \item \rev{\textbf{A documented Saudi data search.} From 126 openly licensed candidates, our search found 15 usable photographs (87 crops); only 1 of 6 motif classes reaches 30 crops from 8 sites.}
 \end{itemize}
@@ -139,7 +139,7 @@ Check & Pairs found & Crossing splits (first split) \\
 SHA-256, byte-identical & 1 (0265, 0266) & 1 (5 crops) \\
 pHash $\le$ 8 bits & 39 & 21 (all confirmed by eye) \\
 Groups after merging & \multicolumn{2}{c}{845 groups; 26 hold 2 to 4 photographs} \\
-Never-used photos removed as duplicates (Sec.~\ref{sec:newphotos}) & \multicolumn{2}{c}{\pend{R1}} \\
+Never-used photos removed (Sec.~\ref{sec:newphotos}) & \multicolumn{2}{c}{25 of 480 (2 exact, 23 pHash)} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -235,7 +235,7 @@ Test set & RBF-SVM & DL-1 & Gap [95\% CI] \\
 \midrule
 Test (481 crops, 127 groups) & 0.552 & 0.670 & 0.118 [0.057, 0.222] \\
 Test without photo 0213 & 0.540 & 0.698 & 0.158 [0.103, 0.239] \\
-New photographs & \pend{R2} & \pend{R2} & \pend{R2} \\
+New photos (1,947 crops, 364 groups) & 0.469 & 0.632 & 0.163 [0.120, 0.212] \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -252,7 +252,11 @@ Then 83\% of test crops share a photograph with a training crop.
 With the same settings, macro F1 rises from 0.552 to 0.623 for the RBF-SVM and from 0.670 to 0.718 for MobileNetV2.
 A random split would therefore have overstated both models, and the classical model more.}
 
-\rev{\textit{New photographs.} \pend{R2: number of new photos, crops and classes; DL-1 and SVM macro F1 with intervals; one sentence on whether the gap holds.}}
+\rev{\textit{New photographs.} Of the 480 never-used PERU28 photographs, 25 were duplicates of used ones (2 byte-identical, 23 within 8 pHash bits) and were removed.
+The remaining photographs gave 1,947 crops from 373 photographs in 23 classes; the other five classes had no boxes on unused photographs.
+On this new set, run once, MobileNetV2 reached 0.632 macro F1 (95\% interval 0.578 to 0.662) and the RBF-SVM 0.469 (0.401 to 0.508).
+The gap of 0.163 (0.120 to 0.212) is at least as large as on the original test split, and MobileNetV2 had the higher F1 in 22 of the 23 classes.
+Both scores are lower than on the test split, but the class mix differs, so the drop does not directly measure how optimistic the old test was.}
 
 \begin{figure}[t]
 \centering
@@ -316,14 +320,14 @@ Field photography with museums and craft centres, with consent and clear licence
 
 \rev{Our study has limits.
 PERU28 results show how the method behaves on Andean textiles, not on Saudi crafts.
-The test split was used twice, and 367 of its crops were in training or validation of our first split.
+The test split was used twice, and 367 of its crops were in training or validation of our first split; the never-used photographs address this but cover only 23 classes.
 Near-duplicate review was manual, and two photographs of one textile can still sit in two splits.
 The fine-tuning interval rests on three seeds.
 The Saudi pilot is small, comes mostly from museum and tourist photographs, and its boxes were not checked by craft experts.
 A motif label says nothing about who made a textile or where.}
 
 \section{Conclusion}
-\rev{On a leakage controlled split of 28 Andean motif classes, frozen MobileNetV2 beat the best tuned classical model (0.670 against 0.552 test macro F1), and three seeds did not show a gain from fine tuning.
+\rev{On a leakage controlled split of 28 Andean motif classes, frozen MobileNetV2 beat the best tuned classical model (0.670 against 0.552 test macro F1, and 0.632 against 0.469 on never-used photographs), and three seeds did not show a gain from fine tuning.
 For Saudi motifs, our search found 15 usable open photographs, which is too few to train a motif classifier.
 Future work should collect a Saudi motif set in the field, keep a held-out Saudi test set, and then test transfer from the PERU28 models.
 Code, splits and all result files are at \url{https://github.com/lamiyaAli/MEAI502_TurathAI}.}

@@ -12,7 +12,7 @@ Conference chosen: \textbf{A. IntelliSecAI 2027} (IEEE, 6 pages, single blind). 
 \toprule
 No. & What we changed \\
 \midrule
-1 & \todo{Package to be submitted in P5 (not only saved as a draft).} \\
+1 & Package submitted in P5 as this zip (paper PDF in blue and clean, LaTeX folder, slides, links). \\
 2 & New title: ``Heritage Motif Recognition with Scarce Data: A Leakage Controlled Benchmark and a Saudi Pilot'' (paper, slide 1, README, website). \\
 3 & Drafting notes removed from README and website (``TEAM: rewrite\dots''). Paper rewritten for the IEEE format. \todo{Team pass in our own words before 26 Dec.} \\
 4 & Data section now says each photograph was already in one split in the first split; the problem was duplicate photographs (0265 = 0266); two photographs of one textile can still be in two splits (also slide 4). \\
@@ -22,7 +22,7 @@ No. & What we changed \\
 7b & Sayyidina et al.: the DOI printed on the journal page (10.25105/v6i2.27335) does not resolve; the reference now gives the article URL. Baalamash pages corrected to 128--140; Sajini DOI 10.47016/19.1.6 added. \\
 7c & 27\% error now attributed to the group of photographs 1270, 1271 and 1272 (51 crops). \\
 7d & Recalls corrected to 0.18, 0.22, 0.23 (mean over the five classical models; file \texttt{classical\_mean\_oof\_recall.csv}). \\
-8 & Overlap written in the paper: of 481 test crops, 277 were in training and 90 in validation of the first split. New-photograph test built in the Colab notebook (cells R1--R2: never-used PERU28 photos, SHA-256 + pHash check, one run). \todo{Numbers pending the Colab run.} \\
+8 & Overlap written in the paper: of 481 test crops, 277 were in training and 90 in validation of the first split. New-photograph test (cells R1--R2, run once): 480 never-used PERU28 photos, 25 removed as duplicates (2 SHA-256, 23 pHash); 1,947 crops, 373 photos, 23 classes. MobileNetV2 0.632 [0.578, 0.662] vs RBF-SVM 0.469 [0.401, 0.508]; gap 0.163 [0.120, 0.212]. \\
 9 & Photo-group bootstrap (5,000 resamples, 127 groups): gap 0.118, 95\% CI 0.057 to 0.222. Without photo 0213: 0.698 vs 0.540, gap 0.158 (0.103 to 0.239). McNemar kept but described as optimistic. \\
 10 & Same-CPU timing of all 13 models (one 2-core Colab Xeon, GPU hidden): frozen MobileNetV2 11.6 ms/crop, best classical model 22.6 ms (19.5 ms features). The saved DL-1 file had XLA compilation switched on (93--186 ms on CPU); a rebuilt copy with identical predictions is timed (cell R3b). \\
 extra & Random crop split vs fair split (cell R7): 83\% of random-split test crops share a photograph with training; macro F1 rises 0.552$\rightarrow$0.623 (SVM) and 0.670$\rightarrow$0.718 (MobileNetV2). \\

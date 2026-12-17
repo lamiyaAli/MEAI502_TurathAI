@@ -12,7 +12,7 @@ Lamiya Ali and Asayil Alghamdi, Effat University. Conference version (IntelliSec
 
 | Deliverable | File |
 |---|---|
-| 1. Paper (ACL) | [docs/1_Paper.pdf](docs/1_Paper.pdf) · Word: [docs/1_Paper.docx](docs/1_Paper.docx) · LaTeX: [paper/main_draft.tex](paper/main_draft.tex) |
+| 1. Paper (IEEE, IntelliSecAI 2027) | [docs/1_Paper.pdf](docs/1_Paper.pdf) · LaTeX: [paper_ieee/](paper_ieee/) · Response to feedback: [docs/0_Response_to_feedback.pdf](docs/0_Response_to_feedback.pdf) · Earlier ACL course version: [paper/main_draft.tex](paper/main_draft.tex) |
 | 2. Slides (13 slides, 10-min talk) | [docs/2_Slides.pdf](docs/2_Slides.pdf) · [docs/2_Slides.pptx](docs/2_Slides.pptx) |
 | 3. Links | [docs/3_Links.txt](docs/3_Links.txt) |
 | 4. Appendix (feedback table, contributions, AI-use statement) | [docs/4_Appendix.pdf](docs/4_Appendix.pdf) |
