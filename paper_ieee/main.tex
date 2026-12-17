@@ -1,0 +1,305 @@
+% Turath AI -- IntelliSecAI 2027 submission (IEEE conference template, 6 pages incl. references).
+% Revised text after Dr. Naila's feedback of 17 Dec 2026 is wrapped in \rev{...} and shows in blue.
+% For the conference upload set \showchangesfalse so every \rev{} prints in black.
+% Red [PENDING ...] marks a number that the Colab notebook TurathAI_Revision_Dec17_Colab.ipynb
+% still has to produce. The final PDF must contain none.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newif\ifshowchanges \showchangestrue
+\newcommand{\rev}[1]{\ifshowchanges{\color{blue}#1}\else#1\fi}
+\newcommand{\pend}[1]{{\color{red}\textbf{[PENDING #1]}}}
+\newcommand{\figorbox}[3]{\IfFileExists{#1}{\includegraphics[width=#2]{#1}}{\fbox{\parbox{#2}{\centering\vspace{1.2cm}\pend{#3}\vspace{1.2cm}}}}}
+
+\begin{document}
+
+\title{\rev{Heritage Motif Recognition with Scarce Data:\\ A Leakage Controlled Benchmark and a Saudi Pilot}}
+
+\author{\IEEEauthorblockN{Lamiya Ali and Asayil Alghamdi}
+\IEEEauthorblockA{College of Engineering, Effat University, Jeddah, Saudi Arabia}}
+
+\maketitle
+
+\begin{abstract}
+\rev{Heritage motif recognition often has few labelled images.
+We ask two questions. First, which method works best with little labelled data when the test is fair? Second, is there enough open data to use that method for Saudi motifs?
+For the first question we use PERU28, a public dataset of Andean textile motifs.
+We split crops by source photograph, merge duplicate photographs, and give five classical models the same tuning budget.
+On 2,799 crops from 28 Andean motif classes, frozen MobileNetV2 reached a test macro F1 of 0.670, against 0.552 for the best classical model.
+A bootstrap over photograph groups gives a gap of 0.118 (95\% interval 0.057 to 0.222).
+Fine tuning changed validation macro F1 by minus 0.005 (95\% interval from minus 0.091 to 0.080), so three seeds did not show a reliable gain.
+For the second question we searched two open image collections for Al-Sadu weaving and Al-Qatt Al-Asiri wall painting.
+Our search for open Saudi images gave 15 usable labelled photographs and 87 crops, which is too few to train a motif classifier.
+A frozen pretrained network is therefore a strong and simple first choice, and the next step for Saudi motifs is data collection.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+cultural heritage, motif recognition, transfer learning, data leakage, small data, Saudi crafts
+\end{IEEEkeywords}
+
+\section{Introduction}
+\rev{Traditional motifs record how a community sees its world.
+In Saudi Arabia, Al-Sadu weaving and Al-Qatt Al-Asiri wall painting are on UNESCO's lists of intangible heritage \cite{unesco_sadu,unesco_qatt}.
+A tool that names their motifs could help museums catalogue objects and help teachers explain them.
+Such a tool needs labelled images, and heritage collections rarely have many.}
+
+\rev{Small heritage datasets bring a second problem: leakage.
+The same textile or wall is often photographed several times.
+If near-identical photographs fall into both training and test sets, the test score is too high \cite{kapoor2023leakage,barz2020cifair,tampu2022leakage}.
+Many heritage studies split images at random, so their reported accuracies are hard to compare.}
+
+\rev{Our study has two connected stages.
+Stage~1 asks which method works with little labelled data when the test is fair.
+We answer it on CHINTEXDB-PERU28 \cite{farfan2026}, a documented, openly licensed dataset of 28 Andean textile motifs.
+Stage~2 asks whether open Saudi data exists to use that method.
+We searched for Sadu and Al-Qatt photographs and built a small pilot set.}
+
+\rev{We make three contributions:}
+\begin{enumerate}
+\item \rev{A leakage controlled benchmark of five classical models and frozen or fine-tuned MobileNetV2 on PERU28, with photograph-level grouping, equal tuning budgets and a single test run.}
+\item \rev{Evidence that a frozen pretrained network is the strong, simple choice: it beats the best classical model, while fine tuning did not show a gain, and its CPU cost is reported for every model.}
+\item \rev{A documented search for open Saudi motif images and a 15-photograph pilot, which shows that data, not the model, is the current limit for Saudi motifs.}
+\end{enumerate}
+
+\section{Related Work}
+\rev{\textit{Heritage image classification.} A recent mapping of 574 papers shows that image recognition for cultural heritage is growing, with CNN features as the main approach \cite{ju2024heritage}.
+Janković compared classical models on heritage images \cite{jankovic2020}, and later compared pre-trained networks as feature extractors \cite{jankovicbabic2022}.
+Transfer learning is common for motifs: Gultom et al.\ classified batik patches \cite{gultom2018}, Banjaransari and Prahara compared transfer learning and fine tuning for Wayang images \cite{banjaransari2023}, and Özkök classified archaeological artefacts \cite{ozkok2026}.
+Four recent batik studies use MobileNetV2, VGG16 or ResNet-50 \cite{rahmatin2026,shanni2026,santosa2026,sayyidina2026}.
+Sayyidina et al.\ report that MobileNetV2 fell from 64.67\% accuracy on Kaggle test images to 40\% (8 of 20) on museum photographs \cite{sayyidina2026}.}
+
+\rev{\textit{Saudi heritage images.} We found no Sadu or Al-Qatt motif classifier.
+Baalamash et al.\ classify three regional costumes in 339 web and museum images with Inception v3 and report 84.85\% accuracy; the paper does not say how the 80/20 split was made \cite{baalamash2024}.
+Sajini classifies 205 costume photographs in 22 tags with Azure Custom Vision and reports above 90\% only for visually distinct garments \cite{sajini2026}.
+Both datasets are small and neither is public.}
+
+\rev{\textit{Fair evaluation.} Kapoor and Narayanan list leakage as a main cause of irreproducible machine learning results \cite{kapoor2023leakage}.
+Barz and Denzler found near-duplicates of 3.3\% of CIFAR-10 and 10\% of CIFAR-100 test images in the training sets \cite{barz2020cifair}.
+Tampu et al.\ showed that splitting medical images without grouping by patient raised accuracy by 5\% to 30\% \cite{tampu2022leakage}.
+In the heritage studies above, augmentation before splitting \cite{shanni2026}, missing test splits \cite{rahmatin2026} and patch-level splits \cite{gultom2018} make results hard to compare.
+We apply the grouping idea to heritage photographs.}
+
+\section{Data}
+\rev{\textit{PERU28.} CHINTEXDB-PERU28 holds 1,358 photographs of Chinchero textiles with about 102,600 labelled motif regions in 28 classes, under CC BY 4.0 \cite{farfan2026,chintexdata}.
+Classes range from 99 to 12,331 regions.
+We cut one crop per valid box, resized it to 128$\times$128 pixels and sampled at most 100 crops per class with seed 42.
+This gives 2,799 crops from 878 photographs.
+Thirty-nine malformed label lines were skipped.}
+
+\rev{\textit{Duplicates and the fair split.} In our first split, each source photograph was already in only one split.
+The real problem was duplicate photographs.
+A SHA-256 check found that photographs 0265 (test) and 0266 (train) are byte-identical.
+A perceptual hash (pHash) search found 21 near-duplicate candidate pairs across splits, which we checked by eye.
+We merged each confirmed pair into one visual group, giving 845 groups.
+The final split assigns whole groups to 1,877 training, 441 validation and 481 test crops.
+Two different photographs of the same textile can still fall into two splits, because a hash only finds near-identical images.
+Our split reduces this risk but does not remove it.}
+
+\rev{\textit{Overlap with the first split.} Of the 481 final test crops, 277 were in the training set and 90 in the validation set of our first split.
+The final models never trained on them, but earlier experiments did, so the test is not fully new.
+Section~\ref{sec:newphotos} therefore adds a test on photographs we never used.}
+
+\rev{\textit{Saudi search.} On 11 December 2026 we searched Wikimedia Commons and Openverse.
+The search words were ``Al Sadu'', ``Sadu weaving'', ``Bedouin weaving'', ``Bedouin rug'', ``Al-Qatt'', ``Qatt Asiri'', ``Asiri art'', ``Rijal Almaa'' and the same terms in Arabic.
+We accepted a photograph only if (a) its licence was CC0, public domain, CC BY or CC BY-SA, (b) it clearly showed Sadu weaving or Al-Qatt painting, and (c) at least one motif was readable.
+We rejected whole buildings, products, people, and embroidery or rugs from outside the Sadu tradition.
+The search returned 126 openly licensed candidates (89 Sadu, 37 Al-Qatt).
+Twenty-four passed the visual check, and 15 remained after labelling: our search found 15 usable photographs.
+They give 87 crops (43 Sadu, 44 Al-Qatt) from 13 sites; only 3 sites are Al-Qatt.
+Boxes were drafted with an AI assistant and corrected by us, not by craft experts.
+Photographs of one wall or textile share a group.}
+
+\section{Method}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.2mm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum width=2.45cm, minimum height=0.78cm, fill=gray!8},
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[box] (a) {PERU28 photographs\\and motif boxes};
+\node[box, right=of a] (b) {Crops, merged duplicates,\\split by photo group};
+\node[box, below=of b] (c) {Tuning on train+val\\(grouped 5-fold CV)};
+\node[box, left=of c] (d) {Models frozen\\in a protocol file};
+\node[box, below=of d] (e) {One test run\\+ new photographs};
+\node[box, right=of e] (f) {Saudi pilot:\\same pipeline, no tuning};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+\end{tikzpicture}
+\caption{\rev{The study in six steps. Test crops are used only after every model is fixed.}}
+\label{fig:pipeline}
+\end{figure}
+
+\rev{Fig.~\ref{fig:pipeline} shows the steps.
+Every choice protects against one of two risks: information leaking from test data, and comparisons that favour one model through extra tuning.}
+
+\rev{\textit{Classical models.} We use five classical models in scikit-learn \cite{pedregosa2011sklearn}: logistic regression, a linear support vector machine (SVM), an SVM with a radial basis function kernel (RBF-SVM), a random forest and gradient boosting.
+Each model uses two feature sets.
+The first is a histogram of oriented gradients (HOG) \cite{dalal2005hog}, which describes edge shape.
+The second adds an HSV colour histogram and local binary patterns (LBP) \cite{ojala2002lbp}, which describe colour and texture.
+Every model family gets 10 random-search trials on the same five StratifiedGroupKFold folds of the training and validation crops.
+Scaling is fitted inside each fold, and all models use balanced class weights.}
+
+\rev{\textit{MobileNetV2.} We use MobileNetV2 \cite{sandler2018mobilenetv2} pre-trained on ImageNet \cite{deng2009imagenet}.
+DL-1 freezes the backbone and trains a new classification head.
+DL-2 adds flips, rotations and zoom.
+DL-3 also fine-tunes the layers from \texttt{block\_13\_expand} upward at a learning rate of $10^{-5}$.
+Each variant runs with seeds 42, 123 and 2026.
+Before the final runs we fixed our hypothesis: fine tuning must add at least 0.05 macro F1 over the better baseline.}
+
+\rev{\textit{Test protocol.} The best classical model by cross-validation and the best MobileNetV2 variant by validation macro F1 were written into a protocol file, then evaluated on the test split once.
+Macro F1, the unweighted mean of the per-class F1 scores, is the main metric.}
+
+\rev{\textit{Uncertainty.} Crops from one photograph look alike, so they are not independent.
+We therefore resample whole photograph groups (5,000 bootstrap samples) from the saved test predictions and report 95\% percentile intervals.
+For fine tuning, we report a paired t-interval over the three seeds.}
+
+\rev{\textit{New photographs.} \label{sec:newphotos} PERU28 has 480 photographs that our study never used.
+We drop any of them that is byte-identical to, or within 8 pHash bits of, a used photograph.
+We fix the crop list before any prediction and run the two final models on it one time.}
+
+\rev{\textit{CPU time.} We time every model on the same CPU, with the GPU hidden.
+Time per crop includes feature extraction for classical models and image decoding for MobileNetV2.}
+
+\section{Results}
+\begin{table}[t]
+\centering\footnotesize
+\caption{\rev{Stage 1 results on PERU28. CV: mean $\pm$ std over 5 grouped folds. Val: hold-out validation (MobileNetV2: mean $\pm$ std over 3 seeds).}}
+\label{tab:main}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccc@{}}
+\toprule
+Model (features) & CV macro F1 & Val macro F1 & Test macro F1 \\
+\midrule
+Dummy (most frequent) & 0.002 & -- & -- \\
+Logistic regression (HOG) & 0.398 $\pm$ 0.041 & 0.387 & -- \\
+Logistic regression (HOG+C+L) & 0.486 $\pm$ 0.039 & 0.488 & -- \\
+Random forest (HOG+C+L) & 0.458 $\pm$ 0.051 & 0.451 & -- \\
+Gradient boosting (HOG+C+L) & 0.445 $\pm$ 0.032 & 0.448 & -- \\
+RBF-SVM (HOG+C+L) & 0.518 $\pm$ 0.040 & 0.508 & 0.552 \\
+\midrule
+DL-1 frozen & -- & 0.670 $\pm$ 0.019 & 0.670 \\
+DL-2 frozen + aug. & -- & 0.657 $\pm$ 0.012 & -- \\
+DL-3 fine-tuned + aug. & -- & 0.664 $\pm$ 0.016 & -- \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\rev{HOG+C+L = HOG + colour + LBP. All ten classical rows are on GitHub.}}
+\end{table}
+
+\rev{\textit{Deep features lead.} Table~\ref{tab:main} shows that the best classical model, RBF-SVM on HOG, colour and LBP, reached a cross-validation macro F1 of 0.518.
+Every MobileNetV2 variant scored higher on the same validation split, by about 0.16.
+Colour and texture features raised every classical model, by 0.056 (RBF-SVM) to 0.116 (linear SVM).}
+
+\rev{\textit{Fine tuning did not show a gain.} DL-3 changed validation macro F1 by $-0.005$ compared with DL-1.
+The per-seed differences were $-0.022$, $-0.028$ and $+0.034$, and the 95\% interval is $-0.091$ to $0.080$.
+So our experiments did not show the required gain of 0.05.
+Because the interval reaches 0.080, a gain of that size is still possible, and more seeds would be needed to rule it out.}
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{\rev{Single test run of the two final models. Intervals: 95\% bootstrap over photograph groups.}}
+\label{tab:test}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccc@{}}
+\toprule
+Test set & RBF-SVM & DL-1 & Gap [95\% CI] \\
+\midrule
+Test (481 crops, 127 groups) & 0.552 & 0.670 & 0.118 [0.057, 0.222] \\
+Test without photo 0213 & 0.540 & 0.698 & 0.158 [0.103, 0.239] \\
+New photographs & \pend{R2} & \pend{R2} & \pend{R2} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\rev{\textit{One test run.} On the test split (Table~\ref{tab:test}), frozen MobileNetV2 reached 0.670 macro F1 and 0.674 accuracy, and the RBF-SVM 0.552 and 0.561.
+Only MobileNetV2 was right on 105 crops, and only the SVM on 51.
+An exact McNemar test gives $p \approx 2\times10^{-5}$, but it treats crops as independent.
+The bootstrap over 127 photograph groups is more honest: the gap is 0.118, with a 95\% interval of 0.057 to 0.222, and 0.02\% of resamples favour the SVM.
+One photograph, 0213, holds 53 test crops and 31 of the 157 MobileNetV2 errors.
+Without it, the gap grows to 0.158 (0.103 to 0.239).}
+
+\rev{\textit{New photographs.} \pend{R2: number of new photos, crops and classes; DL-1 and SVM macro F1 with intervals; one sentence on whether the gap holds.}}
+
+\begin{figure}[t]
+\centering
+\figorbox{fig_f1_vs_cpu_time.pdf}{0.95\columnwidth}{R4 figure}
+\caption{\rev{Validation macro F1 against CPU time per crop, all models on the same CPU. Classical time includes feature extraction.}}
+\label{fig:cost}
+\end{figure}
+
+\rev{\textit{Cost.} Fig.~\ref{fig:cost} answers our efficiency question.
+\pend{R3: CPU ms per crop for DL-1, RBF-SVM and logistic regression, and one sentence on the trade-off.}
+MobileNetV2 has 2.29 million parameters and a 10 MB file, smaller than the 29 MB RBF-SVM.}
+
+\begin{figure}[t]
+\centering
+\figorbox{fig2_confused_pairs.pdf}{0.85\columnwidth}{R5 figure}
+\caption{\rev{The three most frequent MobileNetV2 test errors. Middle: misclassified test crop. Left and right: correct training examples of the true and the predicted class.}}
+\label{fig:errors}
+\end{figure}
+
+\rev{\textit{Errors.} Fig.~\ref{fig:errors} shows the most frequent confusions.
+Both models most often predict Churu for NawiAwapa (9 MobileNetV2 errors, 7 SVM errors).
+These motifs share a diamond outline and differ in a small inner detail.
+Errors also cluster by photograph.
+Photograph 0213 has a MobileNetV2 error rate of 58\%, against 29\% elsewhere, while the SVM is not worse on it (40\% against 44\%).
+The next largest group, photographs 1270, 1271 and 1272 (51 crops), has a normal MobileNetV2 error rate of 27\%.
+Across the five classical models, the lowest mean out-of-fold recalls are AysaCuty (0.18), ChiliChili (0.22) and TankeChuru (0.23).}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{\rev{Saudi pilot, Sadu against Al-Qatt (87 crops, grouped 3-fold CV). Pooled: macro F1 of all out-of-fold predictions.}}
+\label{tab:saudi}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcc@{}}
+\toprule
+Model & Pooled macro F1 & Fold mean $\pm$ std \\
+\midrule
+MobileNetV2 DL-3 (PERU28 recipe) & 0.720 & 0.641 $\pm$ 0.217 \\
+MobileNetV2 DL-1 & 0.701 & 0.616 $\pm$ 0.200 \\
+HOG + logistic regression & 0.671 & 0.571 $\pm$ 0.086 \\
+RBF-SVM (HOG+C+L) & 0.639 & 0.521 $\pm$ 0.020 \\
+Dummy (most frequent) & 0.276 & 0.180 $\pm$ 0.165 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\rev{\textit{Saudi pilot.} Only one of six planned motif classes, \texttt{sadu\_geometric\_band}, reached our minimum of 30 crops from 8 sites.
+So, following a rule fixed in advance, the pilot fell back to classifying craft: Sadu against Al-Qatt.
+Table~\ref{tab:saudi} gives the pooled score first.
+Fold 3 had no Al-Qatt crops, so its macro F1 is capped at 0.5, which makes the fold mean hard to read.
+All models beat the Dummy baseline, but with 87 crops and three Al-Qatt sites the table does not rank them.
+Features from our PERU28 model did not beat ImageNet features: the nearest crop from another site shared the craft in 68\% and 69\% of cases (chance 43\%).}
+
+\section{Discussion and Limitations}
+\rev{The two stages give one message.
+Stage~1 shows that, with about 1,900 training crops, a frozen pretrained network is a strong and simple choice: it beat the best classical model by a clear margin, trains in about a minute, and fine tuning did not show a gain.
+Stage~2 shows that, for Saudi motifs, the open data to use it does not yet exist.
+Reaching our minimum for six classes would need photographs of about eight different walls or textiles per motif, labelled by people who know the crafts.
+Field photography with museums and craft centres, with consent and clear licences, is a more realistic route than web search.}
+
+\rev{Our study has limits.
+PERU28 results show how the method behaves on Andean textiles, not on Saudi crafts.
+The test split was used twice, and 367 of its crops were in training or validation of our first split.
+Near-duplicate review was manual, and two photographs of one textile can still sit in two splits.
+The fine-tuning interval rests on three seeds.
+The Saudi pilot is small, comes mostly from museum and tourist photographs, and its boxes were not checked by craft experts.
+A motif label says nothing about who made a textile or where.}
+
+\section{Conclusion}
+\rev{On a leakage controlled split of 28 Andean motif classes, frozen MobileNetV2 beat the best tuned classical model (0.670 against 0.552 test macro F1), and three seeds did not show a gain from fine tuning.
+For Saudi motifs, our search found 15 usable open photographs, which is too few to train a motif classifier.
+Future work should collect a Saudi motif set in the field, keep a held-out Saudi test set, and then test transfer from the PERU28 models.
+Code, splits and all result files are at \url{https://github.com/lamiyaAli/MEAI502_TurathAI}.}
+
+\section*{AI Use Statement}
+\rev{We used AI tools (Claude) to help write code, draft and edit text, draft the Saudi motif boxes, and check reported numbers against our result files.
+We checked every box, ran every experiment in our own Colab notebooks, and revised all text.
+Every result in this paper comes from our own runs.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

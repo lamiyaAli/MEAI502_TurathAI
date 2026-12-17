@@ -1,0 +1,42 @@
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,margin=1.4cm]{geometry}
+\usepackage{tabularx,booktabs,xcolor}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\todo}[1]{{\color{red}#1}}
+\pagestyle{empty}
+\begin{document}
+\noindent{\large\textbf{Turath AI: response to Dr. Naila's feedback (17 Dec 2026)}}\\[2pt]
+Conference chosen: \textbf{A. IntelliSecAI 2027} (IEEE, 6 pages, single blind). All changes in the paper are in \textcolor{blue}{blue}. Red = still to do.\\[-4pt]
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.6cm}X@{}}
+\toprule
+No. & What we changed \\
+\midrule
+1 & \todo{Package to be submitted in P5 (not only saved as a draft).} \\
+2 & New title: ``Heritage Motif Recognition with Scarce Data: A Leakage Controlled Benchmark and a Saudi Pilot'' (paper, slide 1, README, website). \\
+3 & Drafting notes removed from README and website (``TEAM: rewrite\dots''). Paper rewritten for the IEEE format. \todo{Team pass in our own words before 26 Dec.} \\
+4 & Data section now says each photograph was already in one split in the first split; the problem was duplicate photographs (0265 = 0266); two photographs of one textile can still be in two splits (also slide 4). \\
+5 & Saudi table (now Table III): pooled macro F1 first, fold mean second, with the Fold 3 explanation. \\
+6 & Saudi search described: sources (Commons, Openverse), date (11 Dec 2026), search words, licence and visual accept/reject rules, 126 $\rightarrow$ 24 $\rightarrow$ 15. Text says ``our search found 15 usable photographs''. \\
+7a & Baalamash et al.\ and Sajini read in full; related work now gives their data, method and split details. ``Abstract level only'' removed. \\
+7b & Sayyidina et al.: the DOI printed on the journal page (10.25105/v6i2.27335) does not resolve; the reference now gives the article URL. Baalamash pages corrected to 128--140; Sajini DOI 10.47016/19.1.6 added. \\
+7c & 27\% error now attributed to the group of photographs 1270, 1271 and 1272 (51 crops). \\
+7d & Recalls corrected to 0.18, 0.22, 0.23 (mean over the five classical models; file \texttt{classical\_mean\_oof\_recall.csv}). \\
+8 & Overlap written in the paper: of 481 test crops, 277 were in training and 90 in validation of the first split. New-photograph test built in the Colab notebook (cells R1--R2: never-used PERU28 photos, SHA-256 + pHash check, one run). \todo{Numbers pending the Colab run.} \\
+9 & Photo-group bootstrap (5,000 resamples, 127 groups): gap 0.118, 95\% CI 0.057 to 0.222. Without photo 0213: 0.698 vs 0.540, gap 0.158 (0.103 to 0.239). McNemar kept but described as optimistic. \\
+10 & Same-CPU timing of all 13 models (Colab cell R3, GPU hidden). \todo{Pending the Colab run.} \\
+extra & Random crop split vs fair split (cell R7). \todo{Pending the Colab run.} \\
+11 & One story: Stage 1 = which method works with little data; Stage 2 = do we have the Saudi data. Three contributions instead of five. \\
+12 & Figure 1 redrawn as six simple boxes, no results. \\
+13 & Figure 2: three confused pairs, each with a correct example of both classes (cell R5). \todo{Pending the Colab run.} \\
+14 & Saudi photo figure moved to GitHub, redrawn as motif crops only with author and licence (cell R6). \\
+15 & New figure: validation macro F1 against CPU time per crop (cell R4). \todo{Pending the Colab run.} \\
+16 & ``The answer is no'' removed; text says our experiments did not show the gain and that 0.05 is still possible (paper, slides 7 and 13). \\
+17 & ``F1:/F2:/F3:'' titles replaced by normal titles. \\
+18 & Added Kapoor and Narayanan (2023), Barz and Denzler (2020), Tampu et al.\ (2022) and Ju (2024). 24 references, every DOI checked. \\
+\midrule
+Rules & IEEE template unchanged; course name, milestones and IDs removed; abstract 198 words; every abstract number is in Results; Tables of all ten classical models, ablation and transfer moved to GitHub; AI use statement completed. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}
