@@ -41,10 +41,10 @@ S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in
 B.~Barz and J.~Denzler, ``Do we train on test data? purging {CIFAR} of
   near-duplicates,'' \emph{Journal of Imaging}, vol.~6, no.~6, p.~41, 2020.
 
-\bibitem{tampu2022leakage}
-I.~E. Tampu, A.~Eklund, and N.~Haj-Hosseini, ``Inflation of test accuracy due
-  to data leakage in deep learning-based classification of {OCT} images,''
-  \emph{Scientific Data}, vol.~9, p. 580, 2022.
+\bibitem{marciniak2025oct}
+T.~Marciniak and A.~A. Stankiewicz, ``Verification of retina disease
+  classification results on a public {OCT} dataset,'' \emph{IEEE Access},
+  vol.~13, pp. 181\,586--181\,599, 2025.
 
 \bibitem{farfan2026}
 G.~Farfan~Enriquez, R.~Ancco~Peralta, E.~J. Escobedo~C{\'a}rdenas,

@@ -53,7 +53,7 @@ Such a tool needs labelled images, and heritage collections rarely have many.}
 
 \rev{Small heritage datasets bring a second problem: leakage.
 The same textile or wall is often photographed several times.
-If near-identical photographs fall into both training and test sets, the test score is too high \cite{kapoor2023leakage,barz2020cifair,tampu2022leakage}.
+If near-identical photographs fall into both training and test sets, the test score is too high \cite{kapoor2023leakage,barz2020cifair,marciniak2025oct}.
 Many heritage studies split images at random, so their reported accuracies are hard to compare.}
 
 \rev{Our study has two connected stages.
@@ -101,7 +101,7 @@ Both datasets are small and neither is public.}
 
 \rev{\textit{Fair evaluation.} Kapoor and Narayanan list leakage as a main cause of irreproducible machine learning results \cite{kapoor2023leakage}.
 Barz and Denzler found near-duplicates of 3.3\% of CIFAR-10 and 10\% of CIFAR-100 test images in the training sets \cite{barz2020cifair}.
-Tampu et al.\ showed that splitting medical images without grouping by patient raised accuracy by 5\% to 30\% \cite{tampu2022leakage}.
+Marciniak and Stankiewicz used SHA-256 hashes to find 595 test images duplicated in the training set of a widely used public eye-scan dataset; models reached 99\% to 100\% accuracy on that version but 95\% to 96\% on a cleaned one \cite{marciniak2025oct}.
 In the heritage studies above, augmentation before splitting \cite{shanni2026,yu2022calico}, missing test splits \cite{rahmatin2026} and patch-level splits \cite{gultom2018} make results hard to compare.
 We apply the grouping idea to heritage photographs.}
 
@@ -121,7 +121,7 @@ Thirty-nine malformed label lines were skipped.}
 
 \rev{\textit{Duplicates and the fair split.} In our first split, each source photograph was already in only one split.
 The real problem was duplicate photographs (Table~\ref{tab:dup}).
-A SHA-256 check found that photographs 0265 (test) and 0266 (train) are byte-identical, so 5 crops of one motif were on both sides.
+A SHA-256 check, as in \cite{marciniak2025oct}, found that photographs 0265 (test) and 0266 (train) are byte-identical, so 5 crops of one motif were on both sides.
 A perceptual hash (pHash) search with a threshold of 8 bits found 39 candidate pairs; 21 of them crossed splits, and visual review confirmed all 21.
 We merged every candidate pair, so 59 photographs form 26 groups of 2 to 4, and the 878 photographs become 845 groups.
 The final split assigns whole groups to 1,877 training, 441 validation and 481 test crops (67\%, 16\% and 17\%).
