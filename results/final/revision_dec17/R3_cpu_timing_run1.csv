@@ -1,0 +1,14 @@
+Model,family,features,val_macro_f1,feature_ms_per_crop,model_ms_per_crop,total_ms_per_crop,size_mb,single_image_ms
+HOG+Colour+LBP + RBF-SVM,classical,HOG+Colour+LBP,0.508,21.723,4.016,25.739,28.961,
+HOG+Colour+LBP + Logistic Regression,classical,HOG+Colour+LBP,0.488,21.723,0.048,21.771,0.476,
+HOG + RBF-SVM,classical,HOG,0.456,3.166,2.983,6.148,26.853,
+HOG+Colour+LBP + Linear SVM,classical,HOG+Colour+LBP,0.463,21.723,0.018,21.741,0.476,
+HOG+Colour+LBP + Random Forest,classical,HOG+Colour+LBP,0.451,21.723,0.374,22.097,115.531,
+HOG+Colour+LBP + Gradient Boosting,classical,HOG+Colour+LBP,0.448,21.723,0.533,22.256,7.632,
+HOG + Logistic Regression,classical,HOG,0.387,3.166,0.056,3.222,0.439,
+HOG + Gradient Boosting,classical,HOG,0.365,3.166,0.592,3.758,7.784,
+HOG + Random Forest,classical,HOG,0.364,3.166,0.279,3.445,51.181,
+HOG + Linear SVM,classical,HOG,0.370,3.166,0.029,3.194,0.439,
+"MobileNetV2 DL-1 Frozen, no augmentation",deep,image,0.670,0.000,185.749,185.749,10.059,179.958
+MobileNetV2 DL-2 Frozen + augmentation,deep,image,0.657,0.000,11.584,11.584,10.069,180.629
+MobileNetV2 DL-3 Fine-tuned top layers + augmentation,deep,image,0.664,0.000,11.591,11.591,23.386,178.705

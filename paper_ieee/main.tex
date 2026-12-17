@@ -114,7 +114,7 @@ Thirty-nine malformed label lines were skipped.}
 
 \begin{figure}[t]
 \centering
-\figorbox{fig_class_examples.pdf}{0.97\columnwidth}{R9 figure}
+\figorbox{fig_class_examples.png}{0.97\columnwidth}{R9 figure}
 \caption{\rev{One training crop of each of the 28 PERU28 motif classes (CC BY 4.0 \cite{chintexdata}). Several classes differ only in a small inner detail.}}
 \label{fig:classes}
 \end{figure}
@@ -155,7 +155,7 @@ We rejected whole buildings, products, people, and embroidery or rugs from outsi
 The search returned 126 openly licensed candidates (89 Sadu, 37 Al-Qatt).
 Twenty-four passed the visual check, and 15 remained after labelling: our search found 15 usable photographs.
 They give 87 crops (43 Sadu, 44 Al-Qatt) from 13 sites; only 3 sites are Al-Qatt.
-Boxes were drafted with an AI assistant and corrected by us, not by craft experts.
+Boxes were drafted with an AI assistant and corrected by us, not by craft experts. Example crops with author and licence are on GitHub.
 Photographs of one wall or textile share a group.}
 
 \section{Method}
@@ -247,6 +247,11 @@ The bootstrap over 127 photograph groups is more honest: the gap is 0.118, with 
 One photograph, 0213, holds 53 test crops and 31 of the 157 MobileNetV2 errors.
 Without it, the gap grows to 0.158 (0.103 to 0.239).}
 
+\rev{\textit{What leakage would have done.} As a check, we split the same 2,799 crops at random, with the same set sizes.
+Then 83\% of test crops share a photograph with a training crop.
+With the same settings, macro F1 rises from 0.552 to 0.623 for the RBF-SVM and from 0.670 to 0.718 for MobileNetV2.
+A random split would therefore have overstated both models, and the classical model more.}
+
 \rev{\textit{New photographs.} \pend{R2: number of new photos, crops and classes; DL-1 and SVM macro F1 with intervals; one sentence on whether the gap holds.}}
 
 \begin{figure}[t]
@@ -262,7 +267,7 @@ MobileNetV2 has 2.29 million parameters and a 10 MB file, smaller than the 29 MB
 
 \begin{figure}[t]
 \centering
-\figorbox{fig2_confused_pairs.pdf}{0.85\columnwidth}{R5 figure}
+\figorbox{fig2_confused_pairs.pdf}{0.9\columnwidth}{R5 figure}
 \caption{\rev{The three most frequent MobileNetV2 test errors. Middle: misclassified test crop. Left and right: correct training examples of the true and the predicted class.}}
 \label{fig:errors}
 \end{figure}
