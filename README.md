@@ -3,7 +3,9 @@
 **Heritage Motif Recognition with Scarce Data: A Leakage-Controlled Benchmark and a Saudi Pilot**
 
 Lamiya Ali and Asayil Alghamdi, Effat University. Conference version (IntelliSecAI 2027, IEEE format):
-[paper_ieee/main.tex](paper_ieee/main.tex). Revision experiments: [notebooks/TurathAI_Revision_Dec17_Colab.ipynb](notebooks/TurathAI_Revision_Dec17_Colab.ipynb),
+[paper_ieee/main.tex](paper_ieee/main.tex). Final revision notebook (executed, 21 Dec): [notebooks/TurathAI_Conference_Revision_Colab.ipynb](notebooks/TurathAI_Conference_Revision_Colab.ipynb)
+([open in Colab](https://colab.research.google.com/github/lamiyaAli/MEAI502_TurathAI/blob/main/notebooks/TurathAI_Conference_Revision_Colab.ipynb)), results in
+[results/final/revision_dec21/](results/final/revision_dec21/). Earlier revision experiments: [notebooks/TurathAI_Revision_Dec17_Colab.ipynb](notebooks/TurathAI_Revision_Dec17_Colab.ipynb),
 [results/final/revision_dec17/](results/final/revision_dec17/).
 
 **Paper:** [docs/1_Paper.pdf](docs/1_Paper.pdf) · **Website:** https://lamiyaali.github.io/MEAI502_TurathAI/ · **Slides:** [docs/2_Slides.pdf](docs/2_Slides.pdf) ([PowerPoint](docs/2_Slides.pptx)) · **Poster:** [docs/5_Poster.pdf](docs/5_Poster.pdf)
