@@ -106,8 +106,8 @@ M.~Banjaransari and A.~Prahara, ``Image classification of wayang using transfer
 
 \bibitem{baalamash2024}
 \BIBentryALTinterwordspacing
-F.~A. Baalamash, R.~M.~K. Debis, and H.~Al-Barhamtoshy, ``Classification of
-  {S}audi traditional costumes using deep learning technique,''
+F.~A. Baalamash, R.~M. K.~A. Debes, and H.~M. Al-Barhamtoshy, ``Classification
+  of {S}audi traditional costumes using deep learning technique,''
   \emph{International Design Journal}, vol.~14, no.~2, pp. 129--140, 2024.
   [Online]. Available:
   \url{https://www.faa-design.com/files/14/56/129-140-Fardus.pdf}
@@ -152,7 +152,7 @@ B.~Barz and J.~Denzler, ``Do we train on test data? purging {CIFAR} of
 \bibitem{marciniak2025oct}
 T.~Marciniak and A.~A. Stankiewicz, ``Verification of retina disease
   classification results on a public {OCT} dataset,'' \emph{IEEE Access},
-  vol.~13, pp. 181\,586--181\,599, 2025, doi:
+  vol.~13, pp. 181\,586--181\,598, 2025, doi:
   \href{https://doi.org/10.1109/ACCESS.2025.3623317}{10.1109/ACCESS.2025.3623317}.
 
 \bibitem{dalal2005hog}
