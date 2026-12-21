@@ -40,7 +40,7 @@ tr.hl td{background:#F4EAD7;font-weight:700}
 </style></head><body>
 <div class="hdr"><div>
 <div class="k">TURATH AI</div>
-<div class="sub">Lightweight Transfer Learning for Saudi Traditional Craft Recognition</div>
+<div class="sub">Heritage Motif Recognition with Scarce Data: A Leakage-Controlled Benchmark and a Saudi Pilot</div>
 <div class="who">Lamiya Ali · Asayil Alghamdi &nbsp;|&nbsp; Instructor: Dr. Naila Marir<br>MEAI502 Applied Machine Learning · Effat University · December 2026</div>
 </div><div class="qr"><img src="qr.png">Website, paper, code and demo</div></div>
 
@@ -59,7 +59,7 @@ tr.hl td{background:#F4EAD7;font-weight:700}
 <p>481 crops: both right 219, both wrong 106, only MobileNetV2 105, only SVM 51. Exact McNemar test on accuracy p ≈ 2×10⁻⁵ (optimistic: crops from one photo are not independent).</p></div></div><div class="col"><div class="card"><h2><span class="n">8</span>Where it fails</h2>
 <img class="full" src="err_grid.png">
 <ul style="margin-top:16px"><li>Errors cluster in look-alike pairs</li><li>Photo 0213: MobileNetV2 errs on 58% of its crops vs 29% elsewhere; the SVM does not</li><li>Confidence &lt; 0.5 (131 crops): 35% correct vs 79%, so the demo flags it</li></ul></div><div class="card"><h2><span class="n">10</span>Stage 2: Saudi pilot</h2>
-<div class="tiles" style="grid-template-columns:1fr 1fr 1fr"><div class="t r"><b>24</b><span>usable open photos of 126</span></div><div class="t o"><b>15</b><span>labelled (87 crops)</span></div><div class="t i"><b>1 / 6</b><span>motif classes pass</span></div></div>
+<div class="tiles" style="grid-template-columns:1fr 1fr 1fr"><div class="t r"><b>24</b><span>kept of 114 reviewed (189 found)</span></div><div class="t o"><b>15</b><span>labelled (87 crops)</span></div><div class="t i"><b>1 / 6</b><span>motif classes pass</span></div></div>
 <p>Too few for a motif classifier. Sadu vs Al-Qatt check, pooled macro-F1: MobileNetV2 0.70 to 0.72, HOG + LR 0.67, Dummy 0.28. PERU28 features did not beat ImageNet features (0.68 vs 0.69). One fold had no Al-Qatt, so no ranking.</p></div></div></div><div class="g32"><div class="card"><h2><span class="n">4</span>Fair test: same split, same budget, one test run</h2>
 <img class="full" src="fair_test_architecture.png">
 <p class="note">Five classical families (Logistic Regression, Linear SVM, RBF-SVM, Random Forest, Gradient Boosting) on HOG and HOG + colour + LBP, 10 trials each under 5-fold grouped CV; MobileNetV2 DL-1 frozen, DL-2 + augmentation, DL-3 + fine-tuning, seeds 42, 123, 2026.</p></div><div class="col"><div class="card"><h2><span class="n">11</span>Takeaways</h2>

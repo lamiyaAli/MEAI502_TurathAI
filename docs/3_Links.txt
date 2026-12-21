@@ -8,6 +8,8 @@ Response to feedback (one page): https://lamiyaali.github.io/MEAI502_TurathAI/0_
 Slides (PDF on the site): https://lamiyaali.github.io/MEAI502_TurathAI/2_Slides.pdf
 Paper LaTeX source: https://github.com/lamiyaAli/MEAI502_TurathAI/tree/main/paper_ieee
 Revision experiments (Colab): https://colab.research.google.com/github/lamiyaAli/MEAI502_TurathAI/blob/main/notebooks/TurathAI_Revision_Dec17_Colab.ipynb
-Revision results (CSV): https://github.com/lamiyaAli/MEAI502_TurathAI/tree/main/results/final/revision_dec17
+Revision results (CSV): https://github.com/lamiyaAli/MEAI502_TurathAI/tree/main/results/final/revision_dec17 and https://github.com/lamiyaAli/MEAI502_TurathAI/tree/main/results/final/revision_dec21
+Saudi search records and source audit: https://github.com/lamiyaAli/MEAI502_TurathAI/tree/main/results/saudi_pilot/search_records
+Poster (PDF): https://lamiyaali.github.io/MEAI502_TurathAI/5_Poster.pdf
 Demo system (Colab): https://colab.research.google.com/github/lamiyaAli/MEAI502_TurathAI/blob/main/notebooks/TurathAI_Demo_System_Colab.ipynb
 Dataset (linked, not redistributed): CHINTEXDB-PERU28, https://doi.org/10.17632/7vb89k93jn.1 (CC BY 4.0)
