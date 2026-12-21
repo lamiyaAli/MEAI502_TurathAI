@@ -1,6 +1,6 @@
 # Turath AI | تراث
 
-**Heritage Motif Recognition with Scarce Data: A Leakage Controlled Benchmark and a Saudi Pilot**
+**Heritage Motif Recognition with Scarce Data: A Leakage-Controlled Benchmark and a Saudi Pilot**
 
 Lamiya Ali and Asayil Alghamdi, Effat University. Conference version (IntelliSecAI 2027, IEEE format):
 [paper_ieee/main.tex](paper_ieee/main.tex). Revision experiments: [notebooks/TurathAI_Revision_Dec17_Colab.ipynb](notebooks/TurathAI_Revision_Dec17_Colab.ipynb),
@@ -28,7 +28,7 @@ CC BY 4.0). Stage 2 answers the second part with a search for open Sadu and Al-Q
 
 **Main result.** On 2,799 crops from 28 Andean motif classes, frozen MobileNetV2 reached a test macro-F1 of 0.670,
 against 0.552 for the best classical model (HOG+colour+LBP, RBF-SVM). A bootstrap over 127 photograph groups gives a
-gap of 0.118 (95% interval 0.057 to 0.222). Fine-tuning changed validation macro-F1 by -0.005 (95% interval -0.091 to
+gap of 0.118 (95% interval 0.058 to 0.216); part of this test was seen in earlier development, and a stricter check on 179 crops from unused photographs (8 classes) was not independent. Fine-tuning changed validation macro-F1 by -0.005 (95% interval -0.091 to
 0.080), so three seeds did not show a reliable gain. Our search for open Saudi images gave 15 usable labelled
 photographs and 87 crops, which is too few to train a motif classifier; a Sadu-vs-Al-Qatt check gave pooled macro-F1
 0.64 to 0.72 (Dummy 0.28). Files: `results/final/ladder.csv`, `results/final/test_results.csv`, `results/final/colab_step26/`, `results/saudi_pilot/`.

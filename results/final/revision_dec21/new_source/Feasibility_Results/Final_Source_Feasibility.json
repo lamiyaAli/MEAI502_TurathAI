@@ -1,0 +1,14 @@
+{
+    "candidate_photographs": 9,
+    "provisional_visual_groups": 5,
+    "represented_classes": 8,
+    "total_classes": 28,
+    "missing_classes": 20,
+    "annotation_records": 179,
+    "single_group_classes": 4,
+    "class_coverage_percentage": 28.57,
+    "independent_test_set_confirmed": false,
+    "review_status": "Human verification pending",
+    "recommended_use": "Limited exploratory evaluation only, subject to human verification",
+    "new_test_predictions_computed": false
+}

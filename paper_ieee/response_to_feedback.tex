@@ -13,30 +13,30 @@ Conference chosen: \textbf{A. IntelliSecAI 2027} (IEEE, 6 pages, single blind). 
 No. & What we changed \\
 \midrule
 1 & Package submitted in P5 as this zip (paper PDF in blue and clean, LaTeX folder, slides, links). \\
-2 & New title: ``Heritage Motif Recognition with Scarce Data: A Leakage Controlled Benchmark and a Saudi Pilot'' (paper, slide 1, README, website). \\
-3 & Drafting notes removed from README and website (``TEAM: rewrite\dots''). Paper rewritten for the IEEE format. \todo{Team pass in our own words before 26 Dec.} \\
+2 & New title: ``Heritage Motif Recognition with Scarce Data: A Leakage-Controlled Benchmark and a Saudi Pilot'' (paper, slide 1, README, website). \\
+3 & Drafting notes removed from README and website. Paper text rewritten by the team in our own words (21 Dec) and put into the IEEE template. \\
 4 & Data section now says each photograph was already in one split in the first split; the problem was duplicate photographs (0265 = 0266); two photographs of one textile can still be in two splits (also slide 4). \\
 5 & Saudi table (now Table III): pooled macro F1 first, fold mean second, with the Fold 3 explanation. \\
-6 & Saudi search described: sources (Commons, Openverse), date (11 Dec 2026), search words, licence and visual accept/reject rules, 126 $\rightarrow$ 24 $\rightarrow$ 15. Text says ``our search found 15 usable photographs''. \\
+6 & Saudi search described from the saved logs: Wikimedia Commons and Openverse, December 2026 (logs do not record exact days), 45 English and Arabic search terms (full list on GitHub), licence, motif and craft rules. Counts reconciled with the saved files: 189 candidates $\rightarrow$ 114 reviewed $\rightarrow$ 24 kept $\rightarrow$ 15 final photographs (87 crops). Text says ``our search found 15 usable labelled photographs''; non-Saudi contexts of some Sadu photos are stated. \\
 7a & Baalamash et al.\ and Sajini read in full; related work now gives their data, method and split details. ``Abstract level only'' removed. \\
-7b & Sayyidina et al.: the DOI printed on the journal page (10.25105/v6i2.27335) does not resolve; the reference now gives the article URL. Baalamash pages corrected to 128--140; Sajini DOI 10.47016/19.1.6 added. \\
+7b & Sayyidina et al.: we could not confirm that the printed DOI resolves, so the reference gives the article URL (vol.~6, no.~2, pp.~262--271). Baalamash pages corrected to 129--140 from the full text; Wardiani is first author of the J-COSINE paper; Sajini DOI 10.47016/19.1.6. \\
 7c & 27\% error now attributed to the group of photographs 1270, 1271 and 1272 (51 crops). \\
 7d & Recalls corrected to 0.18, 0.22, 0.23 (mean over the five classical models; file \texttt{classical\_mean\_oof\_recall.csv}). \\
-8 & Overlap written in the paper: of 481 test crops, 277 were in training and 90 in validation of the first split. New-photograph test (cells R1--R2, run once): 480 never-used PERU28 photos, 25 removed as duplicates (2 SHA-256, 23 pHash); 1,947 crops, 373 photos, 23 classes. MobileNetV2 0.632 [0.578, 0.662] vs RBF-SVM 0.469 [0.401, 0.508]; gap 0.163 [0.120, 0.212]. \\
-9 & Photo-group bootstrap (5,000 resamples, 127 groups): gap 0.118, 95\% CI 0.057 to 0.222. Without photo 0213: 0.698 vs 0.540, gap 0.158 (0.103 to 0.239). McNemar kept but described as optimistic. \\
-10 & Same-CPU timing of all 13 models (one 2-core Colab Xeon, GPU hidden): frozen MobileNetV2 11.6 ms/crop, best classical model 22.6 ms (19.5 ms features). The saved DL-1 file had XLA compilation switched on (93--186 ms on CPU); a rebuilt copy with identical predictions is timed (cell R3b). \\
+8 & Overlap written in the paper: of 481 test crops, 277 were in training and 90 in validation of the first split. New-photograph test: a stricter human review of the unused PERU28 photographs (19 Dec) kept 9 photographs, 5 groups, 179 crops, 8 classes; both fixed models run once (SVM 0.484, MobileNetV2 0.492 supported-class macro F1). The review showed that the 17 Dec set (1,947 crops) was not independent (366 of its 373 photos excluded), so it is no longer reported as a result. A truly new, well-covered test set is stated as future work. \\
+9 & Photo-group bootstrap (10,000 resamples of 127 groups, both models together): gap 0.118, 95\% CI 0.058 to 0.216. Without the 0213 group (428 crops): 0.698 vs 0.540. \\
+10 & Same-CPU timing of all 13 models (2-core Xeon 2.0 GHz): best classical 22.59 ms/crop, saved DL-1 93.45 ms, DL-2 10.42 ms, DL-3 10.13 ms. Diagnostic: rebuilt DL-1 with the same weights 11.59 ms, same predictions; shown as a separate point in the figure. \\
 extra & Random crop split vs fair split (cell R7): 83\% of random-split test crops share a photograph with training; macro F1 rises 0.552$\rightarrow$0.623 (SVM) and 0.670$\rightarrow$0.718 (MobileNetV2). \\
-11 & One story: Stage 1 = which method works with little data; Stage 2 = do we have the Saudi data. Three short contributions with real numbers instead of five. \\
+11 & One story: Stage 1 = which method works with little data; Stage 2 = do we have the Saudi data. Three short contributions instead of five. \\
 12 & Figure 1 redrawn as six simple boxes with real PERU28 images and no results. \\
 13 & Error figure: three confused pairs, each with a correct training example of both classes (cell R5). \\
-14 & Saudi photo figure moved to GitHub (\texttt{results/final/revision\_dec17/figures}), redrawn as motif crops only, no people, with author and licence under each crop. \\
+14 & Saudi figure (Fig.~4) redrawn as motif crops only, with author and licence for each crop. \\
 15 & New figure: validation macro F1 against CPU time per crop for all 13 models. \\
 16 & ``The answer is no'' removed; text says our experiments did not show the gain and that 0.05 is still possible (paper, slides 7 and 13). \\
 17 & ``F1:/F2:/F3:'' titles replaced by normal titles. \\
-18 & Added Kapoor and Narayanan (2023), Barz and Denzler (2020), Marciniak and Stankiewicz (2025), Ju (2024) and Yu et al.\ (2022). 25 references, every DOI checked. \\
-Papers & From the two example papers: new duplicate-check table (Table I: 1 exact pair, 39 pHash pairs, 21 across splits, 845 groups), a figure with one example of each of the 28 classes (cell R9), and a check that every split number agrees (1,877/441/481 = 67/16/17\%). Paper A read in full and cited (related work and augmentation-before-split example); Paper B read in full and cited for its SHA-256 duplicate check (it replaces the older Tampu et al.\ 2022). \\
+18 & Added Kapoor and Narayanan (2023), Barz and Denzler (2020), Marciniak and Stankiewicz (2025) and Yu et al.\ (2022). 23 references, each read in full. \\
+Papers & From the two example papers: source-level duplicate audit (SHA-256 and pHash), a clear limit on what the test can show, and figures drawn from our own results. Paper A cited in related work; Paper B cited for its duplicate audit. \\
 \midrule
-Rules & IEEE template unchanged; course name, milestones and IDs removed; abstract 198 words; every abstract number is in Results; Tables of all ten classical models, ablation and transfer moved to GitHub; AI use statement completed. \\
+Rules & IEEE template unchanged (5 pages); course name, milestones and IDs removed; every abstract number is in Results; full model ladder on GitHub; AI use statement completed. \\
 \bottomrule
 \end{tabularx}
 \end{center}

@@ -1,4 +1,4 @@
-Turath AI: Heritage Motif Recognition with Scarce Data: A Leakage Controlled Benchmark and a Saudi Pilot
+Turath AI: Heritage Motif Recognition with Scarce Data: A Leakage-Controlled Benchmark and a Saudi Pilot
 Lamiya Ali, Asayil Alghamdi (Effat University)
 
 GitHub repository: https://github.com/lamiyaAli/MEAI502_TurathAI

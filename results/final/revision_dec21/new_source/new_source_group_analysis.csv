@@ -1,0 +1,6 @@
+Visual Group,Photographs,Crops,Classes,SVM Accuracy,MobileNetV2 Accuracy,Accuracy Difference
+0249_Iconography.jpg,5,59,4,0.6779661016949152,0.6779661016949152,0.0
+0667_Iconography.jpg,1,6,2,0.0,0.0,0.0
+0767_Iconography.jpg,1,48,2,0.4375,0.5208333333333334,0.08333333333333337
+0825_Iconography.jpg,1,21,3,0.0,0.0,0.0
+1358_Iconography.jpg,1,45,3,0.4222222222222222,0.5777777777777777,0.1555555555555555

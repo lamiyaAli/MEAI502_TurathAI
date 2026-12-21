@@ -1,0 +1,14 @@
+{
+    "candidate_photographs": 14,
+    "represented_classes": 13,
+    "total_classes": 28,
+    "missing_classes": 15,
+    "annotation_records": 313,
+    "single_source_classes": 5,
+    "class_coverage_percentage": 46.43,
+    "independent_test_set_confirmed": false,
+    "recommended_decision": "Do not use as a comprehensive independent 28-class test set.",
+    "limitation": "Insufficient class coverage and unresolved physical textile identity.",
+    "review_status": "AI-assisted visual screening; human verification pending.",
+    "new_test_predictions_computed": false
+}
