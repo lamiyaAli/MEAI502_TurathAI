@@ -37,7 +37,8 @@ G.~Farfan~Enriquez, R.~Ancco~Peralta, E.~J. Escobedo~C{\'a}rdenas,
   H.~Nina~Hanco, L.~Enciso~Rodas, and C.~F. Montoya~Cubas,
   ``{CHINTEXDB-PERU28}: A unique dataset of traditional textile iconographies
   from chinchero, peru for cultural preservation and image recognition,''
-  \emph{Data in Brief}, vol.~66, p. 112835, 2026.
+  \emph{Data in Brief}, vol.~66, p. 112835, 2026, doi:
+  \href{https://doi.org/10.1016/j.dib.2026.112835}{10.1016/j.dib.2026.112835}.
 
 \bibitem{chintexdata}
 R.~Ancco~Peralta and G.~Farfan~Enriquez, ``{CHINTEXDB-PERU28} (version 1),''
@@ -46,7 +47,8 @@ R.~Ancco~Peralta and G.~Farfan~Enriquez, ``{CHINTEXDB-PERU28} (version 1),''
 \bibitem{jankovic2020}
 R.~Jankovi{\'c}, ``Machine learning models for cultural heritage image
   classification: Comparison based on attribute selection,''
-  \emph{Information}, vol.~11, no.~1, p.~12, 2020.
+  \emph{Information}, vol.~11, no.~1, p.~12, 2020, doi:
+  \href{https://doi.org/10.3390/info11010012}{10.3390/info11010012}.
 
 \bibitem{jankovicbabic2022}
 \BIBentryALTinterwordspacing
@@ -60,34 +62,40 @@ R.~Jankovi{\'c}~Babi{\'c}, ``Cultural heritage image classification using
 \bibitem{yu2022calico}
 X.~Yu, L.~Zhang, and M.~Shen, ``Nantong blue calico image dataset and its
   recognition,'' in \emph{Proceedings of the IEEE Congress on Evolutionary
-  Computation (CEC)}, 2022, pp. 1--7.
+  Computation (CEC)}, 2022, pp. 1--7, doi:
+  \href{https://doi.org/10.1109/CEC55065.2022.9870225}{10.1109/CEC55065.2022.9870225}.
 
 \bibitem{gultom2018}
-Y.~Gultom, A.~M. Arymurthy, and R.~J. Masikome, ``Batik classification using
+Y.~Gultom, R.~J. Masikome, and A.~M. Arymurthy, ``Batik classification using
   deep convolutional network transfer learning,'' \emph{Jurnal Ilmu Komputer
-  dan Informasi}, vol.~11, no.~2, pp. 59--66, 2018.
+  dan Informasi}, vol.~11, no.~2, pp. 59--66, 2018, doi:
+  \href{https://doi.org/10.21609/jiki.v11i2.507}{10.21609/jiki.v11i2.507}.
 
 \bibitem{rahmatin2026}
 N.~Wardiani, B.~A.~A. Rahmatin, S.~Hidayatullah, and I.~G. P.~S. Wijaya, ``Data
   augmentation optimization for {I}ndonesian batik motif classification using
   transfer learning on convolutional neural network,'' \emph{J-Cosine},
-  vol.~10, no.~1, pp. 66--74, 2026.
+  vol.~10, no.~1, pp. 66--74, 2026, doi:
+  \href{https://doi.org/10.29303/jcosine.v10i1.676}{10.29303/jcosine.v10i1.676}.
 
 \bibitem{shanni2026}
 F.~M. Shanni, P.~Setiaji, and W.~A. Triyanto, ``Classification of {I}ndonesian
   batik motifs using {CNN} {VGG16} with transfer learning and fine-tuning,''
   \emph{Sistemasi: Jurnal Sistem Informasi}, vol.~15, no.~6, pp. 2228--2243,
-  2026.
+  2026, doi:
+  \href{https://doi.org/10.32520/stmsi.v15i6.6467}{10.32520/stmsi.v15i6.6467}.
 
 \bibitem{santosa2026}
 S.~B. Santosa, A.~R. Chrismanto, and B.~Susanto, ``Classification of batik
   keraton motifs using {ResNet-50} fine-tuning architecture,'' \emph{AITI},
-  vol.~23, no.~1, pp. 46--60, 2026.
+  vol.~23, no.~1, pp. 46--60, 2026, doi:
+  \href{https://doi.org/10.24246/aiti.v23i1.46-60}{10.24246/aiti.v23i1.46-60}.
 
 \bibitem{banjaransari2023}
 M.~Banjaransari and A.~Prahara, ``Image classification of wayang using transfer
   learning and fine-tuning of {CNN} models,'' \emph{Buletin Ilmiah Sarjana
-  Teknik Elektro}, vol.~5, no.~4, pp. 632--641, 2023.
+  Teknik Elektro}, vol.~5, no.~4, pp. 632--641, 2023, doi:
+  \href{https://doi.org/10.12928/biste.v5i4.9977}{10.12928/biste.v5i4.9977}.
 
 \bibitem{baalamash2024}
 \BIBentryALTinterwordspacing
@@ -101,7 +109,8 @@ F.~A. Baalamash, R.~M.~K. Debis, and H.~Al-Barhamtoshy, ``Classification of
 \bibitem{sajini2026}
 R.~S. Sajini, ``Computer vision in the classification of {S}audi traditional
   fashion: An analytical study of design characteristics,'' \emph{Jordan
-  Journal of the Arts}, vol.~19, no.~1, pp. 99--127, 2026.
+  Journal of the Arts}, vol.~19, no.~1, pp. 99--127, 2026, doi:
+  \href{https://doi.org/10.47016/19.1.6}{10.47016/19.1.6}.
 
 \bibitem{sayyidina2026}
 \BIBentryALTinterwordspacing
@@ -114,42 +123,52 @@ T.~F. Sayyidina, F.~N. Khasanah, and K.~F. Ramdhania, ``Batik motif
 \bibitem{kapoor2023leakage}
 S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in
   machine-learning-based science,'' \emph{Patterns}, vol.~4, no.~9, p. 100804,
-  2023.
+  2023, doi:
+  \href{https://doi.org/10.1016/j.patter.2023.100804}{10.1016/j.patter.2023.100804}.
 
 \bibitem{barz2020cifair}
 B.~Barz and J.~Denzler, ``Do we train on test data? purging {CIFAR} of
-  near-duplicates,'' \emph{Journal of Imaging}, vol.~6, no.~6, p.~41, 2020.
+  near-duplicates,'' \emph{Journal of Imaging}, vol.~6, no.~6, p.~41, 2020,
+  doi: \href{https://doi.org/10.3390/jimaging6060041}{10.3390/jimaging6060041}.
 
 \bibitem{marciniak2025oct}
 T.~Marciniak and A.~A. Stankiewicz, ``Verification of retina disease
   classification results on a public {OCT} dataset,'' \emph{IEEE Access},
-  vol.~13, pp. 181\,586--181\,599, 2025.
+  vol.~13, pp. 181\,586--181\,599, 2025, doi:
+  \href{https://doi.org/10.1109/ACCESS.2025.3623317}{10.1109/ACCESS.2025.3623317}.
 
 \bibitem{dalal2005hog}
 N.~Dalal and B.~Triggs, ``Histograms of oriented gradients for human
   detection,'' in \emph{Proceedings of the IEEE Conference on Computer Vision
-  and Pattern Recognition (CVPR)}, 2005, pp. 886--893.
+  and Pattern Recognition (CVPR)}, 2005, pp. 886--893, doi:
+  \href{https://doi.org/10.1109/CVPR.2005.177}{10.1109/CVPR.2005.177}.
 
 \bibitem{ojala2002lbp}
 T.~Ojala, M.~Pietik{\"a}inen, and T.~M{\"a}enp{\"a}{\"a}, ``Multiresolution
   gray-scale and rotation invariant texture classification with local binary
   patterns,'' \emph{IEEE Transactions on Pattern Analysis and Machine
-  Intelligence}, vol.~24, no.~7, pp. 971--987, 2002.
+  Intelligence}, vol.~24, no.~7, pp. 971--987, 2002, doi:
+  \href{https://doi.org/10.1109/TPAMI.2002.1017623}{10.1109/TPAMI.2002.1017623}.
 
 \bibitem{pedregosa2011sklearn}
+\BIBentryALTinterwordspacing
 F.~Pedregosa \emph{et~al.}, ``Scikit-learn: Machine learning in {P}ython,''
   \emph{Journal of Machine Learning Research}, vol.~12, pp. 2825--2830, 2011.
+  [Online]. Available: \url{https://jmlr.org/papers/v12/pedregosa11a.html}
+\BIBentrySTDinterwordspacing
 
 \bibitem{sandler2018mobilenetv2}
 M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov, and L.-C. Chen, ``{MobileNetV2}:
   Inverted residuals and linear bottlenecks,'' in \emph{Proceedings of the IEEE
   Conference on Computer Vision and Pattern Recognition (CVPR)}, 2018, pp.
-  4510--4520.
+  4510--4520, doi:
+  \href{https://doi.org/10.1109/CVPR.2018.00474}{10.1109/CVPR.2018.00474}.
 
 \bibitem{deng2009imagenet}
 J.~Deng, W.~Dong, R.~Socher, L.-J. Li, K.~Li, and L.~Fei-Fei, ``{ImageNet}: A
   large-scale hierarchical image database,'' in \emph{Proceedings of the IEEE
   Conference on Computer Vision and Pattern Recognition (CVPR)}, 2009, pp.
-  248--255.
+  248--255, doi:
+  \href{https://doi.org/10.1109/CVPR.2009.5206848}{10.1109/CVPR.2009.5206848}.
 
 \end{thebibliography}
