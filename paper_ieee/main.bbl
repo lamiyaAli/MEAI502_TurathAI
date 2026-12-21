@@ -44,6 +44,13 @@ G.~Farfan~Enriquez, R.~Ancco~Peralta, E.~J. Escobedo~C{\'a}rdenas,
 R.~Ancco~Peralta and G.~Farfan~Enriquez, ``{CHINTEXDB-PERU28} (version 1),''
   Mendeley Data, 2025, licence CC BY 4.0.
 
+\bibitem{ju2024heritage}
+F.~Ju, ``Mapping the knowledge structure of image recognition in cultural
+  heritage: A scientometric analysis using {CiteSpace}, {VOSviewer}, and
+  {Bibliometrix},'' \emph{Journal of Imaging}, vol.~10, no.~11, p. 272, 2024,
+  doi:
+  \href{https://doi.org/10.3390/jimaging10110272}{10.3390/jimaging10110272}.
+
 \bibitem{jankovic2020}
 R.~Jankovi{\'c}, ``Machine learning models for cultural heritage image
   classification: Comparison based on attribute selection,''
@@ -127,6 +134,15 @@ S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in
   machine-learning-based science,'' \emph{Patterns}, vol.~4, no.~9, p. 100804,
   2023, doi:
   \href{https://doi.org/10.1016/j.patter.2023.100804}{10.1016/j.patter.2023.100804}.
+
+\bibitem{rumala2023split}
+D.~J. Rumala, ``How you split matters: Data leakage and subject characteristics
+  studies in longitudinal brain {MRI} analysis,'' in \emph{Clinical Image-Based
+  Procedures, Fairness of AI in Medical Imaging, and Ethical and Philosophical
+  Issues in Medical Imaging (MICCAI 2023 Workshops)}, ser. Lecture Notes in
+  Computer Science, vol. 14242.\hskip 1em plus 0.5em minus 0.4em\relax
+  Springer, 2023, doi:
+  \href{https://doi.org/10.1007/978-3-031-45249-9_23}{10.1007/978-3-031-45249-9\_23}.
 
 \bibitem{barz2020cifair}
 B.~Barz and J.~Denzler, ``Do we train on test data? purging {CIFAR} of
