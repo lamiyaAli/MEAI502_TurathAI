@@ -93,7 +93,7 @@ or `python app/turath_demo.py --model path/to/model.keras`. Details, architectur
 | `results/p3_original/` | P3 evidence: audits, split, baselines, protocol v1 test |
 | `results/final/` | final experiment outputs (see its README) |
 | `results/saudi_pilot/` | Saudi pilot outputs: dataset_summary, dropped_classes, fold/pilot results, per-class, confusion |
-| `paper/` | ACL LaTeX source; `generated/` is written by `summarize` |
+| `paper/` | Earlier ACL draft, superseded by `paper_ieee/`; `generated/` is written by `summarize` |
 | `docs/` | GitHub Pages website |
 | `reports/` | revised P1 proposal and P2 review / datasheet |
 

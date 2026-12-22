@@ -11,6 +11,7 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage{xurl}
+\usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 
 \newif\ifshowchanges \showchangestrue
@@ -147,6 +148,7 @@ Each variant used seeds 42, 123 and 2026.}
 \rev{Macro-F1 is the primary metric because it gives each class equal weight.
 The RBF-SVM on HOG, colour and LBP was selected by grouped CV ($C=1.6480$, $\gamma=0.0003752$) and refitted on training plus validation.
 DL-1 was selected by mean validation macro-F1, and its seed-42 weights were frozen.
+Unlike the SVM, DL-1 was not refitted on the validation crops, which served for early stopping.
 The protocol records the split hash, configurations and selected checkpoint.
 The revised test was evaluated once under this protocol after an earlier evaluation.}
 
@@ -216,6 +218,7 @@ This sensitivity analysis uses saved predictions and retains the same metric; th
 Macro-F1 was 0.718 for DL-1 and 0.623 for the SVM, versus 0.670 and 0.552 under the grouped split.
 Because the partitions differ, these values illustrate leakage risk rather than isolate a causal effect.}
 
+\needspace{4\baselineskip}
 \subsection{Error analysis}
 \rev{The frozen model had higher test F1 on 23 of 28 classes, while the classical model was stronger on four.
 Fig.~\ref{fig:errors} illustrates three frequent confused pairs: NawiAwapa $\rightarrow$ Churu (nine errors), Chaska $\rightarrow$ TankeChuru (four), and Cuty $\rightarrow$ TankeChuru (three, tied with other pairs).
@@ -223,7 +226,7 @@ The visual similarity of local geometric elements is a possible explanation, not
 
 \begin{figure}[t]
 \centering
-\figorbox{fig2_confused_pairs.pdf}{0.84\columnwidth}{R5 figure}
+\figorbox{fig2_confused_pairs.pdf}{0.9\columnwidth}{R5 figure}
 \caption{\rev{Three frequent DL-1 error pairs with labelled training references for each true and predicted class and a misclassified test crop. The third pair is tied with other pairs. Images: CHINTEXDB-PERU28 \cite{farfan2026,chintexdata} (CC BY 4.0).}}
 \label{fig:errors}
 \end{figure}
@@ -238,7 +241,7 @@ Larger crops or finer features merit testing, but the present results do not est
 
 \begin{figure}[t]
 \centering
-\figorbox{fig_f1_vs_cpu_time.pdf}{0.86\columnwidth}{R4 figure}
+\figorbox{fig_f1_vs_cpu_time.pdf}{0.95\columnwidth}{R4 figure}
 \caption{\rev{Validation macro-F1 against CPU inference time for all 13 trained model configurations. Classical times include feature extraction. The rebuilt DL-1 point is a diagnostic, not a replacement for the saved-model timing.}}
 \label{fig:cost}
 \end{figure}
@@ -346,6 +349,10 @@ The balanced subset and the three-seed experiment limit inferences about fine-tu
 CPU timings depend on execution and hardware.
 The Saudi pilot has few distinct sites, uncertain class labels without expert validation and incomplete search logs.
 These results describe our search and cannot establish that other open Saudi photographs or datasets do not exist.}
+
+\rev{One possible reason for the stronger result of the frozen network is that its ImageNet features already describe general colour and texture patterns, while about 67 training crops per class leave little data for adapting deeper layers.
+We did not test this explanation.
+For people documenting heritage, the result suggests starting with a frozen pretrained network, treating its output as a suggestion for expert review, and investing effort in photographs of many different textiles and walls.}
 
 \rev{A more informative next step is to collect labelled Saudi motif images from different walls and textiles with craft experts, consent and documented reuse permissions.
 Source identifiers should be retained from collection through annotation and evaluation.
