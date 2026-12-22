@@ -237,8 +237,38 @@ Larger crops or finer features merit testing, but the present results do not est
 \label{fig:cost}
 \end{figure}
 
+\begin{table}[t]
+\centering\footnotesize
+\caption{\rev{Computational cost of the 13 trained configurations}}
+\label{tab:cost}
+\ifshowchanges\color{blue}\fi
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Size (MB) & Training (s) & CPU (ms/crop) \\
+\midrule
+HOG + logistic regression & 0.44 & 10.4 & 4.10 \\
+HOG + linear SVM & 0.44 & 10.9 & 4.09 \\
+HOG + RBF-SVM & 26.85 & 4.8 & 7.53 \\
+HOG + random forest & 51.18 & 59.3 & 4.30 \\
+HOG + gradient boosting & 7.78 & 30.0 & 4.65 \\
+\midrule
+HCL + logistic regression & 0.48 & 12.5 & 19.52 \\
+HCL + linear SVM & 0.48 & 24.3 & 19.50 \\
+HCL + RBF-SVM & 28.96 & 5.4 & 22.59 \\
+HCL + random forest & 115.53 & 111.0 & 19.86 \\
+HCL + gradient boosting & 7.63 & 29.3 & 20.06 \\
+\midrule
+DL-1 frozen & 10.06 & 59.5 & 93.45$^{*}$ \\
+DL-2 + augmentation & 10.07 & 37.0 & 10.42 \\
+DL-3 + fine-tuning & 23.39 & 64.5 & 10.13 \\
+\bottomrule
+\end{tabular}
+\\[2pt]{\scriptsize\rev{HCL = HOG + colour + LBP. Training: classical models, one refit of the selected configuration on the training split, excluding feature extraction; DL, mean of three seeds on a Colab GPU. CPU: inference on the validation crops, including feature extraction for classical models. $^{*}$Saved file; the rebuilt DL-1 took 11.59~ms.}}
+\end{table}
+
 \subsection{CPU efficiency}
 \rev{All 13 configurations were benchmarked on the same two-core Intel Xeon 2.00~GHz CPU (Fig.~\ref{fig:cost}).
+Table~\ref{tab:cost} lists their size, training time and CPU inference time; training used a different session, with a GPU for the deep models.
 The timing used 441 validation crops; handcrafted feature extraction used the first 200 and deep inference used batches of 32.
 The strongest classical model took 22.59~ms/crop (19.48 feature extraction, 3.11 prediction) and occupied 28.96~MB.
 The saved DL-1 took 93.45~ms/crop (10.06~MB), whereas DL-2 and DL-3 took 10.42 and 10.13~ms/crop.}
