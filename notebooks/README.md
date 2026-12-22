@@ -1,17 +1,30 @@
 # Notebooks
 
-`TurathAI_MEAI502_final.ipynb` is the executed Colab run of 11 Dec 2026 (outputs saved), the full history: data audit, leakage-aware split (Steps 1-25),
-the revised experiments (Steps 26A-26F) and the cost table and error analysis (26G-26H).
-Steps 8-16 are the superseded exploratory phase (kept for transparency).
+**Start here:** `TurathAI_Conference_Revision_Colab.ipynb` is the final notebook (21 Dec 2026, saved with its outputs).
+It covers the previous test exposure, the visual-group bootstrap and the stricter exploratory evaluation reported in the paper.
+Its results are in [`results/final/revision_dec21/`](../results/final/revision_dec21/).
 
-The scripts in `src/turath/` are the clean, top-to-bottom version of Steps 7A and 26A-26H and are what the
-README run steps use. Before committing, run the notebook once top to bottom in Colab (Runtime > Restart and run all)
-so the saved outputs match `results/final/`.
+To re-run the study, use the scripts in `src/turath/` with the steps in the [main README](../README.md), not these notebooks.
+Most notebooks read images and saved models from our Google Drive, so they do not run as they are in another account.
 
-`TurathAI_Saudi_Motifs_Collection.ipynb` is the executed Saudi pilot collection notebook (Wikimedia Commons / Openverse
-search, licence filter, visual review, team's own photos, YOLO labelling, step S8 counts). Its output folder
-`DataSet/SaudiMotifs` is what `src/turath/saudi_pilot.py` reads. A preview of the labelled boxes is in
-`results/saudi_pilot/label_preview.jpg`.
+| Notebook | Role | Saved outputs |
+|---|---|---|
+| `TurathAI_Conference_Revision_Colab.ipynb` | **Final.** Conference revision experiments | Yes |
+| `TurathAI_MEAI502_P3_FINAL.ipynb` | Main PERU28 study: data audit, grouped split, model tuning, test (protocol v2), cost and errors (11 Dec), final checks in Step 27 (12 Dec) | Yes, except the cells listed below |
+| `TurathAI_P4_Evidence_Colab.ipynb` | Rebuilds the P4 tables and figures from saved files | Yes |
+| `TurathAI_Saudi_Motifs_Collection.ipynb` | Saudi pilot: photo search, licence filter, review, labelling, counts | Yes |
+| `TurathAI_Saudi_Pilot_Colab.ipynb` | Saudi pilot: feasibility, transfer check, Sadu vs Al-Qatt | Yes |
+| `TurathAI_Revision_Dec17_Colab.ipynb` | Earlier revision (17 Dec): CPU timing, random vs grouped split, new-photo test | No. Results are in [`results/final/revision_dec17/`](../results/final/revision_dec17/) |
+| `TurathAI_Demo_System_Colab.ipynb` | Demo app: classifies an uploaded motif photo with the saved DL-1 model | No. Run all cells to start the app |
+| `TurathAI_MEAI502_final.ipynb` | Older copy of the main study (11 Dec), kept for history. Use `P3_FINAL` instead | Same gaps as `P3_FINAL` |
 
-`TurathAI_Saudi_Pilot_Colab.ipynb` runs `saudi_pilot` (feasibility, transfer check with the PERU28 DL-3 model, and grouped-CV classification when the counts allow) and `summarize` in Colab.
-- `TurathAI_Demo_System_Colab.ipynb`: demo system. Run all, get a public link to a web app that classifies an uploaded motif image with the saved DL-1 model.
+## Things to know when reading them
+
+- **The red error under Step 23B is expected.** `TurathAI_MEAI502_P3_FINAL.ipynb` and `TurathAI_MEAI502_final.ipynb` both show
+  `AssertionError: Final test output already exists. Do not rerun the held-out evaluation.`
+  Step 23B had already been run, and this guard stops the test from being run again. It is not a failed experiment.
+- **Some cells in those two notebooks have no saved output:** Steps 12, 14B, 15, 16, 17B, 17C, 18A to 18C, 19A, 20A, 20B, 21 and 23A.
+  The split they lead to is in `data/splits/`, and the final results are in `results/final/`.
+- **Steps 8 to 16 are an early exploratory phase** on the first split. The later steps replace them.
+- **The test was used twice:** once in Step 23B and once under protocol v2 (Step 26F). The paper states that it is not fully unseen.
+- **The 17 Dec new-photo test is no longer reported.** A stricter review showed that its photos were not independent; the paper explains this.
