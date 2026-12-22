@@ -46,6 +46,8 @@ cultural heritage, motif recognition, transfer learning, MobileNetV2, data leaka
 
 \section{Introduction}
 \rev{Al-Sadu weaving and Al-Qatt Al-Asiri wall decoration are part of Saudi Arabia's living heritage \cite{unesco_sadu,unesco_qatt}.
+Digital recognition could help move their motifs beyond static museum displays into a form that is easier to share, search and identify.
+This could raise awareness of Saudi heritage among future generations and help visitors from other countries recognise the visual traditions of different Saudi regions.
 A motif recognition tool could help document and organise visual examples, but it requires labelled photographs from different textiles or walls.
 Our search for reusable Saudi images motivated us to examine both the classification method and the feasibility of collecting data.}
 
@@ -54,6 +56,7 @@ PERU28 is a benchmark for evaluating methods under scarce data, not a substitute
 We then apply the methodological framework to the Saudi pilot and assess whether there is enough labelled data to recognise motifs.}
 
 \rev{Our main research question is whether fine-tuning the upper layers of MobileNetV2 with augmentation provides a validation macro-F1 gain of at least 0.05 over the stronger of the best classical model and frozen MobileNetV2.
+We hypothesised that fine-tuning would reach this gain.
 The study makes three contributions:}
 \begin{enumerate}
 \item \rev{A source-aware benchmark with a duplicate audit, group-based partitions and explicit disclosure of previous test exposure.}
@@ -96,6 +99,9 @@ Sayyidina et al.\ \cite{sayyidina2026} reported a drop from 64.67\% internal tes
 In brain MRI, cross-validation accuracy fell from 97.33\% with visit-level folds to 67.11\% when all scans of a subject stayed in one fold \cite{rumala2023split}.
 Barz and Denzler \cite{barz2020cifair} identified duplicate images in CIFAR, while Marciniak and Stankiewicz \cite{marciniak2025oct} audited duplicates in public retinal image datasets.
 These motivate our audit at the source-photograph level and conservative interpretation when physical textile identity remains uncertain.}
+
+\rev{The Saudi studies we reviewed classify garments, and none evaluates Sadu or Al-Qatt motifs with source-grouped partitions.
+It therefore remains unclear which lightweight method suits scarce motif data and whether enough reusable Saudi images exist to apply it.}
 
 \section{Data}
 \subsection{CHINTEXDB-PERU28}
