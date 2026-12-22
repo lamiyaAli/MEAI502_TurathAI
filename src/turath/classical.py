@@ -9,10 +9,14 @@
     python -m turath.classical --config configs/config.yaml
 Outputs (results/final/): cv_all_trials.csv, cv_best_per_model.csv,
 classical_per_class_oof.csv, classical_holdout_val.csv
+Tuning takes hours, so finished work is kept in <results folder>/classical_checkpoint/.
+An interrupted run continues from there; a run with other settings refuses to use it.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import time
 import warnings
 
@@ -82,6 +86,33 @@ def build_best(cfg: dict, row) -> Pipeline:
     return make_model(row["Model"], seed, c["gb_pca_components"]).set_params(**params)
 
 
+def save_csv(rows: list[dict], path) -> None:
+    """Write to a temporary file first, so a disconnect never leaves a half-written CSV."""
+    tmp = path.with_suffix(".tmp")
+    pd.DataFrame(rows).to_csv(tmp, index=False)
+    os.replace(tmp, path)
+
+
+def load_csv(path) -> list[dict]:
+    return pd.read_csv(path, float_precision="round_trip").to_dict("records") if path.exists() else []
+
+
+def open_checkpoint(cfg: dict, F: dict):
+    """Folder with the finished trials of this run; stops if they came from other settings."""
+    folder = cfg["paths"]["results_dir"] / "classical_checkpoint"
+    folder.mkdir(exist_ok=True)
+    digest = hashlib.sha256(json.dumps([cfg["classical"], cfg["seeds"]["classical"], cfg["features"]],
+                                       sort_keys=True).encode())
+    digest.update(cfg["paths"]["split_csv"].read_bytes())
+    digest.update(F["sets"]["HOG+Colour+LBP"].tobytes())
+    key = folder / "settings.sha256"
+    if key.exists() and key.read_text() != digest.hexdigest():
+        raise SystemExit(f"{folder} was written with other settings or features. "
+                         "Delete that folder or choose a new results folder.")
+    key.write_text(digest.hexdigest())
+    return folder
+
+
 def main() -> None:
     cfg = load_config(parse_args(__doc__).config)
     c, seed, out = cfg["classical"], cfg["seeds"]["classical"], cfg["paths"]["results_dir"]
@@ -96,11 +127,17 @@ def main() -> None:
         assert not set(groups[tr]) & set(groups[te]), "visual group leaked across folds"
     print(f"{c['n_folds']} grouped folds; no group overlap.")
 
-    trials, t_all = [], time.time()
+    ckpt = open_checkpoint(cfg, F)
+    trials, t_all = load_csv(ckpt / "trials.csv"), time.time()
+    done = {(r["Features"], r["Model"], int(r["Trial"])) for r in trials}
+    if done:
+        print(f"Continuing: {len(done)} finished trials found.")
     for feat in c["feature_sets"]:
         X = F["sets"][feat]
         for name in c["models"]:
             for t in range(c["n_trials"]):
+                if (feat, name, t) in done:
+                    continue
                 params = trial_params(name, c["n_trials"], seed, t)
                 model = make_model(name, seed, c["gb_pca_components"]).set_params(**params)
                 t0 = time.time()
@@ -118,9 +155,10 @@ def main() -> None:
                     "Fold Macro-F1": json.dumps([round(float(v), 6) for v in s["test_macro_f1"]]),
                     "Seconds": time.time() - t0,
                 })
+                save_csv(trials, ckpt / "trials.csv")
                 r = trials[-1]
                 print(f"[{feat:>14} | {name:<19} | trial {t}] "
-                      f"{r['CV Macro-F1 mean']:.4f} ± {r['CV Macro-F1 std']:.4f}")
+                      f"{r['CV Macro-F1 mean']:.4f} ± {r['CV Macro-F1 std']:.4f} ({r['Seconds']:.0f}s)", flush=True)
     trials_df = pd.DataFrame(trials)
     trials_df.to_csv(out / "cv_all_trials.csv", index=False)
 
@@ -138,14 +176,19 @@ def main() -> None:
         "Fold Macro-F1": json.dumps([round(float(v), 6) for v in dummy["test_macro_f1"]]),
         "Seconds": 0.0}])], ignore_index=True)
     best.to_csv(out / "cv_best_per_model.csv", index=False)
-    print(f"Tuning time: {(time.time() - t_all) / 60:.1f} min")
+    print(f"Tuning time in this session: {(time.time() - t_all) / 60:.1f} min; "
+          f"all trials: {trials_df['Seconds'].sum() / 60:.1f} min")
 
     # Per-class P/R from out-of-fold predictions, and train -> val hold-out scores
     names = class_names(cfg)
-    per_class, holdout = [], []
+    per_class, holdout = load_csv(ckpt / "per_class.csv"), load_csv(ckpt / "holdout.csv")
+    finished = {r["Model"] for r in holdout}
+    per_class = [r for r in per_class if r["Model"] in finished]
     for _, row in best[best["Model"] != "Dummy (Most Frequent)"].iterrows():
         X = F["sets"][row["Features"]]
         label = f"{row['Features']} + {row['Model']}"
+        if label in finished:
+            continue
         oof = cross_val_predict(build_best(cfg, row), X, y, cv=folds)
         p, r, f, s = precision_recall_fscore_support(y, oof, labels=np.arange(n_classes), zero_division=0)
         per_class += [{"Model": label, "class_id": k, "class_name": names[k], "precision": p[k],
@@ -156,6 +199,9 @@ def main() -> None:
                         "Validation Accuracy": accuracy_score(y[F["is_val"]], pred),
                         "Validation Macro-F1": f1_score(y[F["is_val"]], pred, average="macro",
                                                         labels=np.arange(n_classes), zero_division=0)})
+        save_csv(per_class, ckpt / "per_class.csv")
+        save_csv(holdout, ckpt / "holdout.csv")      # last: it marks this model as finished
+        print(f"Per-class and hold-out scores saved: {label}", flush=True)
     pd.DataFrame(per_class).to_csv(out / "classical_per_class_oof.csv", index=False)
     pd.DataFrame(holdout).to_csv(out / "classical_holdout_val.csv", index=False)
     print(best[["Features", "Model", "CV Macro-F1 mean", "CV Macro-F1 std"]].to_string(index=False))

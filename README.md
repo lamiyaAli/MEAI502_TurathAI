@@ -49,7 +49,8 @@ The run writes to `results/rerun/` and never changes `results/final/`, which hol
 prints your scores next to the published ones. For a second run, choose a new folder:
 `RESULTS_DIR=results/rerun2 bash scripts/run_all.sh`. Small differences are expected on another GPU.
 
-On Colab: `!git clone ...`, `%cd MEAI502_TurathAI`, `!pip install -r requirements.txt`, put the dataset in `data/raw/`,
+On Colab, the easiest way is [`notebooks/TurathAI_Full_Rerun_Colab.ipynb`](https://colab.research.google.com/github/lamiyaAli/MEAI502_TurathAI/blob/main/notebooks/TurathAI_Full_Rerun_Colab.ipynb):
+it runs these steps, saves to Google Drive and continues after a disconnect. By hand: `!git clone ...`, `%cd MEAI502_TurathAI`, `!pip install -r requirements.txt`, put the dataset in `data/raw/`,
 then `!bash scripts/run_all.sh`. Each step can also run alone:
 `TURATH_RESULTS_DIR=results/rerun PYTHONPATH=src python -m turath.<step>`. The paper's bootstrap interval comes from
 `python scripts/grouped_bootstrap.py` (saved predictions only, no dataset or GPU).
@@ -58,7 +59,7 @@ then `!bash scripts/run_all.sh`. Each step can also run alone:
 |---|---|---|
 | 1 | `turath.make_crops` rebuilds the 2,799 crops from the saved split | minutes |
 | 2 | `turath.features` HOG, HSV colour, LBP for train + val | minutes |
-| 3 | `turath.classical` 5 models × 2 feature sets × 10 trials, 5-fold grouped CV | longest CPU step |
+| 3 | `turath.classical` 5 models × 2 feature sets × 10 trials, 5-fold grouped CV | about 4.5 hours of tuning on Colab (saved log); continues if interrupted |
 | 4 | `turath.deep` MobileNetV2 DL-1/2/3 × 3 seeds | GPU |
 | 5 | `turath.evaluate_test` test evaluation, once per results folder | minutes |
 | 6-8 | `turath.cost`, `turath.errors`, `turath.summarize` | minutes |
