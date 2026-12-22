@@ -1,7 +1,7 @@
 % Turath AI -- IntelliSecAI 2027 submission (IEEE conference template, 6 pages incl. references).
 % Revised text after Dr. Naila's feedback of 17 Dec 2026 is wrapped in \rev{...} and shows in blue.
 % For the conference upload set \showchangesfalse so every \rev{} prints in black.
-% 21 Dec 2026: body text replaced by the team's own-words revision (TurathAI_Conference_Revised.docx).
+% 21 Dec 2026: body text replaced by the team's AI-assisted revision (TurathAI_Conference_Revised.docx).
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath}
@@ -223,7 +223,7 @@ The visual similarity of local geometric elements is a possible explanation, not
 
 \begin{figure}[t]
 \centering
-\figorbox{fig2_confused_pairs.pdf}{0.9\columnwidth}{R5 figure}
+\figorbox{fig2_confused_pairs.pdf}{0.84\columnwidth}{R5 figure}
 \caption{\rev{Three frequent DL-1 error pairs with labelled training references for each true and predicted class and a misclassified test crop. The third pair is tied with other pairs. Images: CHINTEXDB-PERU28 \cite{farfan2026,chintexdata} (CC BY 4.0).}}
 \label{fig:errors}
 \end{figure}
@@ -238,7 +238,7 @@ Larger crops or finer features merit testing, but the present results do not est
 
 \begin{figure}[t]
 \centering
-\figorbox{fig_f1_vs_cpu_time.pdf}{0.95\columnwidth}{R4 figure}
+\figorbox{fig_f1_vs_cpu_time.pdf}{0.86\columnwidth}{R4 figure}
 \caption{\rev{Validation macro-F1 against CPU inference time for all 13 trained model configurations. Classical times include feature extraction. The rebuilt DL-1 point is a diagnostic, not a replacement for the saved-model timing.}}
 \label{fig:cost}
 \end{figure}
@@ -269,7 +269,7 @@ DL-2 + augmentation & 10.07 & 37.0 & 10.42 \\
 DL-3 + fine-tuning & 23.39 & 64.5 & 10.13 \\
 \bottomrule
 \end{tabular}
-\\[2pt]{\scriptsize\rev{HCL = HOG + colour + LBP. Training: classical models, one refit of the selected configuration on the training split, excluding feature extraction; DL, mean of three seeds on a Colab GPU. CPU: inference on the validation crops, including feature extraction for classical models. $^{*}$Saved file; the rebuilt DL-1 took 11.59~ms.}}
+\\[2pt]{\scriptsize\rev{HCL = HOG + colour + LBP. Training: classical, one refit on the training split without feature extraction; DL, mean of three seeds on a Colab GPU. CPU: inference, with feature extraction for classical models. $^{*}$Saved file; the rebuilt DL-1 took 11.59~ms.}}
 \end{table}
 
 \subsection{CPU efficiency}
