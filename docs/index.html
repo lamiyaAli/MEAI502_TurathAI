@@ -64,7 +64,7 @@
   <p class="note" id="status">Numbers below are read from <code>assets/results.json</code>, which <code>python -m turath.summarize</code> writes from the results folder.</p>
   <table>
     <thead><tr><th>Model</th><th>Features</th><th>Macro-F1 (mean ± std)</th><th>Protocol</th></tr></thead>
-    <tbody id="ladder"><tr><td colspan="4" class="missing">MISSING until the final experiments are run</td></tr></tbody>
+    <tbody id="ladder"><tr><td colspan="4" class="missing">Loading the saved results…</td></tr></tbody>
   </table>
   <h3>Already measured in P3</h3>
   <table>
@@ -73,10 +73,11 @@
     <tr><td>HOG + Logistic Regression</td><td>0.377</td><td>not tested</td></tr>
     <tr><td>HOG + Linear SVM</td><td>0.240</td><td>not tested</td></tr></tbody>
   </table>
-  <h3>Held-out test (evaluated once)</h3>
+  <h3>Held-out test</h3>
+  <p class="note">Both final models were run once on this test under the frozen protocol, but the test is not fully unseen: 277 of its 481 crops were in training and 90 in validation of our first split, and it was used once earlier in the project.</p>
   <table>
     <thead><tr><th>Model</th><th>Test accuracy</th><th>Test macro-F1</th></tr></thead>
-    <tbody id="test"><tr><td colspan="3" class="missing">MISSING until the final experiments are run</td></tr></tbody>
+    <tbody id="test"><tr><td colspan="3" class="missing">Loading the saved results…</td></tr></tbody>
   </table>
   <h3>What the errors look like</h3>
   <figure>
@@ -111,15 +112,15 @@
     <figcaption>The 87 Saudi crops in frozen ImageNet MobileNetV2 feature space (PCA). Al-Qatt (triangles) and Sadu (circles) separate fairly well, but most motif classes are too small to learn.</figcaption>
   </figure>
   <p class="small">Official references for the motifs: UNESCO <a href="https://ich.unesco.org/en/RL/al-qatt-al-asiri-female-traditional-interior-wall-decoration-in-asir-saudi-arabia-01261">Al-Qatt Al-Asiri</a> and <a href="https://ich.unesco.org/en/RL/traditional-weaving-of-al-sadu-02158">Traditional weaving of Al-Sadu</a> (photo galleries supplied by Saudi Arabia); Saudipedia <a href="https://saudipedia.com/en/al-qatt-al-asiri">Al-Qatt Al-Asiri</a> and <a href="https://saudipedia.com/en/article/2380/society/crafts-and-professions/what-is-al-sadu">What is Al Sadu</a>.</p>
-  <p class="note">A data-scarcity finding: after reviewing every openly licensed photo we could find, very few were usable, so the pilot may be too small for a classifier. The script picks the mode from the counts. With enough data it runs grouped 3-fold cross-validation (one wall or textile never in two folds); otherwise it reports a descriptive feasibility check: does the nearest crop from a different site share the same motif or craft?</p>
+  <p class="note">A data-scarcity finding: our search of Wikimedia Commons and Openverse found 189 candidate photos. We reviewed 114 of them, kept 24, and labelled 15, which is too few for a motif classifier. Other open photos may exist. The script picks the mode from the counts. With enough data it runs grouped 3-fold cross-validation (one wall or textile never in two folds); otherwise it reports a descriptive feasibility check: does the nearest crop from a different site share the same motif or craft?</p>
   <p class="small">Transfer check (exploratory): the same Saudi crops embedded by ImageNet MobileNetV2 and by our PERU28 fine-tuned MobileNetV2.</p>
   <table><thead><tr><th>Feature extractor (frozen)</th><th>Nearest other-site crop: same motif</th><th>Same craft</th><th>Sadu vs Al-Qatt macro-F1</th></tr></thead>
-    <tbody id="transfer"><tr><td colspan="4" class="missing">MISSING until the Saudi pilot is run</td></tr></tbody></table>
+    <tbody id="transfer"><tr><td colspan="4" class="missing">Loading the saved results…</td></tr></tbody></table>
   <p class="small">Al-Qatt comes from only 3 sites, and one of the three folds held no Al-Qatt crops, so fold means are distorted; the pooled out-of-fold score is the fairer summary. Gaps between models are small: no ranking is claimed.</p>
-  <p id="saudi-mode" class="small missing">MISSING until the Saudi pilot is run</p>
+  <p id="saudi-mode" class="small missing">Loading the saved results…</p>
   <table>
     <thead id="saudi-head"><tr><th>Model</th><th>Macro-F1 (mean ± std)</th><th>Accuracy (mean ± std)</th></tr></thead>
-    <tbody id="saudi"><tr><td colspan="3" class="missing">MISSING until the Saudi pilot is run</td></tr></tbody>
+    <tbody id="saudi-rows"><tr><td colspan="3" class="missing">Loading the saved results…</td></tr></tbody>
   </table>
 </section>
 
@@ -208,20 +209,20 @@ fetch('assets/results.json').then(r => r.json()).then(d => {
       `<tr><td>${r.Model}</td><td>${fmt(r['Test Accuracy'])}</td><td>${fmt(r['Test Macro-F1'])}</td></tr>`).join('');
   }
   if (d.saudi && d.saudi.length) {
-    document.getElementById('saudi').innerHTML = d.saudi.map(r =>
+    document.getElementById('saudi-rows').innerHTML = d.saudi.map(r =>
       `<tr><td>${r.Model}</td><td>${fmt(r['Macro-F1 mean'])} ± ${fmt(r['Macro-F1 std'])}</td><td>${fmt(r['Accuracy mean'])} ± ${fmt(r['Accuracy std'])}</td><td>${d.saudi_pooled ? fmt(d.saudi_pooled[r.Model]) : '-'}</td></tr>`).join('');
     document.getElementById('saudi-head').innerHTML = '<tr><th>Model (Sadu vs Al-Qatt)</th><th>Macro-F1, fold mean ± std</th><th>Accuracy, fold mean ± std</th><th>Pooled macro-F1</th></tr>';
   } else if (d.saudi_feasibility && d.saudi_feasibility.length) {
     document.getElementById('saudi-head').innerHTML = '<tr><th>Motif</th><th>Crops</th><th>Groups</th><th>Nearest other-site crop: same motif</th><th>Chance</th><th>Same craft</th></tr>';
-    document.getElementById('saudi').innerHTML = d.saudi_feasibility.map(r =>
+    document.getElementById('saudi-rows').innerHTML = d.saudi_feasibility.map(r =>
       `<tr><td>${r.class_name}</td><td>${r.crops}</td><td>${r.groups}</td><td>${fmt(r.nn_same_class)}</td><td>${fmt(r.chance_same_class)}</td><td>${fmt(r.nn_same_craft)}</td></tr>`).join('');
   }
   if (!d.saudi_mode && d.saudi_s8 && d.saudi_s8.length) {
     document.getElementById('saudi-head').innerHTML = '<tr><th>Motif</th><th>Craft</th><th>Crops</th><th>Photos</th><th>Passes minimum</th></tr>';
-    document.getElementById('saudi').innerHTML = d.saudi_s8.map(r =>
+    document.getElementById('saudi-rows').innerHTML = d.saudi_s8.map(r =>
       `<tr><td>${r.class_name}</td><td>${r.craft}</td><td>${r.crops}</td><td>${r.source_photos}</td><td>${r.passes_minimum}</td></tr>`).join('');
     const e = document.getElementById('saudi-mode'); e.className = 'small';
-    e.textContent = 'Labelled set: 15 photos, ' + d.saudi_s8.reduce((a, r) => a + r.crops, 0) + ' crops; only 1 of 6 classes passes the minimum (30 crops, 8 sites). Pilot results: MISSING until the pilot is run.';
+    e.textContent = 'Labelled set: 15 photos, ' + d.saudi_s8.reduce((a, r) => a + r.crops, 0) + ' crops; only 1 of 6 classes passes the minimum (30 crops, 8 sites). The saved pilot results could not be loaded.';
   }
   if (d.saudi_transfer && d.saudi_transfer.length) {
     document.getElementById('transfer').innerHTML = d.saudi_transfer.map(r =>

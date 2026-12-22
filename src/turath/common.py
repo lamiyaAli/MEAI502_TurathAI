@@ -12,6 +12,8 @@ import pandas as pd
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
+PUBLISHED = REPO / "results" / "final"      # the numbers reported in the paper
+RESULTS_ENV = "TURATH_RESULTS_DIR"          # set by scripts/run_all.sh so a re-run gets its own folder
 
 
 def parse_args(description: str) -> argparse.Namespace:
@@ -23,11 +25,24 @@ def parse_args(description: str) -> argparse.Namespace:
 def load_config(path: str | os.PathLike) -> dict:
     with open(path, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
+    override = os.environ.get(RESULTS_ENV)
+    if override:
+        # Keep a re-run apart from the published results: every output, including the
+        # Saudi pilot and the saved models, goes under this folder.
+        cfg["paths"]["results_dir"] = override
+        cfg["saudi"].update(results_dir=f"{override}/saudi_pilot",
+                            peru28_model=f"{override}/models/DL-1_seed42.keras",
+                            transfer_model=f"{override}/models/DL-3_seed42.keras")
     for key, value in cfg["paths"].items():
         p = Path(value)
         cfg["paths"][key] = p if p.is_absolute() else REPO / p
     cfg["paths"]["results_dir"].mkdir(parents=True, exist_ok=True)
     return cfg
+
+
+def is_published(cfg: dict) -> bool:
+    """True when the config points at results/final, the results reported in the paper."""
+    return cfg["paths"]["results_dir"].resolve() == PUBLISHED
 
 
 def set_seed(seed: int) -> None:

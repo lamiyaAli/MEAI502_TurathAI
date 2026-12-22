@@ -3,7 +3,7 @@
 Selection uses validation evidence only:
   best classical = highest grouped-CV macro-F1 (cv_best_per_model.csv)
   best deep      = highest mean validation macro-F1 over seeds (dl_runs.csv)
-A guard refuses to run twice. Note for the paper: this test split was used once
+A guard refuses to run twice in the same results folder. Note for the paper: this test split was used once
 before (P3 Step 23B, frozen MobileNetV2), so it is not pristine.
     python -m turath.evaluate_test --config configs/config.yaml
 Outputs: protocol_v2.json, test_results.csv, test_predictions.csv, test_report_*.csv
@@ -26,7 +26,9 @@ def main() -> None:
     cfg = load_config(parse_args(__doc__).config)
     out, n = cfg["paths"]["results_dir"], cfg["data"]["num_classes"]
     guard = out / "test_results.csv"
-    assert not guard.exists(), "Test results already exist. The test split is evaluated once only."
+    if guard.exists():
+        raise SystemExit(f"{guard} already exists, so the test split is not evaluated again. "
+                         "To reproduce the study, run scripts/run_all.sh: it writes to a separate folder.")
 
     best = pd.read_csv(out / "cv_best_per_model.csv")
     best_cls = best[best["Model"] != "Dummy (Most Frequent)"].iloc[0]

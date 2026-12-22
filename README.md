@@ -45,8 +45,14 @@ pip install -r requirements.txt
 bash scripts/run_all.sh
 ```
 
+The run writes to `results/rerun/` and never changes `results/final/`, which holds the numbers in the paper. Its last step
+prints your scores next to the published ones. For a second run, choose a new folder:
+`RESULTS_DIR=results/rerun2 bash scripts/run_all.sh`. Small differences are expected on another GPU.
+
 On Colab: `!git clone ...`, `%cd MEAI502_TurathAI`, `!pip install -r requirements.txt`, put the dataset in `data/raw/`,
-then `!bash scripts/run_all.sh`. Each step can also run alone: `PYTHONPATH=src python -m turath.<step>`.
+then `!bash scripts/run_all.sh`. Each step can also run alone:
+`TURATH_RESULTS_DIR=results/rerun PYTHONPATH=src python -m turath.<step>`. The paper's bootstrap interval comes from
+`python scripts/grouped_bootstrap.py` (saved predictions only, no dataset or GPU).
 
 | Step | Command | Time (approx.) |
 |---|---|---|
@@ -54,7 +60,7 @@ then `!bash scripts/run_all.sh`. Each step can also run alone: `PYTHONPATH=src p
 | 2 | `turath.features` HOG, HSV colour, LBP for train + val | minutes |
 | 3 | `turath.classical` 5 models × 2 feature sets × 10 trials, 5-fold grouped CV | longest CPU step |
 | 4 | `turath.deep` MobileNetV2 DL-1/2/3 × 3 seeds | GPU |
-| 5 | `turath.evaluate_test` one-time test (refuses to run twice) | minutes |
+| 5 | `turath.evaluate_test` test evaluation, once per results folder | minutes |
 | 6-8 | `turath.cost`, `turath.errors`, `turath.summarize` | minutes |
 | 9 | `turath.saudi_pilot` Saudi pilot, grouped 3-fold CV (runs only if the Saudi data is present) | GPU for MobileNetV2 |
 
@@ -64,8 +70,8 @@ then `!bash scripts/run_all.sh`. Each step can also run alone: `PYTHONPATH=src p
 (`/content/drive/MyDrive/Turath_AI_P3/DataSet/SaudiMotifs`). Commit `ATTRIBUTION.md` and `source_groups.csv`, and link the
 images; do not re-upload photos whose licence requires attribution without it.
 
-`summarize` writes the paper tables (`paper/generated/`) and website numbers (`docs/assets/results.json`)
-straight from `results/final/`, so the paper, slides and site cannot drift from the saved results.
+When it reads `results/final/`, `summarize` writes the paper tables (`paper/generated/`) and website numbers
+(`docs/assets/results.json`); a re-run keeps its own copies in `results/rerun/summary/`. So the paper, slides and site cannot drift from the saved results.
 
 Smoke test without the dataset or a GPU: `PYTHONPATH=src python tests/smoke_test.py`.
 
@@ -96,7 +102,8 @@ or `python app/turath_demo.py --model path/to/model.keras`. Details, architectur
 - Split by visual group: exact duplicates and reviewed near-duplicates share a group; no group crosses splits.
 - All tuning and selection on train + val (grouped CV / validation); scaler and PCA fitted inside each fold.
 - Same 10-trial budget and same folds for every classical model; `class_weight="balanced"`.
-- The test split is opened once by `evaluate_test`. It was used once before in P3, so it is not pristine.
+- The final models were evaluated once on the test split. It is not fully unseen: it was used once before in P3, and 277 of its
+  481 crops were in training and 90 in validation of our first split.
 
 ## Data and licence
 

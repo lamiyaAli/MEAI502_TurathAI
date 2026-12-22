@@ -6,6 +6,8 @@ Writes, from saved CSV/JSON files only (nothing typed by hand):
   paper/generated/tab_*.tex     LaTeX tables used in the paper
   docs/assets/results.json      numbers shown on the project website
 Anything not yet produced is written as MISSING (red in the paper).
+When the results folder is not results/final (a re-run), the tables and the JSON go to
+<results folder>/summary/ and the paper and website files are left alone.
     python -m turath.summarize --config configs/config.yaml
 """
 from __future__ import annotations
@@ -14,7 +16,7 @@ import json
 
 import pandas as pd
 
-from .common import REPO, load_config, parse_args
+from .common import REPO, is_published, load_config, parse_args
 
 P3 = REPO / "results" / "p3_original"
 MISSING = r"\missing"
@@ -47,7 +49,10 @@ def table(name, caption, header, rows, label, colspec):
 def main() -> None:
     cfg = load_config(parse_args(__doc__).config)
     out = cfg["paths"]["results_dir"]
-    gen = REPO / "paper" / "generated"
+    # Only results/final may update the paper tables and the website; a re-run keeps its own copies.
+    published = is_published(cfg)
+    gen = REPO / "paper" / "generated" if published else out / "summary" / "paper_generated"
+    site_json = REPO / "docs" / "assets" / "results.json" if published else out / "summary" / "results.json"
     gen.mkdir(parents=True, exist_ok=True)
     N, site = {}, {}
 
@@ -309,7 +314,7 @@ def main() -> None:
     for k in list(N) + [d for d in defaults if d not in N]:
         lines.append(f"\\newcommand{{\\{k}}}{{{N.get(k, MISSING)}}}")
     (gen / "numbers.tex").write_text("\n".join(lines) + "\n")
-    (REPO / "docs" / "assets").mkdir(parents=True, exist_ok=True)
+    site_json.parent.mkdir(parents=True, exist_ok=True)
     def _no_nan(o):
         # browsers reject NaN in JSON, which would blank every table on the site
         if isinstance(o, float) and o != o:
@@ -319,8 +324,8 @@ def main() -> None:
         if isinstance(o, list):
             return [_no_nan(v) for v in o]
         return o
-    (REPO / "docs" / "assets" / "results.json").write_text(json.dumps(_no_nan(site), indent=2, default=str, allow_nan=False))
-    print("Wrote", gen, "and docs/assets/results.json")
+    site_json.write_text(json.dumps(_no_nan(site), indent=2, default=str, allow_nan=False))
+    print("Wrote", gen, "and", site_json)
     print("Missing:", [d for d in defaults if d not in N] or "none")
 
 

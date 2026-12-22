@@ -1,22 +1,55 @@
-"""Photo-group bootstrap and McNemar test from the saved test predictions (feedback item 9).
-Usage: python scripts/grouped_bootstrap.py results/final/colab_step26/P3R_test_predictions_v2.csv results/final/revision_dec17/grouped_bootstrap_test.csv
-Resamples whole visual groups (5,000 times, seed 42); macro-F1 over the classes present in each resample."""
-import pandas as pd, numpy as np, sys
-from sklearn.metrics import f1_score
-from scipy.stats import binomtest
-d=pd.read_csv(sys.argv[1]); L=sorted(d.class_id.unique())
-def mf(x,col): return f1_score(x.class_id,x[col],average='macro',labels=sorted(x.class_id.unique()),zero_division=0)
-rows=[]
-for name,df in [('all',d),('no0213',d[~d.visual_group.str.startswith('0213')])]:
-  b=int((df.dl1_correct&~df.svm_correct).sum()); c=int((~df.dl1_correct&df.svm_correct).sum())
-  groups=df.visual_group.unique(); idx={g:df.index[df.visual_group==g].values for g in groups}
-  rng=np.random.default_rng(42); diffs=[];dacc=[]; bs=[]
-  for _ in range(5000):
-    s=rng.choice(groups,len(groups),replace=True); x=df.loc[np.concatenate([idx[g] for g in s])]
-    diffs.append(mf(x,'dl1_pred_id')-mf(x,'svm_pred_id')); dacc.append(x.dl1_correct.mean()-x.svm_correct.mean())
-  diffs=np.array(diffs);dacc=np.array(dacc)
-  rows.append(dict(subset=name,crops=len(df),photo_groups=len(groups),dl1_macroF1=mf(df,'dl1_pred_id'),svm_macroF1=mf(df,'svm_pred_id'),dl1_acc=df.dl1_correct.mean(),svm_acc=df.svm_correct.mean(),
-   dF1=mf(df,'dl1_pred_id')-mf(df,'svm_pred_id'),dF1_lo=np.percentile(diffs,2.5),dF1_hi=np.percentile(diffs,97.5),dF1_share_le0=(diffs<=0).mean(),
-   dAcc=df.dl1_correct.mean()-df.svm_correct.mean(),dAcc_lo=np.percentile(dacc,2.5),dAcc_hi=np.percentile(dacc,97.5),dAcc_share_le0=(dacc<=0).mean(),
-   mcnemar_dl_only=b,mcnemar_svm_only=c,mcnemar_exact_p=binomtest(c,b+c).pvalue))
-r=pd.DataFrame(rows); print(r.round(4).T); r.to_csv(sys.argv[2],index=False)
+"""Paired visual-group bootstrap reported in the paper, from the saved test predictions.
+
+Resamples the 127 whole visual groups jointly for both models (10,000 replicates, seed 2026).
+Macro-F1 always uses the fixed 28 labels, with an undefined F1 set to zero. This is the method of
+notebooks/TurathAI_Conference_Revision_Colab.ipynb and gives the paper's 0.118 [0.058, 0.216].
+    python scripts/grouped_bootstrap.py [predictions.csv] [output.csv]
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+REPO = Path(__file__).resolve().parents[1]
+PREDICTIONS = REPO / "results/final/colab_step26/P3R_test_predictions_v2.csv"
+CLASSES, REPLICATES, SEED = 28, 10_000, 2026
+
+
+def scores(confusion: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Macro-F1 and accuracy for a stack of confusion matrices (n, classes, classes)."""
+    diag = np.diagonal(confusion, axis1=1, axis2=2)
+    denom = confusion.sum(1) + confusion.sum(2)
+    f1 = np.divide(2 * diag, denom, out=np.zeros(denom.shape), where=denom != 0)
+    return f1.mean(1), diag.sum(1) / confusion.sum((1, 2))
+
+
+def main() -> None:
+    d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else PREDICTIONS)
+    groups, idx = np.unique(d["visual_group"], return_inverse=True)
+    n = len(groups)
+    weights = np.random.default_rng(SEED).multinomial(n, np.ones(n) / n, size=REPLICATES)
+
+    observed, resampled = {}, {}
+    for model in ("dl1", "svm"):
+        per_group = np.zeros((n, CLASSES, CLASSES), dtype=np.int64)
+        np.add.at(per_group, (idx, d["class_id"], d[f"{model}_pred_id"]), 1)
+        full = scores(per_group.sum(0, keepdims=True))
+        confusion = (weights @ per_group.reshape(n, -1)).reshape(-1, CLASSES, CLASSES)
+        for metric, value, draws in zip(("macro_f1", "accuracy"), full, scores(confusion)):
+            observed[f"{model}_{metric}"], resampled[f"{model}_{metric}"] = value[0], draws
+    missing = int(((confusion.sum(2) > 0).sum(1) < CLASSES).sum())
+    for metric in ("macro_f1", "accuracy"):
+        for store in (observed, resampled):
+            store[f"paired_difference_{metric}"] = store[f"dl1_{metric}"] - store[f"svm_{metric}"]
+
+    out = pd.DataFrame([{"metric": m, "observed": observed[m], "lower_95": np.quantile(v, 0.025),
+                         "upper_95": np.quantile(v, 0.975), "groups": n, "replicates": REPLICATES,
+                         "replicates_missing_true_classes": missing} for m, v in resampled.items()])
+    print(out.round(3).to_string(index=False))
+    if len(sys.argv) > 2:
+        out.to_csv(sys.argv[2], index=False)
+
+
+if __name__ == "__main__":
+    main()

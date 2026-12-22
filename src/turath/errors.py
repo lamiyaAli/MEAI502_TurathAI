@@ -33,6 +33,9 @@ def main() -> None:
         pairs["True"] = pairs["class_id"].map(lambda c: names[c])
         pairs["Predicted"] = pairs[col].map(lambda c: names[c])
         pairs[["True", "Predicted", "Errors"]].to_csv(out / f"error_pairs_{label}.csv", index=False)
+        print(f"{label}: {len(wrong)}/{len(df)} wrong")
+        if pairs.empty:   # no mistakes, so there is nothing to draw
+            continue
         top = pairs.head(TOP_PAIRS)
         fig, axes = plt.subplots(len(top), PER_PAIR, figsize=(2.2 * PER_PAIR, 2.4 * len(top)))
         axes = np.atleast_2d(axes)
@@ -46,7 +49,7 @@ def main() -> None:
                     ax.set_title(f"{pr['True']}\n-> {pr['Predicted']}", fontsize=7)
         fig.suptitle(f"Most frequent test errors ({label})", fontsize=10)
         fig.tight_layout(); fig.savefig(out / f"error_examples_{label}.png", dpi=150); plt.close(fig)
-        print(f"{label}: {len(wrong)}/{len(df)} wrong\n", pairs[["True", "Predicted", "Errors"]].head(8).to_string(index=False))
+        print(pairs[["True", "Predicted", "Errors"]].head(8).to_string(index=False))
     (df.assign(classical_wrong=df["classical_pred"] != y, deep_wrong=df["deep_pred"] != y)
        .groupby("visual_group").agg(crops=("class_id", "size"), classical_errors=("classical_wrong", "sum"),
                                     deep_errors=("deep_wrong", "sum"))
