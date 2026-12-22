@@ -57,6 +57,10 @@
     <img src="assets/fair_test_architecture.png" alt="Fair-test architecture: PERU28 proxy data (878 photos, 2,799 crops, 28 classes, 845 visual groups), leakage audit, grouped split 1,877 / 441 / 481, five classical families and three MobileNetV2 variants, model selection on train and validation only, one held-out test evaluation; outcomes 0.670 vs 0.552 test macro-F1 and a fine-tuning change of -0.005" loading="lazy">
     <figcaption>Tuning uses 5-fold grouped cross-validation on train + validation only, with the same 10-trial budget for every model. Deep results are mean ± std over seeds 42, 123 and 2026.</figcaption>
   </figure>
+  <figure>
+    <img src="assets/detailed_pipeline.png" alt="Detailed two-stage pipeline. PERU28 benchmark: source data, preprocessing and group split, model development with five classical families and three MobileNetV2 variants, frozen protocol, fixed-model evaluation. Saudi feasibility pilot: collection and review, data feasibility, craft-level evaluation" loading="lazy">
+    <figcaption>The detailed pipeline of both stages. The dashed arrow shows the methods and models reused in the Saudi pilot. HCL = HOG + colour + LBP; OOF = out-of-fold. Images: CHINTEXDB-PERU28 (CC BY 4.0).</figcaption>
+  </figure>
 </section>
 
 <section id="results">

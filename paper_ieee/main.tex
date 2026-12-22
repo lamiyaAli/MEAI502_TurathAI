@@ -8,6 +8,8 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \usepackage{xurl}
 \usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
@@ -63,12 +65,22 @@ The study makes three contributions:}
 \item \rev{A feasibility assessment of openly licensed Saudi motif data, with a small craft-level pilot and an exploratory transfer check.}
 \end{enumerate}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{fig1_architecture.pdf}
-\caption{\rev{Two-stage research pipeline. PERU28 supports method evaluation; the Saudi pilot assesses data feasibility. HCL = histograms of oriented gradients (HOG) + colour + local binary patterns (LBP); OOF = out-of-fold. The dashed arrow marks methods and models reused in the pilot. Images: CHINTEXDB-PERU28, CC BY 4.0 \cite{chintexdata}.}}
+\begin{tikzpicture}[node distance=2.4mm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum width=2.3cm, minimum height=0.78cm, fill=gray!8},
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[box] (a) {\includegraphics[height=0.9cm]{fig1/photo.jpg}\\PERU28 photograph\\with motif boxes};
+\node[box, right=of a] (b) {\includegraphics[height=0.62cm]{fig1/crop1.jpg}\,\includegraphics[height=0.62cm]{fig1/crop2.jpg}\\128$\times$128 crops; duplicates\\merged; split by group};
+\node[box, below=of b] (c) {Tuning on train+val\\(grouped 5-fold CV)};
+\node[box, left=of c] (d) {Models frozen\\in a protocol file};
+\node[box, below=of d] (e) {One test run\\+ exploratory check};
+\node[box, right=of e] (f) {Saudi pilot:\\same pipeline, no tuning};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+\end{tikzpicture}
+\caption{\rev{Two-stage research pipeline. PERU28 supports method evaluation; the Saudi pilot assesses data feasibility. Images: CHINTEXDB-PERU28, CC BY 4.0 \cite{chintexdata}.}}
 \label{fig:pipeline}
-\end{figure*}
+\end{figure}
 
 \section{Related Work}
 \rev{Heritage image recognition has used both handcrafted descriptors and pretrained networks.
