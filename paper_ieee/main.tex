@@ -68,38 +68,34 @@ The study makes three contributions:}
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[
-  every node/.style={font=\scriptsize},
-  box/.style={draw=#1, line width=0.6pt, rounded corners=2pt, fill=white, minimum width=2.55cm, minimum height=2.55cm},
-  num/.style={circle, fill=#1, text=white, font=\scriptsize\bfseries, inner sep=1.1pt},
-  title/.style={anchor=west, font=\footnotesize\bfseries, inner sep=0pt},
-  txt/.style={anchor=north, align=center, inner sep=0pt, font=\footnotesize},
-  arr/.style={-{Stealth[length=1.8mm]}, line width=0.9pt, draw=black!70}]
-\definecolor{stageone}{RGB}{36,85,113}
-\definecolor{stagetwo}{RGB}{125,88,40}
-% stage panels
-\fill[stageone!8, rounded corners=3pt] (-1.45,-1.45) rectangle (13.45,1.95);
-\fill[stagetwo!12, rounded corners=3pt] (13.65,-1.45) rectangle (16.55,1.95);
-\node[anchor=west, font=\footnotesize\bfseries, text=stageone] at (-1.4,1.65) {Stage 1: which method works with little labelled data? (PERU28)};
-\node[font=\footnotesize\bfseries, text=stagetwo] at (15.1,1.65) {Stage 2: Saudi data};
-% boxes
-\foreach \x/\n/\t/\c in {0/1/Photographs/stageone, 3/2/Audit/stageone, 6/3/Group split/stageone, 9/4/Development/stageone, 12/5/Fixed test/stageone, 15.1/6/Saudi pilot/stagetwo}{
-  \node[box=\c] (b\n) at (\x,0) {};
-  \node[num=\c] at (\x-1.02,1.0) {\n};
-  \node[title, text=\c] at (\x-0.78,1.0) {\strut\t};
+  every node/.style={font=\footnotesize},
+  box/.style={draw, line width=0.5pt, minimum width=2.42cm, minimum height=1.86cm},
+  title/.style={font=\footnotesize\bfseries, inner sep=0pt},
+  txt/.style={anchor=north, align=center, inner sep=0pt},
+  arr/.style={-{Stealth[length=1.6mm]}, line width=0.6pt},
+  stage/.style={line width=0.5pt}]
+\node[inner sep=0pt] (img) at (-2.1,0) {\includegraphics[height=1.86cm]{fig1/photo.jpg}};
+\foreach \x/\n/\t in {0/1/Source data, 2.78/2/Duplicate audit, 5.56/3/Group split, 8.34/4/Model selection, 11.12/5/Fixed test, 14.12/6/Saudi pilot}{
+  \node[box] (b\n) at (\x,0) {};
+  \node[title] at (\x,0.66) {\strut\t};
+  \draw[line width=0.3pt] (\x-1.21,0.43) -- (\x+1.21,0.43);
 }
-\node at (0,0.17) {\includegraphics[height=1.08cm]{fig1/photo.jpg}};
-\node[txt] at (0,-0.48) {878 photographs\\28 motif classes};
-\node at (3,0.17) {\includegraphics[height=1.08cm]{fig1/crop1.jpg}\,\includegraphics[height=1.08cm]{fig1/crop2.jpg}};
-\node[txt] at (3,-0.48) {2,799 crops\\845 visual groups};
-\node[txt] at (6,0.42) {1,877 training\\441 validation\\481 test crops};
-\node[txt] at (9,0.42) {5 classical families\\3 MobileNetV2\\variants\\No test crops};
-\node[txt] at (12,0.42) {2 selected models\\Settings fixed first\\One run each};
-\node[txt] at (15.1,0.42) {Al-Sadu, Al-Qatt\\15 photographs\\87 crops};
-% flow
+\node[txt] at (0,0.22) {PERU28 dataset\\878 photographs\\28 motif classes};
+\node[txt] at (2.78,0.22) {2,799 crops\\128$\times$128 pixels\\845 visual groups};
+\node[txt] at (5.56,0.22) {1,877 training\\441 validation\\481 test};
+\node[txt] at (8.34,0.22) {5 classical families\\3 MobileNetV2\\variants};
+\node[txt] at (11.12,0.22) {2 selected models\\settings fixed\\one run each};
+\node[txt] at (14.12,0.22) {Al-Sadu, Al-Qatt\\15 photographs\\87 crops};
+\draw[arr] (img) -- (b1);
 \foreach \a/\b in {1/2,2/3,3/4,4/5}{\draw[arr] (b\a) -- (b\b);}
-\draw[arr, dashed] (b4.south) -- ++(0,-0.42) -| node[pos=0.25, fill=white, inner sep=1.5pt, font=\footnotesize] {same methods, no tuning} (b6.south);
+\draw[arr, dashed] (b4.south) -- ++(0,-0.38) -| node[pos=0.25, fill=white, inner sep=2pt] {same methods, no tuning} (b6.south);
+% stage brackets
+\draw[stage] (-1.21,1.08) -- (-1.21,1.2) -- (12.33,1.2) -- (12.33,1.08);
+\node[anchor=south, inner sep=2pt] at (5.56,1.2) {Stage 1: PERU28 benchmark};
+\draw[stage] (12.91,1.08) -- (12.91,1.2) -- (15.33,1.2) -- (15.33,1.08);
+\node[anchor=south, inner sep=2pt] at (14.12,1.2) {Stage 2: feasibility};
 \end{tikzpicture}
-\caption{\rev{Two-stage research pipeline. PERU28 supports method evaluation; the Saudi pilot assesses data feasibility. Classical models are tuned with grouped five-fold cross-validation; each MobileNetV2 variant is trained with three seeds. Images: CHINTEXDB-PERU28, CC BY 4.0 \cite{chintexdata}.}}
+\caption{\rev{Two-stage pipeline. PERU28 supports method evaluation; the Saudi pilot assesses data feasibility. Classical models are tuned with grouped five-fold cross-validation, and each MobileNetV2 variant uses three seeds; test crops are not used for selection. Image: CHINTEXDB-PERU28, CC BY 4.0 \cite{chintexdata}.}}
 \label{fig:pipeline}
 \end{figure*}
 
