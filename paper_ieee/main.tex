@@ -8,8 +8,6 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta}
 \usepackage{xurl}
 \usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
@@ -65,39 +63,12 @@ The study makes three contributions:}
 \item \rev{A feasibility assessment of openly licensed Saudi motif data, with a small craft-level pilot and an exploratory transfer check.}
 \end{enumerate}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\begin{tikzpicture}[
-  every node/.style={font=\footnotesize},
-  box/.style={draw, line width=0.5pt, minimum width=2.42cm, minimum height=1.86cm},
-  title/.style={font=\footnotesize\bfseries, inner sep=0pt},
-  txt/.style={anchor=north, align=center, inner sep=0pt},
-  arr/.style={-{Stealth[length=1.6mm]}, line width=0.6pt},
-  stage/.style={line width=0.5pt}]
-\node[inner sep=0pt] (img) at (-2.1,0) {\includegraphics[height=1.86cm]{fig1/photo.jpg}};
-\foreach \x/\n/\t in {0/1/Source data, 2.78/2/Duplicate audit, 5.56/3/Group split, 8.34/4/Model selection, 11.12/5/Fixed test, 14.12/6/Saudi pilot}{
-  \node[box] (b\n) at (\x,0) {};
-  \node[title] at (\x,0.66) {\strut\t};
-  \draw[line width=0.3pt] (\x-1.21,0.43) -- (\x+1.21,0.43);
-}
-\node[txt] at (0,0.22) {PERU28 dataset\\878 photographs\\28 motif classes};
-\node[txt] at (2.78,0.22) {2,799 crops\\128$\times$128 pixels\\845 visual groups};
-\node[txt] at (5.56,0.22) {1,877 training\\441 validation\\481 test};
-\node[txt] at (8.34,0.22) {5 classical families\\3 MobileNetV2\\variants};
-\node[txt] at (11.12,0.22) {2 selected models\\settings fixed\\one run each};
-\node[txt] at (14.12,0.22) {Al-Sadu, Al-Qatt\\15 photographs\\87 crops};
-\draw[arr] (img) -- (b1);
-\foreach \a/\b in {1/2,2/3,3/4,4/5}{\draw[arr] (b\a) -- (b\b);}
-\draw[arr, dashed] (b4.south) -- ++(0,-0.38) -| node[pos=0.25, fill=white, inner sep=2pt] {same methods, no tuning} (b6.south);
-% stage brackets
-\draw[stage] (-1.21,1.08) -- (-1.21,1.2) -- (12.33,1.2) -- (12.33,1.08);
-\node[anchor=south, inner sep=2pt] at (5.56,1.2) {Stage 1: PERU28 benchmark};
-\draw[stage] (12.91,1.08) -- (12.91,1.2) -- (15.33,1.2) -- (15.33,1.08);
-\node[anchor=south, inner sep=2pt] at (14.12,1.2) {Stage 2: feasibility};
-\end{tikzpicture}
-\caption{\rev{Two-stage pipeline. PERU28 supports method evaluation; the Saudi pilot assesses data feasibility. Classical models are tuned with grouped five-fold cross-validation, and each MobileNetV2 variant uses three seeds; test crops are not used for selection. Image: CHINTEXDB-PERU28, CC BY 4.0 \cite{chintexdata}.}}
+\includegraphics[width=\columnwidth]{fig1_pipeline.pdf}
+\caption{\rev{Two-stage pipeline. PERU28 supports method evaluation; the Saudi pilot assesses data feasibility. HOG = histograms of oriented gradients; HCL = HOG + colour + local binary patterns; CV = cross-validation; DL-1 = frozen MobileNetV2, DL-2 = with augmentation, DL-3 = fine-tuned. Photograph and crops: CHINTEXDB-PERU28, CC BY 4.0 \cite{chintexdata}.}}
 \label{fig:pipeline}
-\end{figure*}
+\end{figure}
 
 \section{Related Work}
 \rev{Heritage image recognition has used both handcrafted descriptors and pretrained networks.
