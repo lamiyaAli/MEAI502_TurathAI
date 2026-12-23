@@ -49,6 +49,9 @@ The run writes to `results/rerun/` and never changes `results/final/`, which hol
 prints your scores next to the published ones. For a second run, choose a new folder:
 `RESULTS_DIR=results/rerun2 bash scripts/run_all.sh`. Small differences are expected on another GPU.
 
+Our own full re-run (23 Dec 2026) selected the same two models and gave the same test scores to three decimals:
+[`results/reproducibility/`](results/reproducibility/). It uses the same photographs and split, so it is not an independent test.
+
 On Colab, the easiest way is [`notebooks/TurathAI_Full_Rerun_Colab.ipynb`](https://colab.research.google.com/github/lamiyaAli/MEAI502_TurathAI/blob/main/notebooks/TurathAI_Full_Rerun_Colab.ipynb):
 it runs these steps, saves to Google Drive and continues after a disconnect. By hand: `!git clone ...`, `%cd MEAI502_TurathAI`, `!pip install -r requirements.txt`, put the dataset in `data/raw/`,
 then `!bash scripts/run_all.sh`. Each step can also run alone:
@@ -59,7 +62,7 @@ then `!bash scripts/run_all.sh`. Each step can also run alone:
 |---|---|---|
 | 1 | `turath.make_crops` rebuilds the 2,799 crops from the saved split | minutes |
 | 2 | `turath.features` HOG, HSV colour, LBP for train + val | minutes |
-| 3 | `turath.classical` 5 models × 2 feature sets × 10 trials, 5-fold grouped CV | about 4.5 hours of tuning on Colab (saved log); continues if interrupted |
+| 3 | `turath.classical` 5 models × 2 feature sets × 10 trials, 5-fold grouped CV | about 3.5 to 4.5 hours of tuning on Colab (saved logs); continues if interrupted |
 | 4 | `turath.deep` MobileNetV2 DL-1/2/3 × 3 seeds | GPU |
 | 5 | `turath.evaluate_test` test evaluation, once per results folder | minutes |
 | 6-8 | `turath.cost`, `turath.errors`, `turath.summarize` | minutes |
@@ -93,6 +96,7 @@ or `python app/turath_demo.py --model path/to/model.keras`. Details, architectur
 | `notebooks/` | full Colab notebook (P3 history + final experiments) |
 | `results/p3_original/` | P3 evidence: audits, split, baselines, protocol v1 test |
 | `results/final/` | final experiment outputs (see its README) |
+| `results/reproducibility/` | full re-run on the original images, compared with `results/final/` |
 | `results/saudi_pilot/` | Saudi pilot outputs: dataset_summary, dropped_classes, fold/pilot results, per-class, confusion |
 | `paper/` | Earlier ACL draft, superseded by `paper_ieee/`; `generated/` is written by `summarize` |
 | `docs/` | GitHub Pages website |

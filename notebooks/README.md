@@ -10,7 +10,7 @@ The other notebooks are records of our work. Most of them read images and saved 
 | Notebook | Role | Saved outputs |
 |---|---|---|
 | `TurathAI_Conference_Revision_Colab.ipynb` | **Final.** Conference revision experiments | Yes |
-| `TurathAI_Full_Rerun_Colab.ipynb` | Runs the repository scripts on the original images, continues after a disconnect, and compares the scores with the published ones | Not run on the original images yet |
+| `TurathAI_Full_Rerun_Colab.ipynb` | Runs the repository scripts on the original images, continues after a disconnect, and compares the scores with the published ones | Yes, run on the original images (23 Dec). Scores: [`results/reproducibility/`](../results/reproducibility/) |
 | `TurathAI_MEAI502_P3_FINAL.ipynb` | Main PERU28 study: data audit, grouped split, model tuning, test (protocol v2), cost and errors (11 Dec), final checks in Step 27 (12 Dec) | Yes, except the cells listed below |
 | `TurathAI_P4_Evidence_Colab.ipynb` | Rebuilds the P4 tables and figures from saved files | Yes |
 | `TurathAI_Saudi_Motifs_Collection.ipynb` | Saudi pilot: photo search, licence filter, review, labelling, counts | Yes |
