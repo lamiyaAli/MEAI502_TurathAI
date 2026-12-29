@@ -1,0 +1,7 @@
+Comparison,Seeds,Mean,SD,95% low,95% high,Runs at or above +0.05
+DL-3 minus DL-1,first 3 seeds,-0.0065,0.0362,-0.0964,0.0833,0
+DL-2 minus DL-1,first 3 seeds,-0.0133,0.0287,-0.0845,0.0580,0
+DL-3 minus DL-2,first 3 seeds,0.0067,0.0075,-0.0118,0.0253,0
+DL-3 minus DL-1,all 10 seeds,-0.0050,0.0221,-0.0208,0.0109,0
+DL-2 minus DL-1,all 10 seeds,-0.0144,0.0241,-0.0316,0.0028,0
+DL-3 minus DL-2,all 10 seeds,0.0094,0.0095,0.0026,0.0162,0

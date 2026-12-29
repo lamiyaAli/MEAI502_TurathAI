@@ -97,6 +97,7 @@ or `python app/turath_demo.py --model path/to/model.keras`. Details, architectur
 | `results/p3_original/` | P3 evidence: audits, split, baselines, protocol v1 test |
 | `results/final/` | final experiment outputs (see its README) |
 | `results/reproducibility/` | full re-run on the original images, compared with `results/final/` |
+| `results/seeds_timing_dec29/` | ten MobileNetV2 seeds and CPU timing with a corrected DL-1 file |
 | `results/saudi_pilot/` | Saudi pilot outputs: dataset_summary, dropped_classes, fold/pilot results, per-class, confusion |
 | `paper/` | Earlier ACL draft, superseded by `paper_ieee/`; `generated/` is written by `summarize` |
 | `docs/` | GitHub Pages website |
